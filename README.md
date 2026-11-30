@@ -38,6 +38,18 @@ A typical lesson should include, as appropriate:
 
 Not every lesson needs every section, and sections should be adapted to the learner's age and concept. The standard is depth and completeness, presented in an age-appropriate way.
 
+## Curriculum documentation
+
+The detailed curriculum is maintained separately so that content authors and developers can work from clear grade-level objectives and consistent lesson standards.
+
+- [Master curriculum map and grade comparison](docs/curriculum/README.md)
+- [Kindergarten mathematics curriculum](docs/curriculum/kindergarten.md)
+- [Grade 1 mathematics curriculum](docs/curriculum/grade-1.md)
+- [Grade 2 mathematics curriculum](docs/curriculum/grade-2.md)
+- [Lesson authoring and quality standard](docs/curriculum/lesson-standard.md)
+
+These documents define the initial Number Explorers product curriculum. They are not a claim of official provincial alignment. Jurisdiction-specific mapping must be researched and documented before such a claim is made.
+
 ## Target learners and curriculum baseline
 
 The application supports all three grade levels from the beginning. Grade is a starting point for navigation and recommendations, not a hard limit on what a child can learn. Children should be able to revisit earlier concepts or explore more advanced material.
