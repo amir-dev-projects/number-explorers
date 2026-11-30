@@ -7,14 +7,21 @@ const STORAGE_KEYS={
  numberUnits:'ne-number-units',
 } as const
 
+type ProgressBackup={
+ format:'number-explorers-progress'
+ version:1
+ exportedAt:string
+ skillProgress:Record<string,SkillRecord>
+ totalDone:number
+ finishedNumberUnits:Record<string,boolean>
+}
+
 function readStored(key:string):string|null{
  try{return window.localStorage.getItem(key)}catch{return null}
 }
 
-function writeStored(key:string,value:string):void{
- try{window.localStorage.setItem(key,value)}catch{
-  // Learning should continue even when browser storage is unavailable.
- }
+function writeStored(key:string,value:string):boolean{
+ try{window.localStorage.setItem(key,value);return true}catch{return false}
 }
 
 function isObject(value:unknown):value is Record<string,unknown>{
@@ -51,6 +58,11 @@ function readSkillProgress():Record<string,SkillRecord>{
  }catch{return {}}
 }
 
+function validateSkillProgress(value:unknown):value is Record<string,SkillRecord>{
+ if(!isObject(value))return false
+ return Object.entries(value).every(([key,record])=>key.trim().length>0&&isSkillRecord(record))
+}
+
 function readNumberUnits():Record<string,boolean>{
  const raw=readStored(STORAGE_KEYS.numberUnits)
  if(!raw)return {}
@@ -65,11 +77,26 @@ function readNumberUnits():Record<string,boolean>{
  }catch{return {}}
 }
 
+function validateNumberUnits(value:unknown):value is Record<string,boolean>{
+ if(!isObject(value))return false
+ return Object.entries(value).every(([key,done])=>key.trim().length>0&&done===true)
+}
+
 function readCompleted():number{
  const raw=readStored(STORAGE_KEYS.completed)
  if(raw===null||raw.trim()==='')return 0
  const value=Number(raw)
  return isNonNegativeInteger(value)?value:0
+}
+
+function parseBackup(raw:string):ProgressBackup|null{
+ try{
+  const parsed:unknown=JSON.parse(raw)
+  if(!isObject(parsed)||parsed.format!=='number-explorers-progress'||parsed.version!==1)return null
+  if(!isTimestamp(Date.parse(String(parsed.exportedAt)))||!isNonNegativeInteger(parsed.totalDone))return null
+  if(!validateSkillProgress(parsed.skillProgress)||!validateNumberUnits(parsed.finishedNumberUnits))return null
+  return parsed as unknown as ProgressBackup
+ }catch{return null}
 }
 
 export function useLearningProgress(){
@@ -117,5 +144,47 @@ export function useLearningProgress(){
   })
  },[])
 
- return {skillProgress,totalDone,finishedNumberUnits,recordSkillAttempt,completeLesson,completeNumberUnit}
+ const createProgressBackup=useCallback(()=>{
+  const backup:ProgressBackup={
+   format:'number-explorers-progress',
+   version:1,
+   exportedAt:new Date().toISOString(),
+   skillProgress,
+   totalDone,
+   finishedNumberUnits,
+  }
+  return JSON.stringify(backup,null,2)
+ },[skillProgress,totalDone,finishedNumberUnits])
+
+ const restoreProgressBackup=useCallback((raw:string):{ok:boolean;message:string}=>{
+  const backup=parseBackup(raw)
+  if(!backup)return {ok:false,message:'This file is not a valid Number Explorers backup. Your current progress has not changed.'}
+  const previous={
+   skillProgress:readStored(STORAGE_KEYS.skillProgress),
+   completed:readStored(STORAGE_KEYS.completed),
+   numberUnits:readStored(STORAGE_KEYS.numberUnits),
+  }
+  const saved=
+   writeStored(STORAGE_KEYS.skillProgress,JSON.stringify(backup.skillProgress))&&
+   writeStored(STORAGE_KEYS.completed,String(backup.totalDone))&&
+   writeStored(STORAGE_KEYS.numberUnits,JSON.stringify(backup.finishedNumberUnits))
+  if(!saved){
+   try{
+    if(previous.skillProgress===null)window.localStorage.removeItem(STORAGE_KEYS.skillProgress)
+    else window.localStorage.setItem(STORAGE_KEYS.skillProgress,previous.skillProgress)
+    if(previous.completed===null)window.localStorage.removeItem(STORAGE_KEYS.completed)
+    else window.localStorage.setItem(STORAGE_KEYS.completed,previous.completed)
+    if(previous.numberUnits===null)window.localStorage.removeItem(STORAGE_KEYS.numberUnits)
+    else window.localStorage.setItem(STORAGE_KEYS.numberUnits,previous.numberUnits)
+   }catch{/* Best-effort rollback when storage is restricted. */}
+   return {ok:false,message:'The browser could not save this backup. Your current progress was kept where possible.'}
+  }
+  setSkillProgress(backup.skillProgress)
+  setTotalDone(backup.totalDone)
+  setFinishedNumberUnits(backup.finishedNumberUnits)
+  completedNumberKeys.current=new Set(Object.keys(backup.finishedNumberUnits))
+  return {ok:true,message:'Your learning progress has been restored.'}
+ },[])
+
+ return {skillProgress,totalDone,finishedNumberUnits,recordSkillAttempt,completeLesson,completeNumberUnit,createProgressBackup,restoreProgressBackup}
 }
