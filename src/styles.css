@@ -326,3 +326,39 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .banknote img{display:block;width:100%;height:100%;object-fit:cover}
 .banknote .banknote-value{position:absolute;right:7px;top:5px;padding:2px 5px;border-radius:5px;background:#ffffffdd;color:#304d66;font-size:13px;font-weight:1000}
 @media(max-width:560px){.real-coin-image{width:70px;height:70px}}
+
+/* Expanded shape gallery and real-value comparison lessons */
+.shape-pentagon{background:#ee8b55;clip-path:polygon(50% 0,98% 36%,80% 94%,20% 94%,2% 36%)}
+.shape-hexagon{background:#55a99b;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.shape-heptagon{background:#8e79c8;clip-path:polygon(50% 0,89% 20%,100% 62%,72% 98%,28% 98%,0 62%,11% 20%)}
+.shape-octagon{background:#e36d68;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.shape-rhombus{width:42px;height:54px;margin:0 6px;background:#e6ad55;transform:rotate(45deg) scale(.78);border-radius:3px}
+.shape-trapezoid{width:60px;height:48px;margin:3px 0;background:#6aa6d5;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.solid-tri-prism{width:58px;height:48px;background:#6fae83;clip-path:polygon(0 32%,50% 0,100% 32%,100% 100%,0 100%)}
+.solid-pyramid{width:58px;height:54px;background:linear-gradient(135deg,#e5b65d 0 50%,#c88d3d 51%);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.solid-tri-pyramid{width:58px;height:54px;background:#9b83cf;clip-path:polygon(50% 0,100% 85%,50% 100%,0 85%)}
+.solid-hemisphere{width:58px;height:30px;margin-top:24px;border-radius:58px 58px 4px 4px;background:radial-gradient(circle at 35% 25%,#fff1a7 0 5%,#e1a940 30%,#aa782a 100%);border-bottom:3px solid #9c7028}
+.money-compare-intro{margin:-3px 0 15px;color:#78899c;font-size:13px;line-height:1.5}
+.money-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.money-compare-card{padding:14px;border:1px solid #e2eaf1;border-radius:15px;background:#fff}
+.money-compare-pair{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:8px;text-align:center}
+.money-compare-pair>div{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.money-compare-pair img{width:76px;height:76px;object-fit:contain}
+.money-compare-pair strong{font-size:12px;color:#526b84}
+.money-compare-pair b{font-size:15px;color:#315f8b}
+.money-compare-pair>span{font-size:25px;font-weight:1000;color:#4b8b60}
+.money-compare-card>p{margin:11px 0 0;padding-top:10px;border-top:1px solid #edf1f5;font-size:11px;line-height:1.5;color:#728398}
+.coin-combination-list{display:grid;gap:9px}
+.coin-combination{display:grid;grid-template-columns:minmax(130px,1fr) auto minmax(120px,1fr) 22px 64px;align-items:center;gap:9px;padding:11px 13px;border:1px solid #e4ebf1;border-radius:13px;background:#fff}
+.combination-coins{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.combination-coins img{width:35px;height:35px;object-fit:contain;margin-left:-4px}
+.coin-combination>strong{font-size:12px;color:#315f8b}
+.coin-combination>span{font-size:11px;color:#75869a}
+.combination-equals{font-size:21px;color:#4b8b60;text-align:center}
+.combination-result{width:58px;height:58px;object-fit:contain}
+.note-compare-list{display:grid;gap:7px}
+.note-compare-item{display:flex;align-items:center;gap:10px;padding:8px 11px;background:#fff;border:1px solid #e5ebf2;border-radius:11px}
+.note-compare-item img{width:90px;height:42px;object-fit:cover;border-radius:4px}
+.note-compare-item span{font-size:12px;font-weight:900;color:#315f8b}
+.note-compare-item b{color:#4b8b60;font-size:18px}
+@media(max-width:650px){.money-compare-grid{grid-template-columns:1fr}.coin-combination{grid-template-columns:1fr auto 1fr;gap:7px}.coin-combination>span{grid-column:1/3}.combination-equals{display:none}.combination-result{width:48px;height:48px}.combination-coins img{width:29px;height:29px}.note-compare-item img{width:65px;height:34px}}
