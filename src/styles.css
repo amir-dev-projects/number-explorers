@@ -312,3 +312,8 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .shop-challenge>p{font-size:12px;color:#75849a}.shop-options{display:flex;gap:8px;justify-content:center;margin:14px 0}.shop-options button{padding:12px 16px;border:2px solid #e0e8f0;border-radius:12px;background:#fff;color:#315477;font-weight:900}.shop-options button.selected{border-color:#6593bb;background:#edf6ff}
 .shop-feedback{font-weight:900;color:#3d7952!important}
 @media(max-width:650px){.shape-gallery{grid-template-columns:repeat(3,1fr)}.coin-gallery{grid-template-columns:repeat(3,1fr)}.number-picker{grid-template-columns:repeat(5,1fr)}.shape-detail{grid-template-columns:95px 1fr;padding:13px;gap:12px}.shape-detail-art{min-height:110px}.shape-detail-art .shape-art{transform:scale(1.05)}.note-gallery{grid-template-columns:1fr}.module-hero img{width:82px;height:70px}}
+
+.pair-apple{display:block;width:22px;height:23px;border-radius:48% 48% 45% 45%;background:radial-gradient(circle at 32% 25%,#ffb0a2 0 8%,#e34f4b 30%,#b92f35 90%);position:relative;box-shadow:inset -2px -2px 3px #7b252544}
+.pair-apple:before{content:"";position:absolute;width:3px;height:7px;left:10px;top:-6px;background:#795b3d;border-radius:3px;transform:rotate(12deg)}
+.pair-apple:after{content:"";position:absolute;width:8px;height:5px;left:12px;top:-5px;background:#70a66d;border-radius:100% 0 100% 0}
+.shop-item-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#edf5fc;color:#315f8b;font-size:18px;font-weight:1000}
