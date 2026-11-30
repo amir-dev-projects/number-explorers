@@ -32,3 +32,8 @@ The initial lesson is intentionally an addition vertical slice. Other course car
 ## Release gate
 
 Do not mark a course as ready until it meets the quality gate in the curriculum map and lesson standard. Explanations must be substantial enough to teach the idea, examples must explain why each step works, and illustrations must directly support mathematical understanding.
+
+
+## Adaptive practice
+
+Addition Island and Subtraction Valley adjust the generated challenge range during practice. Three consecutive correct answers raise the difficulty by one level; two consecutive incorrect attempts lower it by one level. The child stays on the same question after an incorrect answer, receives a hint, and sees an extra supportive prompt after a further attempt. The system resets its streak and difficulty when the learner switches units. Difficulty remains within each grade's intended number range; it changes the size of generated practice values rather than skipping lesson concepts.
