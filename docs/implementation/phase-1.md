@@ -42,3 +42,8 @@ Addition Island and Subtraction Valley adjust the generated challenge range duri
 ## Skill progress and spaced review
 
 A local-only skill record is saved per grade and unit in `ne-skill-progress`. Each checked answer updates the attempt count, correct count, and last-practised timestamp. A skill is marked as practising after two attempts; it is marked as mastered after at least five attempts when cumulative accuracy is 80% or higher. Mastered skills receive a review date three days later; developing skills receive a one-day revisit interval. The home screen shows a compact skill-progress panel with direct links back to the relevant learning unit. Number Sense, Addition Island and Subtraction Valley all contribute attempts. Progress stays in the browser's local storage and is not synced between devices.
+
+
+## Spaced review inside later practice
+
+When a learner enters an Addition Island or Subtraction Valley unit, the activity checks for another skill in the same grade and subject that is due for review. If one is due, one short review question is placed at the beginning of the practice sequence. The question is built from the earlier unit's taught example, and its attempt is recorded against that earlier skill rather than the current unit. A learner therefore revisits an older idea while working in a new unit. Only one due review is inserted per activity session, and skills that are still at the starting stage are not inserted. The existing review schedule remains local to the browser.
