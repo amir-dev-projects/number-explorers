@@ -237,3 +237,8 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 
 .extra-counter-dots{display:flex;justify-content:center;gap:5px;margin:2px auto 8px}
 .extra-counter-dots i{width:16px;height:16px;border-radius:50%;background:#efc16c;border:1px solid #d39a3e}
+
+.number-entry{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px auto;max-width:260px}
+.number-entry label{font-size:12px;font-weight:900;color:#718398}
+.number-entry input{width:100%;height:54px;border:2px solid #e0b66c;border-radius:13px;background:#fffaf0;text-align:center;font-size:24px;font-weight:1000;color:#315f8b;outline:none}
+.number-entry input:focus{border-color:#36865a;box-shadow:0 0 0 3px #36865a22}
