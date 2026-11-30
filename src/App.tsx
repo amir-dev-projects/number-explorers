@@ -79,9 +79,10 @@ function AdditionIsland({grade,onBack,onComplete}:{grade:Grade;onBack:()=>void;o
   const y=1+((task.b+i*5)%maxExtra)
   const sum=x+y
   const wrong=sum+(sum%2===0?1:-1)
-  const mode=i%3
-  if(mode===0)return {kind:'A new number pair',prompt:'Try a new pair: '+x+' + '+y+'. What is the total?',equation:x+' + '+y+' = ?',options:[sum,sum+1,Math.max(0,sum-1)].map(String),correct:String(sum),hint:'Use the same strategy with these new numbers: '+x+' and '+y+'.',feedback:x+' + '+y+' = '+sum+'.'}
-  if(mode===1)return {kind:'Missing number puzzle',prompt:x+' + ? = '+sum+'. Find the missing number.',equation:x+' + ? = '+sum,options:[y,Math.max(0,y-1),y+2].map(String),correct:String(y),hint:'The missing part is the amount needed to reach '+sum+'.',feedback:x+' + '+y+' = '+sum+'.'}
+  const mode=i%4
+  if(mode===0)return {kind:'Number line jump',prompt:'Start at '+x+' and make '+y+' jumps forward. Where do you land?',equation:x+' + '+y+' = ?',options:[sum,sum+1,Math.max(0,sum-1)].map(String),correct:String(sum),hint:'Count forward one step at a time from '+x+'.',feedback:x+' + '+y+' = '+sum+'.',visual:{start:x,jumps:y}}
+  if(mode===1)return {kind:'Missing number box',prompt:'Fill the empty box: '+x+' + □ = '+sum+'.',equation:x+' + □ = '+sum,options:[y,Math.max(0,y-1),y+2].map(String),correct:String(y),hint:'The box is the amount needed to reach '+sum+'.',feedback:x+' + '+y+' = '+sum+'.'}
+  if(mode===2)return {kind:'Ten-frame challenge',prompt:'The counters show '+sum+'. How many counters are there altogether?',equation:x+' + '+y+' = ?',options:[sum,sum+2,Math.max(0,sum-2)].map(String),correct:String(sum),hint:'Count the full ten-frame and any extra counters.',feedback:'There are '+sum+' counters altogether.',visual:{total:sum}}
   return {kind:'Spot the mistake',prompt:'A friend writes '+x+' + '+y+' = '+wrong+'. Is this correct?',equation:x+' + '+y+' = '+wrong,options:['Yes','No'],correct:'No',hint:'Estimate or calculate the total to check the statement.',feedback:'The total is '+sum+', so '+wrong+' is not correct.'}
  })
  const practiceRounds=[...rounds,...extraRounds]
@@ -146,9 +147,10 @@ function SubtractionValley({grade,onBack,onComplete}:{grade:Grade;onBack:()=>voi
   const y=1+((task.b+i*3)%Math.min(15,x-1))
   const result=x-y
   const wrong=result+(result%2===0?1:-1)
-  const mode=i%3
-  if(mode===0)return {kind:'A new subtraction story',prompt:'Solve a new problem: '+x+' − '+y+'. What is the difference?',equation:x+' − '+y+' = ?',correct:String(result),options:[result,result+2,Math.max(0,result-2)].map(String),hint:'Use the same method with the new numbers: '+x+' and '+y+'.',feedback:x+' − '+y+' = '+result+'.'}
-  if(mode===1)return {kind:'Missing number puzzle',prompt:x+' − ? = '+result+'. What number is missing?',equation:x+' − ? = '+result,correct:String(y),options:[y,Math.max(0,y-1),y+2].map(String),hint:'What must be taken away from '+x+' to leave '+result+'?',feedback:x+' − '+y+' = '+result+'.'}
+  const mode=i%4
+  if(mode===0)return {kind:'Number line countdown',prompt:'Start at '+x+' and jump back '+y+'. Where do you land?',equation:x+' − '+y+' = ?',correct:String(result),options:[result,result+1,Math.max(0,result-1)].map(String),hint:'Count backwards from '+x+' one step at a time.',feedback:x+' − '+y+' = '+result+'.',visual:{start:x,jumps:y}}
+  if(mode===1)return {kind:'Missing number box',prompt:'Fill the empty box: '+x+' − □ = '+result+'.',equation:x+' − □ = '+result,correct:String(y),options:[y,Math.max(0,y-1),y+2].map(String),hint:'What amount must be removed to leave '+result+'?',feedback:x+' − '+y+' = '+result+'.'}
+  if(mode===2)return {kind:'Counter frame challenge',prompt:'Imagine '+x+' counters. Take away '+y+'. How many counters remain?',equation:x+' − '+y+' = ?',correct:String(result),options:[result,result+2,Math.max(0,result-2)].map(String),hint:'Count the counters that are not crossed out.',feedback:'There are '+result+' counters left.',visual:{total:x,removed:y}}
   return {kind:'Spot the mistake',prompt:'A friend writes '+x+' − '+y+' = '+wrong+'. Is this correct?',equation:x+' − '+y+' = '+wrong,correct:'No',options:['Yes','No'],hint:'Check by adding the difference and the amount taken away.',feedback:'The correct difference is '+result+', not '+wrong+'.'}
  })
  const practiceRounds=[...rounds,...extraRounds]
