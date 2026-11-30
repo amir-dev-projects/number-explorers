@@ -1,4 +1,5 @@
 import type { Grade } from './lessons'
+import type { AdditionMission } from './teaching'
 
 export type PracticeVisual = { start: number; jumps: number; total: number; removed: number }
 export type PracticeRound = {
@@ -15,7 +16,6 @@ export type PracticeRound = {
 
 type AdditionTask = { a: number; b: number; prompt: string; strategy: string }
 type SubtractionTask = AdditionTask
-type AdditionMission = { story: string; place: string; a: number; b: number }
 
 export function createAdditionPractice(grade: Grade, task: AdditionTask, mission: AdditionMission, difficulty: number): PracticeRound[] {
   const total = task.a + task.b
