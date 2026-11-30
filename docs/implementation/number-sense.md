@@ -37,3 +37,17 @@ Each unit includes a grade-specific learning goal, explanation, worked example, 
 ## Verification
 
 The GitHub Actions workflow successfully installed dependencies, ran the TypeScript/Vite production build, uploaded the Pages artifact, and deployed the site.
+
+
+## Interactive number exploration tools
+
+The Number Sense page now includes an interactive 1–100 number explorer above the lesson steps:
+
+- A clickable hundred chart with a selected-number state.
+- Pattern highlighting for counting by 2s, 5s, and 10s.
+- A number-facts strip showing one before, one after, tens, ones, and odd/even.
+- A skip-count sequence display for the selected pattern.
+- A Kindergarten-friendly 1–20 focus by default, with an option to reveal the full 1–100 chart. Grade 1 and Grade 2 open with the full chart.
+- Changing grade resets the explorer to a clean starting state.
+
+This is an exploration aid, not a timed test. Children can select numbers and observe patterns at their own pace.
