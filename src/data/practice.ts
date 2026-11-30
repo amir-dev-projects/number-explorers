@@ -1,6 +1,6 @@
 import type { Grade } from './lessons'
 
-export type PracticeVisual = { start: number; jumps: number; total?: number; removed?: number }
+export type PracticeVisual = { start: number; jumps: number; total: number; removed: number }
 export type PracticeRound = {
   kind: string
   prompt: string
@@ -59,7 +59,7 @@ export function createSubtractionPractice(grade: Grade, task: SubtractionTask, s
     const result = x - y
     const wrongAnswer = result + (result % 2 === 0 ? 1 : -1)
     const mode = i % 4
-    if (mode === 0) return { kind: 'Number line countdown', prompt: 'Start at ' + x + ' and jump back ' + y + '. Where do you land?', equation: x + ' − ' + y + ' = ?', correct: String(result), options: [result, result + 1, Math.max(0, result - 1)].map(String), hint: 'Count backwards from ' + x + ' one step at a time.', feedback: x + ' − ' + y + ' = ' + result + '.', visual: { start: x, jumps: y } }
+    if (mode === 0) return { kind: 'Number line countdown', prompt: 'Start at ' + x + ' and jump back ' + y + '. Where do you land?', equation: x + ' − ' + y + ' = ?', correct: String(result), options: [result, result + 1, Math.max(0, result - 1)].map(String), hint: 'Count backwards from ' + x + ' one step at a time.', feedback: x + ' − ' + y + ' = ' + result + '.', visual: { start: x, jumps: y, total: result, removed: 0 } }
     if (mode === 1) return { kind: 'Missing number box', prompt: 'Fill the empty box: ' + x + ' − □ = ' + result + '.', equation: x + ' − □ = ' + result, correct: String(y), options: [y, Math.max(0, y - 1), y + 2].map(String), hint: 'What amount must be removed to leave ' + result + '?', feedback: x + ' − ' + y + ' = ' + result + '.' }
     if (mode === 2) return { kind: 'Counter frame challenge', prompt: 'Imagine ' + x + ' counters. Take away ' + y + '. How many counters remain?', equation: x + ' − ' + y + ' = ?', correct: String(result), options: [result, result + 2, Math.max(0, result - 2)].map(String), hint: 'Count the counters that are not crossed out.', feedback: 'There are ' + result + ' counters left.', visual: { start: x, jumps: y, total: x, removed: y } }
     return { kind: 'Spot the mistake', prompt: 'A friend writes ' + x + ' − ' + y + ' = ' + wrongAnswer + '. Is this correct?', equation: x + ' − ' + y + ' = ' + wrongAnswer, correct: 'No', options: ['Yes', 'No'], hint: 'Check by adding the difference and the amount taken away.', feedback: 'The correct difference is ' + result + ', not ' + wrongAnswer + '.' }
