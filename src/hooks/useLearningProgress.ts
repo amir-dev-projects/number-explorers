@@ -1,4 +1,4 @@
-import {useCallback,useState} from 'react'
+import {useCallback,useRef,useState} from 'react'
 import type {SkillRecord} from '../types/progress'
 
 function readRecord<T>(key:string,fallback:T):T{
@@ -14,6 +14,7 @@ export function useLearningProgress(){
  const [skillProgress,setSkillProgress]=useState<Record<string,SkillRecord>>(()=>readRecord('ne-skill-progress',{}))
  const [totalDone,setTotalDone]=useState(()=>Number(localStorage.getItem('ne-completed')||0))
  const [finishedNumberUnits,setFinishedNumberUnits]=useState<Record<string,boolean>>(()=>readRecord('ne-number-units',{}))
+ const completedNumberKeys=useRef(new Set(Object.keys(finishedNumberUnits)))
 
  const recordSkillAttempt=useCallback((key:string,isCorrect:boolean)=>{
   setSkillProgress(previous=>{
@@ -39,16 +40,17 @@ export function useLearningProgress(){
  },[])
 
  const completeNumberUnit=useCallback((key:string)=>{
+  if(completedNumberKeys.current.has(key))return
+  completedNumberKeys.current.add(key)
   setFinishedNumberUnits(previous=>{
-   if(previous[key])return previous
-   const next={...previous,[key]:true}
-   localStorage.setItem('ne-number-units',JSON.stringify(next))
-   setTotalDone(count=>{
-    const updated=count+1
-    localStorage.setItem('ne-completed',String(updated))
-    return updated
-   })
-   return next
+   const updated={...previous,[key]:true}
+   localStorage.setItem('ne-number-units',JSON.stringify(updated))
+   return updated
+  })
+  setTotalDone(count=>{
+   const updated=count+1
+   localStorage.setItem('ne-completed',String(updated))
+   return updated
   })
  },[])
 
