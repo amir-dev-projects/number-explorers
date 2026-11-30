@@ -22,6 +22,7 @@ export function useLearningNavigation():LearningNavigation{
  const [page,setPage]=useState<LearningPage>('home')
  const [initialAdditionUnit,setInitialAdditionUnit]=useState<AdditionUnit>('join')
  const [initialSubtractionUnit,setInitialSubtractionUnit]=useState<SubUnit>('takeAway')
+ const [initialMultiplicationUnit,setInitialMultiplicationUnit]=useState<'equalGroups'|'repeatedAddition'|'arrays'|'skipCounting'>('equalGroups')
  const [initialNumberUnit,setInitialNumberUnit]=useState<Unit>('count')
 
  useEffect(()=>{saveGrade(grade)},[grade])
@@ -48,11 +49,15 @@ export function useLearningNavigation():LearningNavigation{
    setGrade(parts[1] as Grade)
    setInitialSubtractionUnit(parts[2] as SubUnit)
    setPage('subtraction')
+  }else if(parts[0]==='multiplication'&&grades.includes(parts[1] as Grade)&&['equalGroups','repeatedAddition','arrays','skipCounting'].includes(parts[2])){
+   setGrade(parts[1] as Grade)
+   setInitialMultiplicationUnit(parts[2] as 'equalGroups'|'repeatedAddition'|'arrays'|'skipCounting')
+   setPage('multiplication')
   }else if(grades.includes(parts[0] as Grade)&&['count','represent','compare','compose'].includes(parts[2])){
    setGrade(parts[0] as Grade)
    setInitialNumberUnit(parts[2] as Unit)
    setPage('numbers')
   }
  }
- return {grade,page,initialAdditionUnit,initialSubtractionUnit,initialNumberUnit,changeGrade,goHome,goParents,exploreNumbers,openCourse,openSkillReview}
+ return {grade,page,initialAdditionUnit,initialSubtractionUnit,initialMultiplicationUnit,initialNumberUnit,changeGrade,goHome,goParents,exploreNumbers,openCourse,openSkillReview}
 }
