@@ -9,7 +9,7 @@ Deliver the first usable application slice: a responsive learning home for Kinde
 - Grade selection for all three grades.
 - Grade-specific number and addition learning ranges from the approved curriculum map.
 - Course catalogue covering number sense, all four operations, patterns, geometry, measurement, data, and practical math missions.
-- Addition Island learning path for Kindergarten, Grade 1, and Grade 2, with four activities per grade: joining groups, number bonds, counting on, and tens-and-ones/place-value strategies. Each activity includes a grade-specific context, concrete or visual representation, worked strategy, independent answer check, hint, feedback, and locally saved completion.
+- Addition Island learning path for Kindergarten, Grade 1, and Grade 2, with four activities per grade: joining groups, number bonds, counting on, and tens-and-ones/place-value strategies. Each activity includes a grade-specific context, concrete or visual representation, worked strategy, and four practice rounds: find the total, find a missing addend, check and correct an incorrect statement, and solve a real-world mission. Each round includes answer feedback and a contextual hint. Unit completion is saved locally.
 - Responsive layouts for desktop, tablet, and mobile.
 - GitHub Pages build and deployment workflow.
 - Local persistence for selected grade and completed lesson count.
