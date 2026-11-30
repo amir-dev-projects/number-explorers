@@ -379,3 +379,12 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
  .chart-range-picker>div::-webkit-scrollbar{height:5px}
  .chart-range-picker>div::-webkit-scrollbar-thumb{background:#c8d7e6;border-radius:8px}
 }
+
+
+/* Place-value practice models for numbers up to 1,000 */
+.number-practice-model{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:440px;margin:18px auto;padding:14px;background:#f4f8fc;border:1px solid #e1eaf2;border-radius:15px}
+.number-practice-model>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;border-radius:11px;background:#fff;border:1px solid #e5edf4}
+.number-practice-model strong{font-size:25px;color:#315f8b}
+.number-practice-model span{font-size:10px;font-weight:900;color:#8291a3;text-transform:uppercase;letter-spacing:.04em}
+.number-practice-model.compact{max-width:350px}
+@media(max-width:420px){.number-practice-model{gap:5px;padding:8px}.number-practice-model>div{min-height:65px}.number-practice-model strong{font-size:21px}.number-practice-model span{font-size:9px}}
