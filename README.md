@@ -1,5 +1,11 @@
 # Number Explorers
 
+<p align="center">
+  <img src="af-logo.png" alt="AF monogram — Amir Fatemi" width="150" />
+</p>
+
+<p align="center"><strong>A personal project by Amir Fatemi</strong></p>
+
 **Discover Numbers. Explore Math. Solve the World.**
 
 Number Explorers is a comprehensive, play-based mathematics learning application for children in Kindergarten, Grade 1, and Grade 2. It is intended to become a trusted, go-to learning reference for the foundational mathematics taught across these grades—not a collection of short games or one-line explanations.
