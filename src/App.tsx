@@ -20,7 +20,7 @@ const targets:Record<Grade,{numbers:string;addition:string;note:string}> = {
 const examples:Record<Grade,{a:number;b:number;choices:number[]}> = {
  Kindergarten:{a:8,b:4,choices:[11,12,13]},
  'Grade 1':{a:27,b:8,choices:[34,35,36]},
- 'Grade 2':{a:46,b:27,choices:[72,73,74]}
+ 'Grade 2':{a:46,b:7,choices:[52,53,54]}
 }
 function App(){
  const [grade,setGrade]=useState<Grade>(()=>(localStorage.getItem('ne-grade') as Grade)||'Kindergarten')
