@@ -1,7 +1,7 @@
 # Number Explorers
 
 <p align="center">
-  <img src="af-logo.png" alt="AF monogram — Amir Fatemi" width="150" />
+  <img src="https://raw.githubusercontent.com/amir-dev-projects/number-explorers/main/af-logo.png" alt="AF monogram — Amir Fatemi" width="150" />
 </p>
 
 <p align="center"><strong>A personal project by Amir Fatemi</strong></p>
