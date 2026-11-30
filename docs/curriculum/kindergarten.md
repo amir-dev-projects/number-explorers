@@ -33,6 +33,66 @@ Learners will:
 ### Models and activities
 Use counters, toys, pictures, ten frames, five frames, number cards, floor number paths, bead strings, and a hundred chart. Ask learners to show a number in more than one way.
 
+## 1A. Odd and even numbers
+
+### Learning objectives
+Learners will:
+- make pairs from a collection of objects;
+- recognize an even group when every object has a partner;
+- recognize an odd group when one object is left without a partner;
+- explore small odd and even numbers, initially within 10;
+- explain the difference by pointing to the pairs and any object left over.
+
+### Visual learning progression
+1. Place two objects together to make one pair.
+2. Build collections of 1–10 objects and arrange them into pairs.
+3. Notice that even collections have no object left over.
+4. Notice that odd collections have one object left over.
+5. Compare examples such as 4 and 5, then 6 and 7.
+6. Revisit the pattern with counters, fruit, toys, and children pairing up.
+
+Do not begin with memorized rules about the final digit. The pairing model is the primary explanation; number patterns can be noticed later.
+
+## 1B. Geometry and spatial reasoning: 2D and 3D shapes
+
+### Learning objectives
+Learners will:
+- recognize and name familiar 2D shapes, including circles, triangles, squares, rectangles, and ovals;
+- recognize and name familiar 3D objects, including cubes, spheres, cylinders, cones, and rectangular prisms;
+- sort shapes and objects by visible attributes;
+- describe simple attributes using everyday language: flat, solid, straight side, corner, curved surface, and face;
+- connect geometric shapes to familiar objects and structures.
+
+### Visual learning progression
+1. Explore and name flat 2D shapes.
+2. Trace or build shapes and notice sides and corners.
+3. Explore solid 3D objects by looking, holding, rolling, and stacking.
+4. Compare a flat circle with a solid sphere, and a square with a cube.
+5. Match everyday objects to their approximate shape.
+6. Sort a mixed collection into flat shapes and solid objects, then explain the choice.
+
+Keep early descriptions concrete. Children do not need formal definitions of every geometric property before they can recognize and compare shapes.
+
+## 1C. Canadian money: coins and banknotes
+
+### Learning objectives
+Learners will:
+- recognize and name the Canadian nickel (5¢), dime (10¢), quarter (25¢), loonie ($1), and toonie ($2);
+- connect each coin to its value;
+- compare coin values, including that a loonie is worth more than a dime and a toonie is worth more than a loonie;
+- recognize Canadian banknotes in the $5, $10, $20, $50, and $100 denominations;
+- use money vocabulary in familiar pretend-play situations such as a simple shop.
+
+### Visual learning progression
+1. Match each coin's name to a clear visual and value label.
+2. Sort coins by name, appearance, and value.
+3. Arrange coins from least value to greatest value.
+4. Compare two coins using “worth more” and “worth less”.
+5. Recognize banknotes by denomination and colour as visual clues, while always reading the printed value.
+6. Play a pretend shop game with simple prices and visual coin choices.
+
+Introduce coin recognition and relative value before asking learners to combine amounts or calculate change. Banknotes are introduced for recognition and comparison; complex money calculations are not a Kindergarten expectation. Use current Canadian currency references and clearly distinguish simplified teaching illustrations from reproductions of actual legal tender.
+
 ## 2. Addition within 50
 
 ### Conceptual meaning
