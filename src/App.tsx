@@ -1,0 +1,57 @@
+import { useEffect, useMemo, useState } from 'react'
+type Grade = 'Kindergarten' | 'Grade 1' | 'Grade 2'
+const courses = [
+ {title:'Number Sense & Counting',subtitle:'Understand quantities, numbers and the patterns they make.',area:'Numbers',ready:false,lessons:8},
+ {title:'Addition Island',subtitle:'Put groups together, count on and discover number bonds.',area:'Operations',ready:true,lessons:1},
+ {title:'Subtraction Valley',subtitle:'Take away, compare groups and find missing parts.',area:'Operations',ready:false,lessons:7},
+ {title:'Multiplication Forest',subtitle:'Explore equal groups, rows and repeated addition.',area:'Operations',ready:false,lessons:5},
+ {title:'Division Kingdom',subtitle:'Share fairly and make groups that belong together.',area:'Operations',ready:false,lessons:5},
+ {title:'Patterns & Relationships',subtitle:'Find rules, continue patterns and predict what comes next.',area:'Thinking',ready:false,lessons:5},
+ {title:'Shapes & Space',subtitle:'Explore shapes, structures, position and direction.',area:'Geometry',ready:false,lessons:5},
+ {title:'Measurement',subtitle:'Compare, estimate and measure the world around you.',area:'Everyday maths',ready:false,lessons:5},
+ {title:'Data Detectives',subtitle:'Sort information, build picture graphs and ask questions.',area:'Everyday maths',ready:false,lessons:4},
+ {title:'Everyday Math World',subtitle:'Use maths in shops, kitchens, playgrounds and adventures.',area:'Missions',ready:false,lessons:6}
+]
+const targets:Record<Grade,{numbers:string;addition:string;note:string}> = {
+ Kindergarten:{numbers:'1–100',addition:'within 50',note:'Start with objects and small numbers. Build confidence step by step.'},
+ 'Grade 1':{numbers:'1–1,000',addition:'within 100',note:'Connect number patterns, tens and ones to flexible strategies.'},
+ 'Grade 2':{numbers:'1–1,000',addition:'within 100',note:'Use place value, flexible strategies and explain why they work.'}
+}
+const examples:Record<Grade,{a:number;b:number;choices:number[]}> = {
+ Kindergarten:{a:8,b:4,choices:[11,12,13]},
+ 'Grade 1':{a:27,b:8,choices:[34,35,36]},
+ 'Grade 2':{a:46,b:27,choices:[72,73,74]}
+}
+function App(){
+ const [grade,setGrade]=useState<Grade>(()=>(localStorage.getItem('ne-grade') as Grade)||'Kindergarten')
+ const [view,setView]=useState<'home'|'lesson'>('home')
+ const [step,setStep]=useState(0),[hint,setHint]=useState(false),[answer,setAnswer]=useState<number|null>(null),[done,setDone]=useState(false)
+ const [completed,setCompleted]=useState(()=>Number(localStorage.getItem('ne-completed')||0))
+ const target=targets[grade],q=examples[grade],total=q.a+q.b
+ const line=useMemo(()=>Array.from({length:Math.min(q.b+1,11)},(_,i)=>q.a+i),[q])
+ useEffect(()=>{localStorage.setItem('ne-grade',grade)},[grade])
+ function changeGrade(g:Grade){setGrade(g);setAnswer(null);setDone(false);setHint(false);setStep(0)}
+ function openLesson(){setView('lesson');setStep(0);setAnswer(null);setDone(false);setHint(false)}
+ function choose(value:number){setAnswer(value);if(value===total&&!done){setDone(true);setCompleted(n=>{localStorage.setItem('ne-completed',String(n+1));return n+1})}}
+ return <div className="app-shell">
+  <header className="topbar"><button className="brand" onClick={()=>setView('home')}><span className="brand-mark">N</span><span><strong>Number Explorers</strong><small>Discover Numbers. Explore Math.</small></span></button><nav><button className={view==='home'?'nav-link active':'nav-link'} onClick={()=>setView('home')}>My learning</button><button className="nav-link" onClick={()=>alert('The parent learning overview is planned for a later development phase.')}>For grown-ups</button></nav></header>
+  <main>{view==='home'?<>
+   <section className="welcome-panel"><div><span className="eyebrow">YOUR MATH ADVENTURE STARTS HERE</span><h1>Big ideas begin<br/><em>with little discoveries.</em></h1><p>Explore numbers, solve puzzles and use maths in the world around you. Learn at your own pace, one discovery at a time.</p><button className="primary-button" onClick={openLesson}>Continue learning <b>→</b></button></div><div className="welcome-art"><img src="https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/adventure-map.webp" alt="The Number Explorers learning companions on an adventure map"/><div>Your learning companions are ready to explore with you.</div></div></section>
+   <section className="section"><div className="section-heading"><div><span className="eyebrow">CHOOSE YOUR LEARNING PATH</span><h2>Where are you on your journey?</h2></div><span className="progress-pill">{completed} lesson{completed===1?'':'s'} completed</span></div>
+    <div className="grade-picker">{(['Kindergarten','Grade 1','Grade 2'] as Grade[]).map(g=><button key={g} className={grade===g?'grade-option selected':'grade-option'} onClick={()=>changeGrade(g)}><span className="grade-number">{g==='Kindergarten'?'K':g.slice(-1)}</span><span><strong>{g}</strong><small>{g==='Kindergarten'?'Little beginnings':g==='Grade 1'?'Growing confidence':'Ready for more'}</small></span>{grade===g&&<b className="selected-check">✓</b>}</button>)}</div>
+    <div className="target-strip"><div><span>Number journey</span><strong>{target.numbers}</strong></div><div><span>Addition journey</span><strong>{target.addition}</strong></div><p>{target.note}</p></div>
+   </section>
+   <section className="section"><div className="section-heading"><div><span className="eyebrow">EXPLORE THE MATH WORLDS</span><h2>Your courses</h2><p className="section-intro">Each world teaches ideas step by step, then gives you ways to try them yourself.</p></div></div>
+    <div className="course-grid">{courses.map((c,i)=><article className={c.ready?'course-card featured':'course-card'} key={c.title}><div className="course-topline"><span className="course-index">{String(i+1).padStart(2,'0')}</span><span className={c.ready?'status ready':'status'}>{c.ready?'Ready to explore':'In development'}</span></div><span className="course-area">{c.area}</span><h3>{c.title}</h3><p>{c.subtitle}</p><div className="course-footer"><span>{c.lessons} learning steps planned</span>{c.ready?<button onClick={openLesson}>Explore →</button>:<span className="quiet-label">Coming next</span>}</div></article>)}</div>
+   </section>
+  </>:<section className="lesson-page"><button className="back-link" onClick={()=>setView('home')}>← Back to learning worlds</button><div className="lesson-heading"><span className="eyebrow">ADDITION ISLAND · {grade.toUpperCase()}</span><h1>Let's put groups together.</h1><p>When we add, we join two or more groups to find how many there are altogether.</p></div>
+   <div className="lesson-layout"><div className="lesson-main"><div className="lesson-progress"><span>Learning step {step+1} of 3</span><div><i style={{width:((step+1)/3*100)+'%'}}/></div></div>
+    {step===0&&<div className="lesson-card"><span className="step-label">1 · EXPLORE THE IDEA</span><h2>Two groups can become one bigger group.</h2><p>Imagine the explorers are collecting shiny shells. They find <strong>{q.a} shells</strong> near the water and then discover <strong>{q.b} more</strong> in the sand. Addition helps us find the total number of shells.</p><div className="shell-story"><div className="shell-group"><strong>{q.a}</strong><div className="counters">{Array.from({length:Math.min(q.a,12)},(_,i)=><span className="counter" key={i}/>)}</div><small>First group</small></div><b className="operator">+</b><div className="shell-group second"><strong>{q.b}</strong><div className="counters">{Array.from({length:Math.min(q.b,12)},(_,i)=><span className="counter" key={i}/>)}</div><small>More shells</small></div><b className="operator">=</b><div className="total-group"><strong>?</strong><small>Altogether</small></div></div><div className="teaching-note"><strong>Think about it</strong><p>We do not need to count from one every time. If we know the first group has {q.a}, we can keep counting forward as we add the next group.</p></div><button className="primary-button" onClick={()=>setStep(1)}>See how it works →</button></div>}
+    {step===1&&<div className="lesson-card"><span className="step-label">2 · SEE HOW IT WORKS</span><h2>Count on from the first group.</h2><p>Start at <strong>{q.a}</strong>. Now count forward {q.b} more steps. Each step adds one.</p><div className="number-line-wrap"><div className="number-line">{line.map((n,i)=><div className="number-node" key={n}><span className={i===0?'start':i===line.length-1?'finish':''}>{n}</span>{i<line.length-1&&<i/>}</div>)}</div><div className="number-line-labels"><span>Start at {q.a}</span><span>Count on {q.b}</span></div></div><div className="equation-box"><span>{q.a}</span><b>+</b><span>{q.b}</span><b>=</b><strong>{total}</strong></div><div className="teaching-note"><strong>Why does this work?</strong><p>Each number on the number line is one more than the number before it. Moving forward {q.b} steps increases the starting amount by {q.b}.</p></div><button className="primary-button" onClick={()=>setStep(2)}>Try it yourself →</button></div>}
+    {step===2&&<div className="lesson-card"><span className="step-label">3 · YOUR TURN</span><h2>The explorers found {q.a} shells, then {q.b} more.</h2><p>How many shells did they find altogether? Choose an answer. You can use the number line or ask for a hint.</p><div className="answer-options">{q.choices.map(v=><button key={v} className={answer===v?(v===total?'answer-choice correct':'answer-choice incorrect'):'answer-choice'} onClick={()=>choose(v)}>{v}</button>)}</div>{answer!==null&&<div className={answer===total?'feedback success':'feedback'}>{answer===total?'That is correct! You joined both groups and found the total.':'Not quite yet. Think about the starting group, then count forward the extra shells.'}</div>}{hint&&<div className="hint-box"><strong>A helpful hint</strong><p>Start at {q.a}. Count on {q.b} numbers: {Array.from({length:q.b},(_,i)=>q.a+i+1).join(', ')}. Where do you land?</p></div>}<div className="practice-actions"><button className="secondary-button" onClick={()=>setHint(!hint)}>{hint?'Hide hint':'Show me a hint'}</button>{done&&<button className="primary-button" onClick={()=>setView('home')}>Finish lesson →</button>}</div></div>}
+   </div><aside className="coach-card"><img src="https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/clock-tower/16-clock-master.webp" alt="The Number Explorers boy, girl and dog learning companions"/><span className="coach-label">A NOTE FROM YOUR EXPLORERS</span><h3>{step===2?'You can do this!':'Let’s think like mathematicians.'}</h3><p>{step===0?'Look carefully at the two groups. The pictures help us see what addition means before we write an equation.':step===1?'Watch how the number changes each time we move one step forward. The number line shows the thinking, not just the answer.':'Take your time. If your first answer is not right, use the hint and try another strategy.'}</p><div className="coach-tip"><strong>Remember</strong><span>Addition means joining groups or finding how many there are altogether.</span></div></aside></div>
+  </section>}</main>
+  <footer className="site-footer"><strong>Number Explorers</strong><span>Learning grows one discovery at a time.</span><span>Made by Amir Fatemi</span></footer>
+ </div>
+}
+export default App
