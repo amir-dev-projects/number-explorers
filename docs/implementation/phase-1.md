@@ -14,7 +14,7 @@ Deliver the first usable application slice: a responsive learning home for Kinde
 - GitHub Pages build and deployment workflow.
 - Local persistence for selected grade and completed lesson count.
 
-## Learning integrity
+- Subtraction Valley learning path for Kindergarten, Grade 1, and Grade 2: take away, find a missing part, compare groups, and subtract across a ten. Each unit includes a concrete visual model, a worked strategy, and four practice rounds (find the difference, missing number, error checking, and a contextual mission). Progress is saved locally.\n\n## Learning integrity
 
 The initial lesson is intentionally an addition vertical slice. Other course cards are shown as planned/in-development, not as finished content. The lesson uses a concrete-to-visual-to-symbolic progression. Correct answers are not treated as sufficient evidence of mastery; later phases should add varied assessment, independent practice, misconception diagnosis, and spaced review.
 
