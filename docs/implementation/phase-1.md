@@ -37,3 +37,8 @@ Do not mark a course as ready until it meets the quality gate in the curriculum 
 ## Adaptive practice
 
 Addition Island and Subtraction Valley adjust the generated challenge range during practice. Three consecutive correct answers raise the difficulty by one level; two consecutive incorrect attempts lower it by one level. The child stays on the same question after an incorrect answer, receives a hint, and sees an extra supportive prompt after a further attempt. The system resets its streak and difficulty when the learner switches units. Difficulty remains within each grade's intended number range; it changes the size of generated practice values rather than skipping lesson concepts.
+
+
+## Skill progress and spaced review
+
+A local-only skill record is saved per grade and unit in `ne-skill-progress`. Each checked answer updates the attempt count, correct count, and last-practised timestamp. A skill is marked as practising after two attempts; it is marked as mastered after at least five attempts when cumulative accuracy is 80% or higher. Mastered skills receive a review date three days later; developing skills receive a one-day revisit interval. The home screen shows a compact skill-progress panel with direct links back to the relevant learning unit. Number Sense, Addition Island and Subtraction Valley all contribute attempts. Progress stays in the browser's local storage and is not synced between devices.
