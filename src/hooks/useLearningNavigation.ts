@@ -2,16 +2,32 @@ import {useEffect,useState} from 'react'
 import type {Grade,Unit,AdditionUnit,SubUnit} from '../data/lessons'
 import type {CoursePage,LearningPage,LearningNavigation} from '../types/navigation'
 
+const grades:Grade[]=['Kindergarten','Grade 1','Grade 2']
+
+function readGrade():Grade{
+ try{
+  const saved=window.localStorage.getItem('ne-grade')
+  return grades.includes(saved as Grade)?saved as Grade:'Kindergarten'
+ }catch{return 'Kindergarten'}
+}
+
+function saveGrade(grade:Grade):void{
+ try{window.localStorage.setItem('ne-grade',grade)}catch{
+  // Grade selection remains usable for this session without browser storage.
+ }
+}
+
 export function useLearningNavigation():LearningNavigation{
- const [grade,setGrade]=useState<Grade>(()=>(localStorage.getItem('ne-grade') as Grade)||'Kindergarten')
+ const [grade,setGrade]=useState<Grade>(readGrade)
  const [page,setPage]=useState<LearningPage>('home')
  const [initialAdditionUnit,setInitialAdditionUnit]=useState<AdditionUnit>('join')
  const [initialSubtractionUnit,setInitialSubtractionUnit]=useState<SubUnit>('takeAway')
  const [initialNumberUnit,setInitialNumberUnit]=useState<Unit>('count')
 
- useEffect(()=>{localStorage.setItem('ne-grade',grade)},[grade])
+ useEffect(()=>{saveGrade(grade)},[grade])
 
  function changeGrade(nextGrade:Grade){
+  if(!grades.includes(nextGrade))return
   setGrade(nextGrade)
   setInitialNumberUnit('count')
  }
@@ -23,15 +39,15 @@ export function useLearningNavigation():LearningNavigation{
  }
  function openSkillReview(key:string){
   const parts=key.split('-')
-  if(parts[0]==='addition'){
+  if(parts[0]==='addition'&&grades.includes(parts[1] as Grade)&&['join','bonds','countOn','placeValue'].includes(parts[2])){
    setGrade(parts[1] as Grade)
    setInitialAdditionUnit(parts[2] as AdditionUnit)
    setPage('addition')
-  }else if(parts[0]==='subtraction'){
+  }else if(parts[0]==='subtraction'&&grades.includes(parts[1] as Grade)&&['takeAway','missing','compare','bridge'].includes(parts[2])){
    setGrade(parts[1] as Grade)
    setInitialSubtractionUnit(parts[2] as SubUnit)
    setPage('subtraction')
-  }else{
+  }else if(grades.includes(parts[0] as Grade)&&['count','represent','compare','compose'].includes(parts[2])){
    setGrade(parts[0] as Grade)
    setInitialNumberUnit(parts[2] as Unit)
    setPage('numbers')
