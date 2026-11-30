@@ -32,6 +32,7 @@ export function useLearningNavigation():LearningNavigation{
   setInitialNumberUnit('count')
  }
  function goHome(){setPage('home')}
+ function goParents(){setPage('parents')}
  function exploreNumbers(){setInitialNumberUnit('count');setPage('numbers')}
  function openCourse(target:CoursePage){
   setPage(target)
@@ -53,5 +54,5 @@ export function useLearningNavigation():LearningNavigation{
    setPage('numbers')
   }
  }
- return {grade,page,initialAdditionUnit,initialSubtractionUnit,initialNumberUnit,changeGrade,goHome,exploreNumbers,openCourse,openSkillReview}
+ return {grade,page,initialAdditionUnit,initialSubtractionUnit,initialNumberUnit,changeGrade,goHome,goParents,exploreNumbers,openCourse,openSkillReview}
 }
