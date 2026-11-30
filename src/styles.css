@@ -317,3 +317,12 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .pair-apple:before{content:"";position:absolute;width:3px;height:7px;left:10px;top:-6px;background:#795b3d;border-radius:3px;transform:rotate(12deg)}
 .pair-apple:after{content:"";position:absolute;width:8px;height:5px;left:12px;top:-5px;background:#70a66d;border-radius:100% 0 100% 0}
 .shop-item-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#edf5fc;color:#315f8b;font-size:18px;font-weight:1000}
+
+/* Real Canadian currency photographs */
+.real-coin-image{display:block;width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 3px 3px #20354a22)}
+.banknote-card{display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid #e5ebf2;border-radius:14px;background:#fff;min-width:0}
+.banknote-card>strong{font-size:12px;color:#415d78}.banknote-card>small{font-size:10px;color:#7e8b9a;line-height:1.4}
+.banknote{position:relative;display:block;min-height:0;padding:0;aspect-ratio:2.15/1;border:1px solid #d9e0e5;border-radius:7px;overflow:hidden;background:#eef2f5;box-shadow:0 3px 8px #243e5b1c}
+.banknote img{display:block;width:100%;height:100%;object-fit:cover}
+.banknote .banknote-value{position:absolute;right:7px;top:5px;padding:2px 5px;border-radius:5px;background:#ffffffdd;color:#304d66;font-size:13px;font-weight:1000}
+@media(max-width:560px){.real-coin-image{width:70px;height:70px}}
