@@ -34,7 +34,7 @@ function makeQuestions(grade:Grade,unit:MultiplicationUnit,groups:number,each:nu
   const missing=grade==='Grade 2'&&i%4===3
   const repeated=unit==='repeatedAddition'||grade==='Kindergarten'
   return missing?{prompt:'There are '+total+' objects in '+x.g+' equal groups. How many are in each group?',equation:x.g+' × ? = '+total,answer:x.e,hint:'Share '+total+' objects into '+x.g+' equal groups. Count how many go in one group.',kind:'Find the missing group size'}:
-   {prompt:array?'Build '+x.g+' rows with '+x.e+' objects in each row. How many altogether?':repeated?'Count '+x.g+' groups with '+x.e+' objects in each group. How many altogether?':'There are '+x.g+' equal groups with '+x.e+' in each. How many altogether?',equation:grade==='Kindergarten'?x.g+' groups of '+x.e:x.g+' × '+x.e+' = ?',answer:total,hint:'Count '+x.e+' again for each of the '+x.g+' groups, or add '+Array(x.g).fill(x.e).join(' + ')+'.',kind:array?'Array challenge':repeated?'Repeated addition':'Equal groups'}
+   {prompt:array?'Build '+x.g+' rows with '+x.e+' objects in each row. How many altogether?':repeated?'Count '+x.g+' groups with '+x.e+' objects in each group. How many altogether?':'There are '+x.g+' equal groups with '+x.e+' in each. How many altogether?',equation:grade!=='Grade 2'?Array(x.g).fill(x.e).join(' + ')+' = ?':x.g+' × '+x.e+' = ?',answer:total,hint:'Count '+x.e+' again for each of the '+x.g+' groups, or add '+Array(x.g).fill(x.e).join(' + ')+'.',kind:array?'Array challenge':repeated?'Repeated addition':'Equal groups'}
  })
 }
 export function MultiplicationForest({grade,onBack,onComplete,onSkillAttempt,initialUnit='equalGroups'}:{grade:Grade;onBack:()=>void;onComplete:()=>void;onSkillAttempt:(key:string,correct:boolean)=>void;initialUnit?:MultiplicationUnit}){
