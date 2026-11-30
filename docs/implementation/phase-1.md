@@ -1,0 +1,34 @@
+# Number Explorers — Phase 1 Implementation
+
+## Goal
+
+Deliver the first usable application slice: a responsive learning home for Kindergarten, Grade 1 and Grade 2, plus one interactive addition lesson. The initial build is a foundation, not a claim that the full curriculum is complete.
+
+## Included in the first slice
+
+- Grade selection for all three grades.
+- Grade-specific number and addition learning ranges from the approved curriculum map.
+- Course catalogue covering number sense, all four operations, patterns, geometry, measurement, data, and practical math missions.
+- Addition Island lesson with a concrete story, a visual grouping model, a count-on number-line representation, a worked equation, guided hint, answer feedback, and local completion tracking.
+- Responsive layouts for desktop, tablet, and mobile.
+- GitHub Pages build and deployment workflow.
+- Local persistence for selected grade and completed lesson count.
+
+## Learning integrity
+
+The initial lesson is intentionally an addition vertical slice. Other course cards are shown as planned/in-development, not as finished content. The lesson uses a concrete-to-visual-to-symbolic progression. Correct answers are not treated as sufficient evidence of mastery; later phases should add varied assessment, independent practice, misconception diagnosis, and spaced review.
+
+## Known follow-up work
+
+1. Bring the exact approved boy, girl, and dog image assets into this repository from Clock Learning, preserving the original files and usage rights. The current build temporarily references existing Clock Learning artwork by its public raw URL.
+2. Replace temporary character-image references with local assets once copied and tested.
+3. Add structured lesson content separated from React presentation components.
+4. Build reusable manipulatives: counters, ten frames, number paths, hundreds charts, place-value blocks, equal-group builder, and sharing board.
+5. Author full, reviewed lesson sequences for all three grades and all curriculum strands.
+6. Add a parent-facing progress summary without requiring an account.
+7. Add audio narration, keyboard accessibility checks, reduced-motion support, and browser/device testing.
+8. Test GitHub Pages deployment and verify the project-site path /number-explorers/.
+
+## Release gate
+
+Do not mark a course as ready until it meets the quality gate in the curriculum map and lesson standard. Explanations must be substantial enough to teach the idea, examples must explain why each step works, and illustrations must directly support mathematical understanding.
