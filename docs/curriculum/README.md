@@ -189,3 +189,9 @@ A module is not ready for release until it has:
 - accessible interaction and readable visuals;
 - artwork that directly supports the learning objective;
 - no emojis and no decorative-only character placements.
+
+## 10. Detailed K–Grade 2 operations progression
+
+The lesson-by-lesson implementation blueprint for addition, subtraction, multiplication, and division is maintained in [Operations Learning Progression](operations-learning-progression.md). It defines grade-specific prerequisites, lesson sequences, suggested manipulatives and activities, misconception checks, assessment evidence, and readiness criteria.
+
+Use this progression alongside the broader grade curriculum documents. It does not replace the curriculum strands outside the four operations, and it is not a claim of jurisdiction-specific curriculum alignment.
