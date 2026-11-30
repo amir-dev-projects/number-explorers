@@ -1,9 +1,8 @@
 import {useState} from 'react'
 import {names,data,pairs,build,counts} from './data/lessons'
 import type {Grade,Unit} from './data/lessons'
-import type {SkillRecord} from './types/progress'
 
-type Props={grade:Grade;initialUnit?:Unit;skillProgress:Record<string,SkillRecord>;onSkillAttempt:(key:string,correct:boolean)=>void;onComplete:()=>void;onBack:()=>void}
+type Props={grade:Grade;initialUnit?:Unit;onSkillAttempt:(key:string,correct:boolean)=>void;onComplete:()=>void;onBack:()=>void}
 
 export function NumberSense({grade,initialUnit='count',onSkillAttempt,onComplete,onBack}:Props){
  const [unit,setUnit]=useState<Unit>(initialUnit),[step,setStep]=useState(0),[answer,setAnswer]=useState<number|null>(null),[hint,setHint]=useState(false),[done,setDone]=useState(false),[counted,setCounted]=useState(0)
