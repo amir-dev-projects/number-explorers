@@ -388,3 +388,14 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .number-practice-model span{font-size:10px;font-weight:900;color:#8291a3;text-transform:uppercase;letter-spacing:.04em}
 .number-practice-model.compact{max-width:350px}
 @media(max-width:420px){.number-practice-model{gap:5px;padding:8px}.number-practice-model>div{min-height:65px}.number-practice-model strong{font-size:21px}.number-practice-model span{font-size:9px}}
+
+
+/* Consistent keyboard focus across every learning activity */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+ outline:3px solid #e6ad58;
+ outline-offset:3px;
+}
+:where(button,a,input,select,textarea,[tabindex]):focus:not(:focus-visible){outline:none}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
