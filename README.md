@@ -158,6 +158,10 @@ The application should be designed for static hosting and a project-site path (c
 5. Test with children and parents; observe comprehension and usability, not just task completion.
 6. Document learning objectives, prerequisites, examples, misconceptions, assessment criteria, and progression for each module.
 
+## Application implementation
+
+The first application slice is now in the repository: a responsive grade-selection home, a course roadmap for all curriculum strands, and an interactive Addition Island lesson. See [Phase 1 implementation notes](docs/implementation/phase-1.md). The app is built with React, TypeScript, and Vite, with a GitHub Actions workflow for GitHub Pages deployment. Other courses remain clearly marked as in development until their lessons meet the curriculum quality gate.
+
 ## Initial implementation sequence
 
 1. Establish the application shell, navigation, design system, character asset references, and GitHub Pages deployment.
