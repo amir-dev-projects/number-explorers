@@ -22,7 +22,13 @@ const coins=[
  {name:'Loonie',value:100,display:'$1',tone:'gold',detail:'100 cents · Common loon',image:'https://www.mint.ca/globalassets/learn/discover/canadian-circulation/blurb_canadian-circ_1-dollar.png?hash=637728482830000000&quality=80&width=400'},
  {name:'Toonie',value:200,display:'$2',tone:'two-tone',detail:'200 cents · Polar bear',image:'https://www.mint.ca/globalassets/learn/discover/canadian-circulation/blurb_canadian-circ_2-dollars.png?hash=637728482830000000&quality=80&width=400'}
 ]
-const notes=[{value:5,color:'blue',label:'$5',person:'Sir Wilfrid Laurier',feature:'Blue note'},{value:10,color:'purple',label:'$10',person:'Viola Desmond',feature:'Purple note'},{value:20,color:'green',label:'$20',person:'Queen Elizabeth II',feature:'Green note'},{value:50,color:'red',label:'$50',person:'William Lyon Mackenzie King',feature:'Red note'},{value:100,color:'gold',label:'$100',person:'Sir Robert Borden',feature:'Gold note'}]
+const notes=[
+ {value:5,color:'blue',label:'$5',person:'Sir Wilfrid Laurier',feature:'Blue · space and Canadarm2',image:'https://live.staticflickr.com/65535/53474548539_5f4a41dcb5.jpg'},
+ {value:10,color:'purple',label:'$10',person:'Viola Desmond',feature:'Purple · vertical note',image:'https://live.staticflickr.com/4788/39983096014_d3ec789536.jpg'},
+ {value:20,color:'green',label:'$20',person:'Queen Elizabeth II',feature:'Green · Vimy Memorial',image:'https://live.staticflickr.com/65535/53480799578_6b03c8006e.jpg'},
+ {value:50,color:'red',label:'$50',person:'William Lyon Mackenzie King',feature:'Red · Arctic icebreaker',image:'https://live.staticflickr.com/65535/53480843708_162117e9b0.jpg'},
+ {value:100,color:'gold',label:'$100',person:'Sir Robert Borden',feature:'Brown · medical innovation',image:'https://live.staticflickr.com/65535/53480921173_d041a0a09d.jpg'}
+]
 
 export function ShapesSpace({onBack}:{onBack:()=>void}){
  const [kind,setKind]=useState<'2D'|'3D'>('2D')
