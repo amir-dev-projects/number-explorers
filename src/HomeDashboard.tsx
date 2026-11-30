@@ -1,3 +1,4 @@
+import {courseList} from './data/lessons'
 import type {Grade} from './data/lessons'
 import type {SkillRecord} from './types/progress'
 
