@@ -157,9 +157,9 @@ function SubtractionValley({grade,onBack,onComplete,onSkillAttempt,initialUnit='
   if(mode===2)return {kind:'Counter frame challenge',prompt:'Imagine '+x+' counters. Take away '+y+'. How many counters remain?',equation:x+' − '+y+' = ?',correct:String(result),options:[result,result+2,Math.max(0,result-2)].map(String),hint:'Count the counters that are not crossed out.',feedback:'There are '+result+' counters left.',visual:{start:x,jumps:y,total:x,removed:y}}
   return {kind:'Spot the mistake',prompt:'A friend writes '+x+' − '+y+' = '+wrong+'. Is this correct?',equation:x+' − '+y+' = '+wrong,correct:'No',options:['Yes','No'],hint:'Check by adding the difference and the amount taken away.',feedback:'The correct difference is '+result+', not '+wrong+'.'}
  })
- const practiceRounds=[...rounds,...extraRounds]
+ const practiceRounds:PracticeRound[]=[...rounds,...extraRounds]
  const workedExamples=Array.from({length:3},(_,i)=>{const x=task.a+i*2,y=Math.min(x-1,task.b+i),result=x-y;return {x,y,result,description:i===0?'Take away the amount in one step.':i===1?'Break the amount into smaller parts.':'Check by adding the difference back to the amount taken away.'}})
- const current=practiceRounds[practiceIndex]
+ const current:PracticeRound=practiceRounds[practiceIndex]
  function choose(u:SubUnit){setUnit(u);setStep(0);setAnswer(null);setHint(false);setComplete(false);setPracticeIndex(0);setRemovedCount(0);setCorrectStreak(0);setMisses(0);setDifficulty(1)}
  function finish(){if(!finished[key]){const next={...finished,[key]:true};setFinished(next);localStorage.setItem('ne-subtraction-units',JSON.stringify(next));onComplete()}setComplete(true)}
  function check(){const isCorrect=answer===current.correct;onSkillAttempt('subtraction-'+grade+'-'+unit,isCorrect);if(isCorrect){const nextStreak=correctStreak+1;setCorrectStreak(nextStreak);setMisses(0);if(nextStreak>=3){setDifficulty(level=>Math.min(2,level+1));setCorrectStreak(0)}if(practiceIndex===practiceRounds.length-1)finish();else{setPracticeIndex(x=>x+1);setAnswer(null);setHint(false)}}else{const nextMisses=misses+1;setMisses(nextMisses);setCorrectStreak(0);setHint(true);if(nextMisses>=2){setDifficulty(level=>Math.max(0,level-1));setMisses(0)}}}
