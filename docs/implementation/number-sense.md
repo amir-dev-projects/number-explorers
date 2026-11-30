@@ -41,13 +41,15 @@ The GitHub Actions workflow successfully installed dependencies, ran the TypeScr
 
 ## Interactive number exploration tools
 
-The Number Sense page now includes an interactive 1–100 number explorer above the lesson steps:
+The Number Sense page includes a visual number explorer above the lesson steps:
 
-- A clickable hundred chart with a selected-number state.
-- Pattern highlighting for counting by 2s, 5s, and 10s.
-- A number-facts strip showing one before, one after, tens, ones, and odd/even.
-- A skip-count sequence display for the selected pattern.
-- A Kindergarten-friendly 1–20 focus by default, with an option to reveal the full 1–100 chart. Grade 1 and Grade 2 open with the full chart.
+- A clickable chart from 0–100, including zero, with the selected number clearly highlighted.
+- A Kindergarten-friendly 0–20 focus by default, with an option to reveal 0–100. Grade 1 and Grade 2 open with the full chart.
+- Previous and next number controls, including the transition from 1 back to 0.
+- A number-facts strip showing odd/even, groups of ten, and ones left over.
+- Counting-pattern controls for 1s, 2s, 3s, 4s, 5s, and 10s, with matching chart highlights.
+- A selectable skip-count sequence for the chosen pattern.
+- A concrete tens-and-ones build for the selected number.
 - Changing grade resets the explorer to a clean starting state.
 
-This is an exploration aid, not a timed test. Children can select numbers and observe patterns at their own pace.
+This is an exploration aid, not a timed test. Children can select numbers and observe patterns at their own pace. The 0–100 explorer is a common visual tool; it does not replace the broader grade-level counting and number-range lessons up to 1,000.
