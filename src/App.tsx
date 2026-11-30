@@ -7,6 +7,8 @@ import {SubtractionValley} from './SubtractionValley'
 import {NumberSense} from './NumberSense'
 import type {SkillRecord} from './types/progress'
 
+
+import {HomeDashboard} from './HomeDashboard'
 function App(){
  const [grade,setGrade]=useState<Grade>(()=>(localStorage.getItem('ne-grade') as Grade)||'Kindergarten')
  const [page,setPage]=useState<'home'|'numbers'|'addition'|'subtraction'|'shapes'|'oddEven'|'money'>('home')
