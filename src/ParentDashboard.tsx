@@ -8,7 +8,7 @@ export function ParentDashboard({grade,totalDone,skillProgress,finishedNumberUni
  const mastered=records.filter(([,item])=>item.status==='mastered').length
  const practising=records.filter(([,item])=>item.status==='practising').length
  const starting=records.filter(([,item])=>item.status==='starting').length
- const due=records.filter(([,item])=>item.nextReview<=Date.now()).sort((a,b)=>a[1].nextReview-b[1].nextReview)
+ const due=records.filter(([,item])=>item.status!=='starting'&&item.nextReview<=Date.now()).sort((a,b)=>a[1].nextReview-b[1].nextReview)
  const accuracy=records.reduce((sum,[,item])=>sum+item.correct,0)
  const attempts=records.reduce((sum,[,item])=>sum+item.attempts,0)
  const pct=attempts?Math.round(accuracy/attempts*100):0
