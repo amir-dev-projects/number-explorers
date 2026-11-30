@@ -4,6 +4,7 @@ import type {Grade,Unit,AdditionUnit,SubUnit} from './data/lessons'
 import {ShapesSpace,OddEven,CanadianMoney} from './KindergartenModules'
 import {createAdditionPractice,createSubtractionPractice} from './data/practice'
 import type {PracticeRound} from './data/practice'
+import {createAdditionMission,createSubtractionStory,createAdditionWorkedExamples,createSubtractionWorkedExamples} from './data/teaching'
 type SkillRecord={attempts:number;correct:number;lastPracticed:number;nextReview:number;status:'starting'|'practising'|'mastered'}
 
 function AdditionIsland({grade,onBack,onComplete,onSkillAttempt,skillProgress,initialUnit='join'}:{grade:Grade;onBack:()=>void;onComplete:()=>void;onSkillAttempt:(key:string,correct:boolean)=>void;skillProgress:Record<string,SkillRecord>;initialUnit?:AdditionUnit}){
@@ -17,14 +18,14 @@ function AdditionIsland({grade,onBack,onComplete,onSkillAttempt,skillProgress,in
  const [builtExtra,setBuiltExtra]=useState(0)
  const [correctStreak,setCorrectStreak]=useState(0),[misses,setMisses]=useState(0),[difficulty,setDifficulty]=useState(1)
  const task=additionTasks[grade][unit],total=task.a+task.b,key=grade+'-'+unit
- const mission=grade==='Kindergarten'?{place:'The beach picnic',story:'The explorers pack '+task.a+' berries. A friend brings '+task.b+' more. How many berries are ready for the picnic?',a:task.a,b:task.b}:grade==='Grade 1'?{place:'The explorer shop',story:'The team has '+task.a+' shells to trade and finds '+task.b+' more. How many shells can they trade now?',a:task.a,b:task.b}:{place:'The island supply station',story:'The explorers collect '+task.a+' supplies in the morning and '+task.b+' more in the afternoon. How many supplies do they have altogether?',a:task.a,b:task.b}
+ const mission=createAdditionMission(grade,task)
  const rounds=createAdditionPractice(grade,task,mission,difficulty)
  const reviewEntry=Object.entries(skillProgress).filter(([k,v])=>k.startsWith('addition-'+grade+'-')&&!k.endsWith('-'+unit)&&v.status!=='starting'&&v.nextReview<=Date.now()).sort((a,b)=>a[1].nextReview-b[1].nextReview)[0]
  const reviewUnit=reviewEntry?.[0].slice(('addition-'+grade+'-').length) as AdditionUnit|undefined
  const reviewTask=reviewUnit?additionTasks[grade][reviewUnit]:null
  const reviewRounds:PracticeRound[]=reviewEntry&&reviewUnit&&reviewTask?[{kind:'Quick review',prompt:'Let’s revisit '+additionUnits[reviewUnit].name.toLowerCase()+'. '+reviewTask.prompt,equation:reviewTask.a+' + '+reviewTask.b+' = ?',options:[String(reviewTask.a+reviewTask.b),String(Math.max(0,reviewTask.a+reviewTask.b-1)),String(reviewTask.a+reviewTask.b+1)],correct:String(reviewTask.a+reviewTask.b),hint:reviewTask.strategy,feedback:'You remembered it! '+reviewTask.a+' + '+reviewTask.b+' = '+(reviewTask.a+reviewTask.b)+'.',skillKey:reviewEntry[0]}]:[]
  const practiceRounds:PracticeRound[]=[...reviewRounds,...rounds]
- const workedExamples=Array.from({length:3},(_,i)=>{const x=task.a+i,y=task.b+i,result=x+y;return {x,y,result,description:i===0?'Start with the first group and add the second.':i===1?'Try counting on from the larger number.':'Break a number apart or make a ten to make the sum easier.'}})
+ const workedExamples=createAdditionWorkedExamples(task)
  const current=practiceRounds[practiceIndex]
  const visual=current.visual
  function selectUnit(next:AdditionUnit){setUnit(next);setStep(0);setAnswer(null);setHint(false);setComplete(false);setPracticeIndex(0);setBuiltExtra(0);setCorrectStreak(0);setMisses(0);setDifficulty(1)}
@@ -53,14 +54,14 @@ function SubtractionValley({grade,onBack,onComplete,onSkillAttempt,skillProgress
  const [correctStreak,setCorrectStreak]=useState(0),[misses,setMisses]=useState(0),[difficulty,setDifficulty]=useState(1)
  const task=subtractionTasks[grade][unit],difference=task.a-task.b,key=grade+'-'+unit
  const miss=unit==='missing',compare=unit==='compare'
- const story=compare?'The two explorer teams compare their collections.':miss?'The explorers know the whole group and one part. Find the part they still need.':'The explorers begin with '+task.a+' crystals and use '+task.b+'. How many remain?'
+ const story=createSubtractionStory(task,compare,miss)
  const rounds=createSubtractionPractice(grade,task,story,compare,miss,difficulty)
  const reviewEntry=Object.entries(skillProgress).filter(([k,v])=>k.startsWith('subtraction-'+grade+'-')&&!k.endsWith('-'+unit)&&v.status!=='starting'&&v.nextReview<=Date.now()).sort((a,b)=>a[1].nextReview-b[1].nextReview)[0]
  const reviewUnit=reviewEntry?.[0].slice(('subtraction-'+grade+'-').length) as SubUnit|undefined
  const reviewTask=reviewUnit?subtractionTasks[grade][reviewUnit]:null
  const reviewRounds:PracticeRound[]=reviewEntry&&reviewUnit&&reviewTask?[{kind:'Quick review',prompt:'Let’s revisit '+subtractionUnits[reviewUnit].name.toLowerCase()+'. '+reviewTask.prompt,equation:reviewTask.a+' − '+reviewTask.b+' = ?',options:[String(reviewTask.a-reviewTask.b),String(Math.max(0,reviewTask.a-reviewTask.b-1)),String(reviewTask.a-reviewTask.b+1)],correct:String(reviewTask.a-reviewTask.b),hint:reviewTask.strategy,feedback:'You remembered it! '+reviewTask.a+' − '+reviewTask.b+' = '+(reviewTask.a-reviewTask.b)+'.',skillKey:reviewEntry[0]}]:[]
  const practiceRounds:PracticeRound[]=[...reviewRounds,...rounds]
- const workedExamples=Array.from({length:3},(_,i)=>{const x=task.a+i*2,y=Math.min(x-1,task.b+i),result=x-y;return {x,y,result,description:i===0?'Take away the amount in one step.':i===1?'Break the amount into smaller parts.':'Check by adding the difference back to the amount taken away.'}})
+ const workedExamples=createSubtractionWorkedExamples(task)
  const current:PracticeRound=practiceRounds[practiceIndex]
  const visual=current.visual
  function choose(u:SubUnit){setUnit(u);setStep(0);setAnswer(null);setHint(false);setComplete(false);setPracticeIndex(0);setRemovedCount(0);setCorrectStreak(0);setMisses(0);setDifficulty(1)}
