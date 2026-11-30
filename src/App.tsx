@@ -74,8 +74,8 @@ function AdditionIsland({grade,onBack,onComplete}:{grade:Grade;onBack:()=>void;o
  const extraRounds=Array.from({length:26},(_,i)=>{
   const maxBase=grade==='Kindergarten'?35:75
   const maxExtra=grade==='Kindergarten'?12:24
-  const x=1+((task.a+i*7)%maxBase)
-  const y=1+((task.b+i*3)%maxExtra)
+  const x=1+((task.a+i*11)%maxBase)
+  const y=1+((task.b+i*5)%maxExtra)
   const sum=x+y
   const wrong=sum+(sum%2===0?1:-1)
   const mode=i%3
