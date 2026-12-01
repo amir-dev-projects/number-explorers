@@ -27,7 +27,7 @@ function makeQuestion(grade:Grade,mission:Mission,index:number):MissionQuestion{
  const total=a+b
  const right=a+(round%2===0?b:-b)
  const left=a
- const noun=info.objects[0],second=info.objects[1]
+ const noun=info.objects[0]
  let answer='',prompt='',kind='',hint='',explain='',model:MissionQuestion['model']='groups',items:MissionItem[]=[]
  if(style===0){
   answer=String(total)
@@ -68,7 +68,7 @@ function makeQuestion(grade:Grade,mission:Mission,index:number):MissionQuestion{
   prompt='Which tool would help the explorers '+(mission==='market'?'check the cost of each item?':mission==='kitchen'?'measure an amount of liquid?':mission==='playground'?'keep track of the team’s points?':mission==='builder'?'measure the length of a wooden piece?':mission==='nature'?'record how many birds they see?':'keep track of the day and event times?')
   kind='Choose a useful tool'
   hint='Think about the information the explorers need. Choose a tool made for that job.'
-  explain=info.tool+' helps because '+info.focus.toLowerCase()
+  explain='Using the '+info.tool.toLowerCase()+' helps the explorers with this task.'
   items=[{label:'The task',value:1,unit:mission==='planner'?'schedule':'measurement or count'},{label:'Choose a tool',value:1,unit:'that fits the task'}]
   model='tool'
  }
@@ -131,7 +131,7 @@ export function EverydayMathWorld({grade,initialMission='market',onSkillAttempt,
   {completed?<section className="everyday-complete"><span className="visual-label">MISSION COMPLETE</span><h2>You solved the real-world challenge.</h2><p>You completed {sessionSize} challenges in {missions[mission].name}. Try another mission or come back later to practise again.</p><button type="button" className="primary-button" onClick={()=>reset(mission)}>Practise this mission again</button></section>:<section className="practice-card everyday-practice">
    <div className="practice-card-top"><span>{current.kind}</span><strong>Challenge {index+1} of {sessionSize}</strong></div>
    <h2>{current.prompt}</h2>
-   <div className={'everyday-model '+current.model}>{current.items.map(item=><div className="everyday-model-item" key={item.label}><strong>{item.label}</strong>{current.model==='groups'?<div className="everyday-dots">{Array.from({length:Math.min(item.value,20)},(_,i)=><i key={i}/>)}</div>:<div className="everyday-value-track"><i style={{width:Math.max(10,item.value/max*100)+'%'}}/></div>}<span>{item.value} {item.unit}</span></div>)}</div>
+   <div className={'everyday-model '+current.model}>{current.items.map(item=><div className="everyday-model-item" key={item.label}><strong>{item.label}</strong>{current.model==='groups'?<div className="everyday-dots">{item.value<=20?Array.from({length:item.value},(_,i)=><i key={i}/>):<span className="everyday-bundles">{Math.floor(item.value/10)} groups of ten and {item.value%10} ones</span>}</div>:<div className="everyday-value-track"><i style={{width:Math.max(10,item.value/max*100)+'%'}}/></div>}<span>{item.value} {item.unit}</span></div>)}</div>
    <div className="everyday-options">{current.options.map(option=><button type="button" key={option} disabled={answer!==null} className={answer===option?(correct?'correct':'incorrect'):''} onClick={()=>choose(option)}>{option}</button>)}</div>
    <div className="practice-actions"><button type="button" className="hint-button" onClick={()=>setHint(x=>!x)}>{hint?'Hide hint':'Show a hint'}</button></div>
    {hint&&<p className="practice-hint" role="status">{current.hint}</p>}
