@@ -15,6 +15,7 @@ export type LearningNavigation={
  initialEverydayMission:'market'|'kitchen'|'playground'|'builder'|'nature'|'planner'
  initialGeometryUnit:'twoD'|'threeD'|'sort'|'compose'|'symmetry'|'maps'
  initialOddEvenUnit:'pairs'|'patterns'|'operations'|'everyday'
+ initialMoneyUnit:'meet'|'compare'|'count'|'combine'|'shop'
  initialNumberUnit:Unit
  changeGrade:(grade:Grade)=>void
  goHome:()=>void
