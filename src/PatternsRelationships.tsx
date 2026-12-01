@@ -15,7 +15,7 @@ const companionImage='https://raw.githubusercontent.com/amir-dev-projects/clock-
 const shapeSets=[['Circle','Square'],['Triangle','Circle','Square'],['Circle','Square','Triangle','Rectangle']]
 function makeChoices(answer:string,wrong:string[]):string[]{
  const result=[answer,...wrong.filter(x=>x!==answer)]
- for(let n=1;result.length<4;n++){const candidate=String(Number(answer)+n);if(!result.includes(candidate))result.push(candidate)}
+ for(let n=1;result.length<4;n++){const candidate=Number.isFinite(Number(answer))?String(Number(answer)+n):'Another possible rule '+n;if(!result.includes(candidate))result.push(candidate)}
  return result.slice(0,4)
 }
 function makeQuestion(grade:Grade,unit:PatternUnit,index:number):PatternQuestion{
