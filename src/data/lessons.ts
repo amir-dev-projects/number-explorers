@@ -34,7 +34,7 @@ export const courseList=[
 ['Multiplication Forest','Explore equal groups, rows and repeated addition.','Operations',false,4],
 ['Division Kingdom','Share fairly and make groups that belong together.','Operations',false,4],
 ['Patterns & Relationships','Find rules, continue patterns and predict what comes next.','Thinking',false,5],
-['Shapes & Space','Explore 2D and 3D shapes and find them in everyday objects.','Geometry',false,3],
+['Shapes & Space','Explore 2D and 3D shapes and find them in everyday objects.','Geometry',false,6],
 ['Odd & Even Numbers','Make pairs and discover when one object is left over.','Number sense',false,1],
 ['Canadian Money','Recognize Canadian coins and banknotes and compare their values.','Everyday maths',false,4],
 ['Measurement','Compare, estimate and measure the world around you.','Everyday maths',false,5],
