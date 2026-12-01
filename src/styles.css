@@ -761,3 +761,61 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .solid-hemisphere{border-radius:50% 50% 5px 5px;background:radial-gradient(circle at 32% 25%,#fff 0 3%,#f2a26e 12%,#cf7146 72%);box-shadow:inset -5px -6px 8px #8b343455}
 @media(max-width:700px){.geometry-unit-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.geometry-teaching{grid-template-columns:1fr}.geometry-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.geometry-detail{grid-template-columns:65px minmax(0,1fr)}.geometry-facts{grid-column:1/-1;justify-content:center;max-width:none}}
 @media(max-width:430px){.geometry-unit-tabs button{font-size:10px}.geometry-options{grid-template-columns:1fr}.geometry-gallery button{min-height:88px}.geometry-detail{gap:8px;padding:10px}}
+
+
+/* Odd & Even Numbers for Kindergarten, Grade 1 and Grade 2 */
+.odd-even-module{max-width:1040px;margin:0 auto;padding-bottom:54px}
+.odd-even-hero{align-items:center}
+.odd-even-hero img{object-fit:cover}
+.odd-even-unit-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:17px 0}
+.odd-even-unit-tabs button{display:flex;align-items:center;gap:8px;min-height:54px;padding:9px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#5f7187;font-size:11px;font-weight:850;text-align:left}
+.odd-even-unit-tabs button>span{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:#edf3f8;color:#42698d;font-size:11px}
+.odd-even-unit-tabs button.active{border-color:#7da4c7;background:#eff6fc;color:#285b91;box-shadow:0 2px 8px #315f8b12}
+.odd-even-unit-tabs button.active>span{background:#315f8b;color:#fff}
+.odd-even-teaching{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:16px 0}
+.odd-even-teaching>div{padding:18px;border:1px solid #e4ebf2;border-radius:15px;background:#fff}
+.odd-even-teaching h2{margin:8px 0;color:#2b4564;font-size:22px}
+.odd-even-teaching p{margin:8px 0;color:#718197;font-size:12px;line-height:1.65}
+.odd-even-example{background:#f5f8fc!important}
+.odd-even-example>strong{display:block;color:#315f8b;font-size:11px}
+.odd-even-session{border-color:#e4ebf2;background:#f8fbff}
+.odd-even-visual{padding:16px;margin:14px 0;border:1px solid #e4ebf2;border-radius:14px;background:#f7f9fc;text-align:center}
+.odd-even-number{display:grid;place-items:center;width:65px;height:65px;margin:0 auto 12px;border-radius:18px;background:#315f8b;color:#fff;font-size:28px;font-weight:1000;box-shadow:0 4px 0 #234a70}
+.odd-even-place-values{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:10px 0}
+.odd-even-place-values span{padding:7px 10px;border:1px solid #dce6ef;border-radius:9px;background:#fff;color:#62788e;font-size:10px}
+.odd-even-place-values strong{color:#315f8b;font-size:15px}
+.odd-even-place-values span.odd{border-color:#e9c88c;background:#fff8e9}
+.odd-even-place-values span.even{border-color:#9cc5a4;background:#f0f8f1}
+.odd-even-pair-board{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;min-height:62px;padding:10px;border-radius:11px;background:#fff}
+.odd-even-pair{display:flex;gap:4px;padding:7px 9px;border:1px solid #9fc3df;border-radius:22px;background:#f0f7fc}
+.odd-even-pair i,.odd-even-leftover i{display:block;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff 0 8%,#8bb3cf 20%,#4f83a8 85%)}
+.odd-even-leftover{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 8px;border:2px dashed #d9a34d;border-radius:11px;background:#fff8e9}
+.odd-even-leftover small{font-size:8px;color:#a57530;font-weight:1000}
+.odd-even-empty{color:#8795a5;font-size:11px}
+.odd-even-large-pairs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;color:#456b8d;font-size:12px}
+.odd-even-large-pairs strong{font-size:15px;color:#315f8b}
+.odd-even-visual-caption{margin-top:9px;color:#75879a;font-size:10px;font-weight:850}
+.odd-even-sequence{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px;margin:14px 0;border:1px solid #e4ebf2;border-radius:13px;background:#f7f9fc}
+.odd-even-sequence span{display:grid;place-items:center;min-width:44px;height:42px;padding:5px 8px;border:1px solid #dbe6ef;border-radius:9px;background:#fff;color:#315f8b;font-size:14px;font-weight:900}
+.odd-even-sequence span.odd{border-color:#e6c58d;background:#fff8e9;color:#9a6c2f}
+.odd-even-sequence span.even{border-color:#a7c9ae;background:#f0f8f1;color:#3f7950}
+.odd-even-sequence span.missing{border:2px dashed #d9a34d;background:#fff9ee;color:#9b7135}
+.odd-even-equation{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:17px;margin:14px 0;border:1px solid #e4ebf2;border-radius:13px;background:#f7f9fc}
+.odd-even-equation span{display:grid;place-items:center;min-width:42px;min-height:42px;padding:6px 9px;border-radius:9px;background:#fff;color:#315f8b;font-size:18px;font-weight:950}
+.odd-even-equation span.operator{background:#edf3f8;color:#75899d}
+.odd-even-story-model{display:flex;flex-direction:column;align-items:center;gap:6px;padding:17px;margin:14px 0;border:1px solid #e4ebf2;border-radius:13px;background:#f7f9fc;color:#75879a;font-size:11px}
+.odd-even-story-model>strong{font-size:26px;color:#315f8b}
+.odd-even-story-model>div{padding:8px 13px;border-radius:9px;background:#fff;color:#536e86}
+.odd-even-story-model>div b{color:#315f8b;font-size:18px}
+.odd-even-story-model small{font-size:10px}
+.odd-even-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:700px;margin:0 auto}
+.odd-even-options button{min-height:50px;padding:11px;border:1px solid #dce6ef;border-radius:11px;background:#fff;color:#45617d;font-size:12px;font-weight:850}
+.odd-even-options button:hover:not(:disabled){border-color:#7fa4c6;background:#f4f8fc}
+.odd-even-options button:disabled{cursor:default;opacity:1}
+.odd-even-options button.correct{border-color:#70a780;background:#eff8f0;color:#367348}
+.odd-even-options button.incorrect{border-color:#d9a18f;background:#fff3ef;color:#9a5745}
+.odd-even-complete{padding:25px;margin:20px 0;border:1px solid #dfeadf;border-radius:16px;background:#f5faf5;text-align:center}
+.odd-even-complete h2{margin:8px 0;color:#315f43}
+.odd-even-complete p{max-width:560px;margin:0 auto 16px;color:#6d8272;font-size:12px;line-height:1.6}
+@media(max-width:700px){.odd-even-unit-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.odd-even-teaching{grid-template-columns:1fr}}
+@media(max-width:430px){.odd-even-unit-tabs button{font-size:10px}.odd-even-options{grid-template-columns:1fr}.odd-even-sequence span{min-width:37px;height:38px}}
