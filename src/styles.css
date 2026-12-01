@@ -949,3 +949,13 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .parent-course-progress-meta span:last-child{text-align:right;white-space:nowrap}
 @media(max-width:680px){.parent-course-progress-list{grid-template-columns:1fr}}
 @media(max-width:420px){.parent-course-progress-meta{flex-direction:column;gap:3px}.parent-course-progress-meta span:last-child{text-align:left}}
+
+
+/* Adaptive next-step recommendation */
+.next-adventure-card{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:15px;padding:17px 19px;margin:18px 0 26px;border:1px solid #dfe8ef;border-radius:15px;background:#f7fafc}
+.next-adventure-number{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#e6eff6;color:#3d6c91;font-size:10px;font-weight:1000;letter-spacing:.5px}
+.next-adventure-copy{min-width:0}
+.next-adventure-copy h2{margin:4px 0;color:#2e4e6d;font-size:17px;line-height:1.3}
+.next-adventure-copy p{margin:0;color:#718398;font-size:11px;line-height:1.5}
+.next-adventure-card>.primary-button{white-space:nowrap}
+@media(max-width:620px){.next-adventure-card{grid-template-columns:44px minmax(0,1fr);gap:11px;padding:14px}.next-adventure-number{width:40px;height:40px}.next-adventure-card>.primary-button{grid-column:1/-1;width:100%}}
