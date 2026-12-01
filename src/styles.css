@@ -481,3 +481,13 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .forest-unassigned-objects{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;grid-column:1/-1;max-width:100%}
 .empty-group-space{display:grid;place-items:center;width:44px;height:35px;border:2px dashed #d3dfd3;border-radius:8px;color:#8aa18b;font-size:18px;font-weight:900}
 @media(max-width:560px){.multiplication-session-picker{align-items:flex-start;flex-direction:column}.multiplication-session-picker>div{width:100%}.multiplication-session-picker button{flex:1}.challenge-groups .forest-group>div{grid-template-columns:repeat(4,13px)}}
+
+
+.number-session-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 18px;padding:12px;border:1px solid #e4ebf2;border-radius:12px;background:#f8fbff}
+.number-session-picker>span{width:100%;font-size:10px;font-weight:900;letter-spacing:.06em;color:#8090a3;text-transform:uppercase}
+.number-session-picker button{padding:8px 12px;border:1px solid #dce5ef;border-radius:9px;background:#fff;color:#58708b;font-size:11px;font-weight:850}
+.number-session-picker button.active{border-color:#6593bb;background:#eaf3fc;color:#285b91}
+.number-challenge-visual{padding:14px;margin:14px 0;background:#f4f8fd;border-radius:14px}
+.number-challenge-visual .practice-objects{margin:0;background:transparent}
+.number-challenge-visual .number-practice-model{margin:0}
+@media(max-width:560px){.number-session-picker{align-items:stretch}.number-session-picker button{flex:1}.number-challenge-visual{padding:9px}}
