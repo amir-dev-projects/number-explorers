@@ -27,6 +27,7 @@ export function useLearningNavigation():LearningNavigation{
  const [initialPatternUnit,setInitialPatternUnit]=useState<'repeating'|'growing'|'number'|'rules'|'missing'>('repeating')
  const [initialMeasurementUnit,setInitialMeasurementUnit]=useState<'length'|'mass'|'capacity'|'time'|'estimate'>('length')
  const [initialDataUnit,setInitialDataUnit]=useState<'sort'|'survey'|'tally'|'graphs'|'interpret'>('sort')
+ const [initialEverydayMission,setInitialEverydayMission]=useState<'market'|'kitchen'|'playground'|'builder'|'nature'|'planner'>('market')
  const [initialNumberUnit,setInitialNumberUnit]=useState<Unit>('count')
 
  useEffect(()=>{saveGrade(grade)},[grade])
@@ -57,6 +58,10 @@ export function useLearningNavigation():LearningNavigation{
    setGrade(parts[1] as Grade)
    setInitialMultiplicationUnit(parts[2] as 'equalGroups'|'repeatedAddition'|'arrays'|'skipCounting')
    setPage('multiplication')
+  }else if(parts[0]==='everyday'&&grades.includes(parts[1] as Grade)&&['market','kitchen','playground','builder','nature','planner'].includes(parts[2])){
+   setGrade(parts[1] as Grade)
+   setInitialEverydayMission(parts[2] as 'market'|'kitchen'|'playground'|'builder'|'nature'|'planner')
+   setPage('everyday')
   }else if(parts[0]==='data'&&grades.includes(parts[1] as Grade)&&['sort','survey','tally','graphs','interpret'].includes(parts[2])){
    setGrade(parts[1] as Grade)
    setInitialDataUnit(parts[2] as 'sort'|'survey'|'tally'|'graphs'|'interpret')
@@ -79,5 +84,5 @@ export function useLearningNavigation():LearningNavigation{
    setPage('numbers')
   }
  }
- return {grade,page,initialAdditionUnit,initialSubtractionUnit,initialMultiplicationUnit,initialDivisionUnit,initialPatternUnit,initialMeasurementUnit,initialDataUnit,initialNumberUnit,changeGrade,goHome,goParents,exploreNumbers,openCourse,openSkillReview}
+ return {grade,page,initialAdditionUnit,initialSubtractionUnit,initialMultiplicationUnit,initialDivisionUnit,initialPatternUnit,initialMeasurementUnit,initialDataUnit,initialEverydayMission,initialNumberUnit,changeGrade,goHome,goParents,exploreNumbers,openCourse,openSkillReview}
 }
