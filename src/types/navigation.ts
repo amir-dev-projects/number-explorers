@@ -1,6 +1,6 @@
 import type {Grade,Unit,AdditionUnit,SubUnit} from '../data/lessons'
 
-export type LearningPage='home'|'parents'|'numbers'|'addition'|'subtraction'|'multiplication'|'division'|'patterns'|'measurement'|'shapes'|'oddEven'|'money'
+export type LearningPage='home'|'parents'|'numbers'|'addition'|'subtraction'|'multiplication'|'division'|'patterns'|'measurement'|'data'|'shapes'|'oddEven'|'money'
 export type CoursePage=Exclude<LearningPage,'home'|'parents'>
 export type LearningNavigation={
  grade:Grade
@@ -11,6 +11,7 @@ export type LearningNavigation={
  initialDivisionUnit:'sharing'|'grouping'|'arrays'|'connections'
  initialPatternUnit:'repeating'|'growing'|'number'|'rules'|'missing'
  initialMeasurementUnit:'length'|'mass'|'capacity'|'time'|'estimate'
+ initialDataUnit:'sort'|'survey'|'tally'|'graphs'|'interpret'
  initialNumberUnit:Unit
  changeGrade:(grade:Grade)=>void
  goHome:()=>void
