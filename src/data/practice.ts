@@ -44,8 +44,9 @@ export function createAdditionPractice(grade: Grade, task: AdditionTask, mission
     if (mode === 2) return { kind: 'Ten-frame challenge', prompt: 'The counters show ' + sum + '. How many counters are there altogether?', equation: x + ' + ' + y + ' = ?', options: choices(sum, [sum + 2, Math.max(0, sum - 2)]), correct: String(sum), hint: 'Count the full ten-frame and any extra counters.', feedback: 'There are ' + sum + ' counters altogether.', visual: { start: x, jumps: y, total: sum, removed: 0 } }
     if (mode === 3) return { kind: 'Spot the mistake', prompt: 'A friend writes ' + x + ' + ' + y + ' = ' + wrong + '. Is this correct?', equation: x + ' + ' + y + ' = ' + wrong, options: ['Yes', 'No'], correct: 'No', hint: 'Estimate or calculate the total to check the statement.', feedback: 'The total is ' + sum + ', so ' + wrong + ' is not correct.' }
     if (mode === 4) {
-      if (x % 10 === 0) return { kind: 'Count on from a ten', prompt: 'Start at ' + x + ' and add ' + y + ' more. What is the total?', equation: x + ' + ' + y + ' = ?', options: choices(sum, [sum - 1, sum + 1]), correct: String(sum), hint: 'You are already at a ten. Count forward ' + y + ' more.', feedback: x + ' + ' + y + ' = ' + sum + '.' }
-      const makeTen = Math.min(10 - (x % 10), y)
+      const gap = 10 - (x % 10)
+      if (x % 10 === 0 || y < gap) return { kind: 'Count on', prompt: 'Start at ' + x + ' and add ' + y + ' more. What is the total?', equation: x + ' + ' + y + ' = ?', options: choices(sum, [sum - 1, sum + 1]), correct: String(sum), hint: 'Count forward ' + y + ' more from ' + x + '.', feedback: x + ' + ' + y + ' = ' + sum + '.' }
+      const makeTen = gap
       return { kind: 'Make a ten', prompt: 'Start with ' + x + '. Move ' + makeTen + ' from the second group to make ten. How many are still left to add?', equation: y + ' − ' + makeTen + ' = ?', options: choices(y - makeTen, [Math.max(0, y - makeTen - 1), y - makeTen + 2]), correct: String(y - makeTen), hint: 'First fill the gap from ' + x + ' to the next ten. Then look at the counters that remain.', feedback: 'You used ' + makeTen + ' to make ten, with ' + (y - makeTen) + ' left.' }
     }
     if (mode === 5) {
