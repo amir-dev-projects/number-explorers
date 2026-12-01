@@ -13,6 +13,7 @@ export type LearningNavigation={
  initialMeasurementUnit:'length'|'mass'|'capacity'|'time'|'estimate'
  initialDataUnit:'sort'|'survey'|'tally'|'graphs'|'interpret'
  initialEverydayMission:'market'|'kitchen'|'playground'|'builder'|'nature'|'planner'
+ initialGeometryUnit:'twoD'|'threeD'|'sort'|'compose'|'symmetry'|'maps'
  initialNumberUnit:Unit
  changeGrade:(grade:Grade)=>void
  goHome:()=>void
