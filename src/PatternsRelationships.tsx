@@ -39,7 +39,7 @@ function makeQuestion(grade:Grade,unit:PatternUnit,index:number):PatternQuestion
   const choices=style===2?['The same shapes repeat in the same order','The shapes get bigger each time','The shapes change randomly','Every shape appears only once']:options
   return {kind:['Continue the pattern','Find the missing shape','Describe the rule','Check a pattern','Predict ahead','Pattern story'][style],prompt:prompts[style],answer:correct,options:choices,hint:'Look at the first few shapes. Find the smallest group that repeats, then follow the same order.',explain:'The pattern repeats '+pattern.join(', then ')+'. The order stays the same each time.',sequence,rule:'Repeat: '+pattern.join(' → ')}
  }
- const start=level===0?2+round%5:level===1?12+round*3:105+round*17
+ const start=unit==='rules'&&level===2?2+round*2:level===0?2+round%5:level===1?12+round*3:105+round*17
  const step=unit==='number'?(level===0?[2,5,10][round%3]:level===1?[2,5,10,25][round%4]:[5,10,25,100][round%4]):unit==='growing'?(level===0?1+round%3:level===1?2+round%5:5+round%8):(level===0?2:level===1?5:10)+round%3
  const multiplier=unit==='rules'&&level===2&&round%2===1?2:1
  const valueAt=(n:number)=>multiplier===2?start*Math.pow(2,n):start+step*n
