@@ -25,6 +25,7 @@ export function useLearningNavigation():LearningNavigation{
  const [initialMultiplicationUnit,setInitialMultiplicationUnit]=useState<'equalGroups'|'repeatedAddition'|'arrays'|'skipCounting'>('equalGroups')
  const [initialDivisionUnit,setInitialDivisionUnit]=useState<'sharing'|'grouping'|'arrays'|'connections'>('sharing')
  const [initialPatternUnit,setInitialPatternUnit]=useState<'repeating'|'growing'|'number'|'rules'|'missing'>('repeating')
+ const [initialMeasurementUnit,setInitialMeasurementUnit]=useState<'length'|'mass'|'capacity'|'time'|'estimate'>('length')
  const [initialNumberUnit,setInitialNumberUnit]=useState<Unit>('count')
 
  useEffect(()=>{saveGrade(grade)},[grade])
@@ -55,6 +56,10 @@ export function useLearningNavigation():LearningNavigation{
    setGrade(parts[1] as Grade)
    setInitialMultiplicationUnit(parts[2] as 'equalGroups'|'repeatedAddition'|'arrays'|'skipCounting')
    setPage('multiplication')
+  }else if(parts[0]==='measurement'&&grades.includes(parts[1] as Grade)&&['length','mass','capacity','time','estimate'].includes(parts[2])){
+   setGrade(parts[1] as Grade)
+   setInitialMeasurementUnit(parts[2] as 'length'|'mass'|'capacity'|'time'|'estimate')
+   setPage('measurement')
   }else if(parts[0]==='patterns'&&grades.includes(parts[1] as Grade)&&['repeating','growing','number','rules','missing'].includes(parts[2])){
    setGrade(parts[1] as Grade)
    setInitialPatternUnit(parts[2] as 'repeating'|'growing'|'number'|'rules'|'missing')
@@ -69,5 +74,5 @@ export function useLearningNavigation():LearningNavigation{
    setPage('numbers')
   }
  }
- return {grade,page,initialAdditionUnit,initialSubtractionUnit,initialMultiplicationUnit,initialDivisionUnit,initialPatternUnit,initialNumberUnit,changeGrade,goHome,goParents,exploreNumbers,openCourse,openSkillReview}
+ return {grade,page,initialAdditionUnit,initialSubtractionUnit,initialMultiplicationUnit,initialDivisionUnit,initialPatternUnit,initialMeasurementUnit,initialNumberUnit,changeGrade,goHome,goParents,exploreNumbers,openCourse,openSkillReview}
 }
