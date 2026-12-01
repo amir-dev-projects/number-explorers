@@ -100,7 +100,7 @@ function makeQuestion(grade:Grade,unit:MoneyUnit,index:number):MoneyQuestion{
   ]
   const set=sets[round%sets.length]
   displayCoins=set.coinNames.map(name=>coins.find(x=>x.name===name)!)
-  if(level===2&&set.target>=1000)displayNotes=[notes[1]]
+  if(level===2&&set.target>=1500)displayNotes=[notes[1]]
   if(style===0){answer=set.label;prompt='Which combination makes '+formatMoney(set.target)+'?';kind='Make the same amount';hint='Add the value of each coin. The total should match the target amount.';explain=set.label+' makes '+formatMoney(set.target)+'.'}
   if(style===1){answer=formatMoney(set.target);prompt='What is the total value of '+set.label+'?';kind='Count a combination';hint='Add the value of every coin in the combination.';explain='The combination is worth '+formatMoney(set.target)+'.'}
   if(style===2){answer=set.wrong[0];prompt='Which of these amounts is NOT equal to '+formatMoney(set.target)+'?';kind='Spot the different value';hint='Check each combination by adding its coins.';explain=set.wrong[0]+' does not make '+formatMoney(set.target)+'.'}
