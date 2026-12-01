@@ -160,7 +160,7 @@ The application should be designed for static hosting and a project-site path (c
 
 ## Application implementation
 
-The first application slice is now in the repository: a responsive grade-selection home, a course roadmap for all curriculum strands, and an interactive Addition Island lesson. See [Phase 1 implementation notes](docs/implementation/phase-1.md). The app is built with React, TypeScript, and Vite, with a GitHub Actions workflow for GitHub Pages deployment. Other courses remain clearly marked as in development until their lessons meet the curriculum quality gate.
+The application now includes complete learning worlds for Number Sense, Addition Island, Subtraction Valley, Multiplication Forest, Division Kingdom, and Patterns & Relationships. Patterns & Relationships includes five learning steps across Kindergarten, Grade 1, and Grade 2, with 60 varied challenges per step, interactive sequence models, hints, feedback, and saved skill evidence. Other courses remain clearly marked as in development until their lessons meet the curriculum quality gate. The app is built with React, TypeScript, and Vite, with a GitHub Actions workflow for GitHub Pages deployment.
 
 ## Initial implementation sequence
 
