@@ -18,7 +18,14 @@ type AdditionTask = { a: number; b: number; prompt: string; strategy: string }
 type SubtractionTask = AdditionTask
 
 function choices(answer: number, alternatives: number[]): string[] {
-  return [answer, ...Array.from(new Set(alternatives)).filter(value => value !== answer).slice(0, 2)].map(String)
+  const result = [answer, ...Array.from(new Set(alternatives)).filter(value => value !== answer)]
+  for (let offset = 1; result.length < 3; offset++) {
+    for (const candidate of [Math.max(0, answer - offset), answer + offset]) {
+      if (!result.includes(candidate)) result.push(candidate)
+      if (result.length === 3) break
+    }
+  }
+  return result.slice(0, 3).map(String)
 }
 
 export function createAdditionPractice(grade: Grade, task: AdditionTask, mission: AdditionMission, difficulty: number): PracticeRound[] {
