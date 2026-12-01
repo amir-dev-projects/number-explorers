@@ -112,7 +112,7 @@ export function CanadianMoney({onBack}:{onBack:()=>void}){
   {tab==='shop'&&<>
    <h2 className="module-section-title">A little explorer shop</h2><p className="small-note">SHOP CHALLENGE {shopIndex+1} OF {shop.length}</p>
    <div className="shop-challenge">
-    <div className="shop-item"><span className="shop-item-icon">{current.item.startsWith('Apple')?'A':current.item.startsWith('Cupcake')?'C':current.item.startsWith('Ball')?'B':'}</span><strong>{current.item}</strong><b>{moneyLabel(current.price)}</b></div>
+    <div className="shop-item"><span className="shop-item-icon">{current.item.startsWith('Apple')?'A':current.item.startsWith('Cupcake')?'C':current.item.startsWith('Ball')?'B':'
     <p>Choose coins to make the exact price. You can use more than one coin!</p>
     <div className="shop-options">{coins.map(coin=><button type="button" key={coin.value} onClick={()=>addCoin(coin.value)} disabled={checked} className="shop-coin-choice"><img src={coin.image} alt=""/><span>{coin.name}</span><strong>{coin.display}</strong></button>)}</div>
     <div className="shop-total">
@@ -126,8 +126,7 @@ export function CanadianMoney({onBack}:{onBack:()=>void}){
    </div>
   </>}
  </section>
-}
-}</span><strong>{current.item}</strong><b>{moneyLabel(current.price)}</b></div>
+}}</span><strong>{current.item}</strong><b>{moneyLabel(current.price)}</b></div>
     <p>Choose coins to make the exact price. You can use more than one coin!</p>
     <div className="shop-options">{coins.map(coin=><button type="button" key={coin.value} onClick={()=>addCoin(coin.value)} disabled={checked} className="shop-coin-choice"><img src={coin.image} alt=""/><span>{coin.name}</span><strong>{coin.display}</strong></button>)}</div>
     <div className="shop-total">
