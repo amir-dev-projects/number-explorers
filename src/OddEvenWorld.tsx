@@ -102,7 +102,7 @@ export function OddEvenWorld({grade,initialUnit='pairs',onSkillAttempt,onComplet
  const level=grade==='Kindergarten'?0:grade==='Grade 1'?1:2
  const lesson=copy[grade][unit]
  const bank=useMemo(()=>Array.from({length:60},(_,i)=>makeQuestion(grade,unit,i)),[grade,unit])
- const current=bank[index],correct=answer===current.answer,skillKey='odd-even-'+grade+'-'+unit
+ const current=bank[index],correct=answer===current.answer,skillKey='oddEven-'+grade+'-'+unit
  const pairCount=Math.floor(current.number/2),leftover=current.number%2
  function reset(next:OddEvenUnit){setUnit(next);setIndex(0);setAnswer(null);setHint(false);setCompleted(false)}
  function choose(option:string){if(answer!==null)return;setAnswer(option);onSkillAttempt(skillKey,option===current.answer)}
