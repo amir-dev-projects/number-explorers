@@ -932,3 +932,20 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .money-complete p{max-width:560px;margin:0 auto 16px;color:#6d8272;font-size:12px;line-height:1.6}
 @media(max-width:700px){.money-unit-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.money-teaching{grid-template-columns:1fr}.money-world-coin-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:430px){.money-unit-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.money-options{grid-template-columns:1fr}.money-world-note-gallery{grid-template-columns:1fr}.money-world-coin-gallery button{min-height:110px}.money-world-coin-gallery img{width:58px;height:58px}}
+
+
+/* Parent dashboard: progress across every learning world */
+.parent-course-overview{margin-top:16px}
+.parent-course-progress-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.parent-course-progress{min-width:0;padding:13px;border:1px solid #e4ebf2;border-radius:11px;background:#fff}
+.parent-course-progress-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.parent-course-progress-heading>strong{color:#3f5872;font-size:12px}
+.parent-course-progress-heading>span{flex:0 0 auto;padding:4px 7px;border-radius:7px;background:#f0f3f6;color:#748397;font-size:9px;font-weight:850}
+.parent-course-progress-heading>span.started{background:#eef5fb;color:#4d7598}
+.parent-course-progress-heading>span.complete{background:#edf7ef;color:#4b8058}
+.parent-course-progress-track{height:8px;overflow:hidden;border-radius:8px;background:#edf1f5}
+.parent-course-progress-track>i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#91b5d0,#4d84aa);transition:width .25s ease}
+.parent-course-progress-meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#8492a1;font-size:9px;line-height:1.4}
+.parent-course-progress-meta span:last-child{text-align:right;white-space:nowrap}
+@media(max-width:680px){.parent-course-progress-list{grid-template-columns:1fr}}
+@media(max-width:420px){.parent-course-progress-meta{flex-direction:column;gap:3px}.parent-course-progress-meta span:last-child{text-align:left}}
