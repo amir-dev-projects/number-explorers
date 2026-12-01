@@ -112,32 +112,18 @@ export function CanadianMoney({onBack}:{onBack:()=>void}){
   {tab==='shop'&&<>
    <h2 className="module-section-title">A little explorer shop</h2><p className="small-note">SHOP CHALLENGE {shopIndex%shop.length+1} OF {shop.length}</p>
    <div className="shop-challenge">
-    <div className="shop-item"><span className="shop-item-icon">{current.item.startsWith('Apple')?'A':current.item.startsWith('Cupcake')?'C':current.item.startsWith('Ball')?'B':'
-    <p>Choose coins to make the exact price. You can use more than one coin!</p>
-    <div className="shop-options">{coins.map(coin=><button type="button" key={coin.value} onClick={()=>addCoin(coin.value)} disabled={checked} className="shop-coin-choice"><img src={coin.image} alt=""/><span>{coin.name}</span><strong>{coin.display}</strong></button>)}</div>
-    <div className="shop-total">
-     <div><span>Your coins</span><strong>{selectedCoins.length?selectedCoins.map((value,index)=><button type="button" key={index} className="selected-shop-coin" title="Remove this coin" aria-label={'Remove '+moneyLabel(value)+' coin'} onClick={()=>{if(!checked)setSelectedCoins(previous=>previous.filter((_,i)=>i!==index))}}>{moneyLabel(value)} ×</button>):'Choose some coins above'}</strong></div>
-     <div><span>Your total</span><strong>{moneyLabel(total)}</strong></div><div><span>Price</span><strong>{moneyLabel(current.price)}</strong></div>
+     <div className="shop-item"><span className="shop-item-icon">{current.item.startsWith('Apple')?'A':current.item.startsWith('Cupcake')?'C':current.item.startsWith('Ball')?'B':'$'}</span><strong>{current.item}</strong><b>{moneyLabel(current.price)}</b></div>
+     <p>Choose coins to make the exact price. You can use more than one coin!</p>
+     <div className="shop-options">{coins.map(coin=><button type="button" key={coin.value} onClick={()=>addCoin(coin.value)} disabled={checked} className="shop-coin-choice"><img src={coin.image} alt=""/><span>{coin.name}</span><strong>{coin.display}</strong></button>)}</div>
+     <div className="shop-total">
+      <div><span>Your coins</span><strong>{selectedCoins.length?selectedCoins.map((value,index)=><button type="button" key={index} className="selected-shop-coin" title="Remove this coin" aria-label={'Remove '+moneyLabel(value)+' coin'} onClick={()=>{if(!checked)setSelectedCoins(previous=>previous.filter((_,i)=>i!==index))}}>{moneyLabel(value)} ×</button>):'Choose some coins above'}</strong></div>
+      <div><span>Your total</span><strong>{moneyLabel(total)}</strong></div><div><span>Price</span><strong>{moneyLabel(current.price)}</strong></div>
+     </div>
+     <div className="shop-actions"><button type="button" className="secondary-button" onClick={resetShop}>Start again</button><button type="button" className="primary-button" onClick={()=>setChecked(true)} disabled={!selectedCoins.length||checked}>Check my coins</button></div>
+     {checked&&<div className={exact?'feedback success':'feedback'}>{exact?'Perfect! You made the exact amount. Well done!':total<current.price?'You need '+moneyLabel(current.price-total)+' more. Add another coin.':'That is '+moneyLabel(total-current.price)+' too much. Remove a coin and try again.'}</div>}
+     {checked&&exact&&<button type="button" className="primary-button" onClick={nextShopItem}>Next shop item →</button>}
+     <p className="small-note">Explorer hint: {current.hint}</p>
     </div>
-    <div className="shop-actions"><button type="button" className="secondary-button" onClick={resetShop}>Start again</button><button type="button" className="primary-button" onClick={()=>setChecked(true)} disabled={!selectedCoins.length||checked}>Check my coins</button></div>
-    {checked&&<div className={exact?'feedback success':'feedback'}>{exact?'Perfect! You made the exact amount. Well done!':total<current.price?'You need '+moneyLabel(current.price-total)+' more. Add another coin.':'That is '+moneyLabel(total-current.price)+' too much. Remove a coin and try again.'}</div>}
-    {checked&&exact&&<button type="button" className="primary-button" onClick={nextShopItem}>Next shop item →</button>}
-    <p className="small-note">Explorer hint: {current.hint}</p>
-   </div>
-  </>}
- </section>
-}}</span><strong>{current.item}</strong><b>{moneyLabel(current.price)}</b></div>
-    <p>Choose coins to make the exact price. You can use more than one coin!</p>
-    <div className="shop-options">{coins.map(coin=><button type="button" key={coin.value} onClick={()=>addCoin(coin.value)} disabled={checked} className="shop-coin-choice"><img src={coin.image} alt=""/><span>{coin.name}</span><strong>{coin.display}</strong></button>)}</div>
-    <div className="shop-total">
-     <div><span>Your coins</span><strong>{selectedCoins.length?selectedCoins.map((value,index)=><button type="button" key={index} className="selected-shop-coin" title="Remove this coin" aria-label={'Remove '+moneyLabel(value)+' coin'} onClick={()=>{if(!checked)setSelectedCoins(previous=>previous.filter((_,i)=>i!==index))}}>{moneyLabel(value)} ×</button>):'Choose some coins above'}</strong></div>
-     <div><span>Your total</span><strong>{moneyLabel(total)}</strong></div><div><span>Price</span><strong>{moneyLabel(current.price)}</strong></div>
-    </div>
-    <div className="shop-actions"><button type="button" className="secondary-button" onClick={resetShop}>Start again</button><button type="button" className="primary-button" onClick={()=>setChecked(true)} disabled={!selectedCoins.length||checked}>Check my coins</button></div>
-    {checked&&<div className={exact?'feedback success':'feedback'}>{exact?'Perfect! You made the exact amount. Well done!':total<current.price?'You need '+moneyLabel(current.price-total)+' more. Add another coin.':'That is '+moneyLabel(total-current.price)+' too much. Remove a coin and try again.'}</div>}
-    {checked&&exact&&<button type="button" className="primary-button" onClick={nextShopItem}>Next shop item →</button>}
-    <p className="small-note">Explorer hint: {current.hint}</p>
-   </div>
-  </>}
- </section>
+   </>}
+  </section>
 }
