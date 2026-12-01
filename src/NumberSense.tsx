@@ -2,15 +2,40 @@ import {useState} from 'react'
 import {names,data,pairs,build,counts} from './data/lessons'
 import type {Grade,Unit} from './data/lessons'
 
+type NumberChallenge={kind:string;prompt:string;options:string[];correct:string;hint:string;feedback:string;visual:number}
+
 type Props={grade:Grade;initialUnit?:Unit;finishedUnits:Record<string,boolean>;onSkillAttempt:(key:string,correct:boolean)=>void;onComplete:(key:string)=>void;onBack:()=>void}
 
+
+function makeNumberChallenges(grade:Grade,unit:Unit,seed:number):NumberChallenge[]{
+ const rounds:NumberChallenge[]=[]
+ const max=grade==='Kindergarten'?20:1000
+ for(let i=0;i<60;i++){
+  const value=grade==='Kindergarten'?1+((seed+i*7)%20):Math.abs(seed+i*(i<20?7:i<40?17:31))%1000
+  let correct=value
+  let prompt='How many are there?'
+  let kind='Count the collection'
+  let hint='Count each object once. The last number tells how many.'
+  let feedback='There are '+value+' altogether.'
+  let visual=value
+  if(unit==='represent'){kind='Match the number';prompt='Which number matches the model?';hint='Read the hundreds, tens and ones, then combine them.';feedback='The model represents '+value+'.'}
+  if(unit==='compare'){const other=Math.max(0,Math.min(max-1,value+(i%2===0?Math.max(1,Math.floor(i/20)*10+1):-Math.max(1,Math.floor(i/20)*10+1))));correct=Math.max(value,other);kind='Compare the numbers';prompt='Which number is greater: '+value+' or '+other+'?';hint='Compare the highest place first. If it matches, move to the next place.';feedback=correct+' is the greater number.';visual=correct}
+  if(unit==='compose'){kind='Build the number';prompt='Which parts make '+value+'?';hint='Add the parts. Their total must stay the same.';feedback='The parts must add up to '+value+'.'}
+  const delta=grade==='Kindergarten'?1:i<20?1:i<40?10:100
+  const options=unit==='compose'?[String(Math.floor(value/100)*100)+' + '+String(Math.floor(value%100/10)*10)+' + '+String(value%10),String(value+1),String(Math.max(0,value-1))]:[String(correct),String(Math.max(0,correct-delta)),String(Math.min(max,correct+delta)),String(Math.min(max,correct+delta*2))]
+  rounds.push({kind,prompt,options:Array.from(new Set(options)),correct:unit==='compose'?options[0]:String(correct),hint,feedback,visual})
+ }
+ return rounds
+}
+
 export function NumberSense({grade,initialUnit='count',finishedUnits,onSkillAttempt,onComplete,onBack}:Props){
- const [unit,setUnit]=useState<Unit>(initialUnit),[step,setStep]=useState(0),[answer,setAnswer]=useState<number|null>(null),[hint,setHint]=useState(false),[done,setDone]=useState(false),[counted,setCounted]=useState(0)
+ const [unit,setUnit]=useState<Unit>(initialUnit),[step,setStep]=useState(0),[answer,setAnswer]=useState<string|null>(null),[hint,setHint]=useState(false),[done,setDone]=useState(false),[counted,setCounted]=useState(0),[questionIndex,setQuestionIndex]=useState(0),[sessionSize,setSessionSize]=useState(60)
  const [chartMode,setChartMode]=useState<'1'|'2'|'3'|'4'|'5'|'10'>('1'),[selectedNumber,setSelectedNumber]=useState(grade==='Grade 1'?243:grade==='Grade 2'?507:1),[showFullChart,setShowFullChart]=useState(grade!=='Kindergarten'),[chartStart,setChartStart]=useState(grade==='Grade 1'?200:grade==='Grade 2'?500:0)
  const lesson=data[grade][unit],pair=pairs[grade],parts=build[grade],n=counts[grade]
  const patternStep=Number(chartMode),chartEnd=Math.min(chartStart+100,1000),patternFirst=Math.ceil(chartStart/patternStep)*patternStep,patternSequence=Array.from({length:Math.floor((chartEnd-patternFirst)/patternStep)+1},(_,i)=>patternFirst+i*patternStep),tens=Math.floor(selectedNumber/10),ones=selectedNumber%10
- function reset(){setStep(0);setAnswer(null);setHint(false);setDone(false);setCounted(0)}
+ function reset(){setStep(0);setAnswer(null);setHint(false);setDone(false);setCounted(0);setQuestionIndex(0);setSessionSize(60)}
  function complete(){const k=grade+'-'+unit;if(!finishedUnits[k])onComplete(k);setDone(true)}
+ const bank=makeNumberChallenges(grade,unit,selectedNumber),session=bank.slice(0,sessionSize),current=session[questionIndex]
  const practiceNumber=selectedNumber
  const hundredsValue=Math.floor(practiceNumber/100)*100
  const tensValue=Math.floor((practiceNumber%100)/10)*10
@@ -29,14 +54,19 @@ export function NumberSense({grade,initialUnit='count',finishedUnits,onSkillAtte
  {unit==='compare'&&<><div className="compare-board"><div className="compare-number">{pair[0]}</div><span className="compare-versus">OR</span><div className="compare-number">{pair[1]}</div></div><p className="instruction">Which number is greater? Think about the highest place value first.</p><div className="teaching-note"><strong>Compare step by step</strong><p>{grade==='Kindergarten'?'Match one object from each group. The group with objects left over has more.':'Compare hundreds first. If they match, compare tens, then ones. The first place that is different decides which number is greater.'}</p></div></>}
  {unit==='compose'&&<><div className="build-number"><div className="build-total">{parts.n}</div><div className="build-parts">{parts.parts.map((v,i)=><div key={i}><strong>{v}</strong><span>{grade==='Kindergarten'?'part':i===0?'hundreds':i===1?'tens':'ones'}</span></div>)}</div><p>{parts.parts.join(' + ')} = {parts.n}</p></div><div className="teaching-note"><strong>Keep the amount the same</strong><p>{grade==='Kindergarten'?'Move one counter from one part to the other. The total stays 5.':'One hundred can be exchanged for ten tens. The total remains '+parts.n+'.'}</p></div></>}
  <button type="button" className="primary-button" onClick={()=>setStep(2)}>Try it yourself →</button></div>}
- {step===2&&<div className="lesson-card"><span className="step-label">3 · YOUR TURN</span><h2>{unit==='count'?'How many objects are in this group?':unit==='represent'?'Choose the numeral that matches.':unit==='compare'?'Which number is greater?':'Which expression builds the number?'}</h2>
- {unit==='count'&&<><p>{grade==='Kindergarten'?'Count each object once. How many are there?':'Use the place-value model. How many are there altogether?'}</p>{grade==='Kindergarten'?<div className="practice-objects">{Array.from({length:n},(_,i)=><span key={i}/>)}</div>:<div className="number-practice-model"><div><strong>{Math.floor(practiceNumber/100)}</strong><span>hundreds</span></div><div><strong>{Math.floor((practiceNumber%100)/10)}</strong><span>tens</span></div><div><strong>{practiceNumber%10}</strong><span>ones</span></div></div>}</>}
- {unit==='represent'&&<><p>Which numeral matches the place-value model?</p>{grade!=='Kindergarten'&&<div className="number-practice-model"><div><strong>{Math.floor(practiceNumber/100)}</strong><span>hundreds</span></div><div><strong>{Math.floor((practiceNumber%100)/10)}</strong><span>tens</span></div><div><strong>{practiceNumber%10}</strong><span>ones</span></div></div>}</>}
- {unit==='compare'&&<><p>Choose the greater number. Compare hundreds, tens and ones in order.</p>{grade==='Kindergarten'?<div className="compare-board"><div className="compare-number">{pair[0]}</div><span className="compare-versus">OR</span><div className="compare-number">{pair[1]}</div></div>:<div className="compare-board"><div className="compare-number">{practiceNumber}</div><span className="compare-versus">OR</span><div className="compare-number">{compareNumber}</div></div>}</>}
- {unit==='compose'&&<><p>Choose the correct expanded form of {grade==='Kindergarten'?parts.n:practiceNumber}.</p>{grade!=='Kindergarten'&&<div className="number-practice-model compact"><div><strong>{hundredsValue}</strong><span>hundreds</span></div><div><strong>{tensValue}</strong><span>tens</span></div><div><strong>{onesValue}</strong><span>ones</span></div></div>}</>}
- <div className={unit==='compose'?'answer-options vertical-options':'answer-options'}>{(unit==='compose'?(grade==='Kindergarten'?['2 + 3','1 + 3','2 + 2']:options):options).map((v,i)=>{const value=unit==='compose'?(grade==='Kindergarten'?i:(v===expandedForm?0:i+1)):Number(v);return <button type="button" key={String(v)} className={answer===value?'answer-choice selected-answer':'answer-choice'} aria-pressed={answer===value} onClick={()=>setAnswer(value)}>{v}</button>})}</div>
- {answer!==null&&<div className={answer===correct?'feedback success':'feedback'}>{answer===correct?'That is correct. You showed your number thinking.':'Not quite. Look at the objects or place-value model again, then try another strategy.'}</div>}
- {hint&&<div className="hint-box"><strong>A helpful hint</strong><p>{unit==='count'?'Point to one object at a time. Keep track of the ones you have counted.':unit==='represent'?'Look at each place in order: hundreds, tens, then ones.':unit==='compare'?'Start with the leftmost digit. Only move to the next place if the digits are equal.':'Break the number into parts and add their values to check.'}</p></div>}
- <div className="practice-actions"><button type="button" className="secondary-button" onClick={()=>setHint(x=>!x)}>{hint?'Hide hint':'Show me a hint'}</button><button type="button" className="primary-button" onClick={()=>{if(!done){if(answer===correct){onSkillAttempt(grade+'-number-'+unit,true);complete()}else{onSkillAttempt(grade+'-number-'+unit,false);setHint(true)}}}}>Check my learning →</button></div>{done&&<div className="feedback success">You completed this learning step. Try another Number Sense topic when you are ready.</div>}</div>}
+
+ {step===2&&<div className="lesson-card"><span className="step-label">3 · PRACTISE & EXPLORE</span>
+ <div className="practice-round-heading"><span>CHALLENGE {questionIndex+1} OF {session.length}</span><strong>{current.kind}</strong></div>
+ <div className="practice-round-track">{session.map((_,i)=><i key={i} className={i<questionIndex?'passed':i===questionIndex?'current':''}/>)}</div>
+ <div className="number-session-picker"><span>Choose a practice session</span>{([10,30,60] as const).map(size=><button type="button" key={size} className={sessionSize===size?'active':''} aria-pressed={sessionSize===size} onClick={()=>{setSessionSize(size);setQuestionIndex(0);setAnswer(null);setHint(false);setDone(false)}}>{size} challenges</button>)}</div>
+ <h2>{current.prompt}</h2>
+ {current.kind==='Count the collection'&&<div className="practice-objects">{Array.from({length:Math.min(current.visual,30)},(_,i)=><span key={i}/>)}</div>}
+ {current.kind==='Match the number'&&<div className="number-practice-model"><div><strong>{Math.floor(current.visual/100)}</strong><span>hundreds</span></div><div><strong>{Math.floor(current.visual%100/10)}</strong><span>tens</span></div><div><strong>{current.visual%10}</strong><span>ones</span></div></div>}
+ <div className={unit==='compose'?'answer-options vertical-options':'answer-options'}>{current.options.map(option=><button type="button" key={option} className={answer===option?'answer-choice selected-answer':'answer-choice'} aria-pressed={answer===option} onClick={()=>setAnswer(option)}>{option}</button>)}</div>
+ {answer!==null&&<div className={answer===current.correct?'feedback success':'feedback'}>{answer===current.correct?current.feedback:'Not quite. Look at the model and try another way.'}</div>}
+ {hint&&<div className="hint-box"><strong>A helpful hint</strong><p>{current.hint}</p></div>}
+ <div className="practice-actions"><button type="button" className="secondary-button" onClick={()=>setHint(x=>!x)}>{hint?'Hide hint':'Show me a hint'}</button><button type="button" className="primary-button" disabled={answer===null||done} onClick={()=>{if(answer===current.correct){onSkillAttempt(grade+'-number-'+unit,true);if(questionIndex===session.length-1){if(sessionSize===60)complete();else setDone(true)}else{setQuestionIndex(x=>x+1);setAnswer(null);setHint(false)}}else{onSkillAttempt(grade+'-number-'+unit,false);setHint(true)}}}>{answer===current.correct?(questionIndex===session.length-1?'Finish session':'Next challenge →'):'Check my answer'}</button></div>
+ {done&&<div className="feedback success">You completed all {session.length} challenges. Great number thinking!</div>}</div>}
+
  </div><aside className="coach-card"><img src="https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/clock-tower/16-clock-master.webp" alt="The Number Explorers boy, girl and dog learning companions"/><span className="coach-label">A NOTE FROM YOUR EXPLORERS</span><h3>{step===2?'Take your time.':'Let’s discover together.'}</h3><p>{step===0?'Every mathematician starts by noticing, asking questions and trying an idea. You can use objects, pictures or words to show what you think.':step===1?'Look closely at the objects and number model. The pictures are here to help you understand the mathematics.':'There is no race. If you are unsure, use the hint and try a different way to show your thinking.'}</p><div className="coach-tip"><strong>Remember</strong><span>{lesson.goal}</span></div></aside></div></section>)
 }
