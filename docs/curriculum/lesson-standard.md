@@ -65,7 +65,19 @@ Use a purposeful mix:
 - solving a contextual problem;
 - identifying and correcting an error.
 
-Increase difficulty gradually. Vary the surface details while preserving the concept being assessed. Avoid random question generation that creates invalid, ambiguous, or age-inappropriate problems.
+**Exercise-bank baseline:** each learning unit should offer at least 60 valid, meaningfully varied challenges as the initial product standard. A shorter session may present a subset, but the unit should retain a substantial bank for repeat visits. Do not meet the target by changing only names or numbers.
+
+Include multiple question styles across the bank, selected for the concept and grade:
+- recognition and matching;
+- building or manipulating quantities;
+- drawing or selecting a representation;
+- completing a number sentence or missing value;
+- explaining or demonstrating a strategy;
+- solving a contextual problem;
+- identifying and correcting an error;
+- comparing, sorting, classifying, or finding a pattern where appropriate.
+
+Increase difficulty gradually. Vary the surface details while preserving the concept being assessed. Avoid random question generation that creates invalid, ambiguous, or age-inappropriate problems. Generated questions must have a verified correct answer, plausible but unambiguous distractors, and a hint that supports reasoning without giving away the answer.
 
 ## 6. Feedback and hints
 
@@ -125,6 +137,11 @@ A module is ready only when reviewers can answer yes to the following:
 - Are there concrete and visual representations?
 - Are worked examples explained step by step?
 - Does guided practice provide useful hints?
+- Does independent practice include at least 60 meaningful challenges per unit?
+- Are multiple question formats represented, rather than superficial number/name changes?
+- Are the visual interactions purposeful and usable on touch screens?
+- Are generated answers, distractors, hints, and feedback mathematically verified?
+- Does the bank support repeated visits and progressive challenge?
 - Does independent practice vary the question format?
 - Are likely misconceptions addressed?
 - Is there a meaningful real-life application?
