@@ -76,12 +76,12 @@ function makeQuestion(grade:Grade,unit:MoneyUnit,index:number):MoneyQuestion{
   displayCoins=set.flatMap((coin,i)=>Array.from({length:counts[i]},()=>coin))
   if(level===2&&round%3===0){const note=notePool[round%notePool.length];displayNotes=[note]}
   const total=displayCoins.reduce((sum,x)=>sum+x.value,0)+displayNotes.reduce((sum,x)=>sum+x.value,0)
-  const coinCount=displayCoins.length+displayNotes.length
+  const coinCount=displayCoins.length+displayNotes.length,removed=displayCoins[0]
   if(style===0){answer=formatMoney(total);prompt='What is the total value of the money shown?';kind='Count the money';hint='Add the value of each coin and banknote. Keep dollars and cents together.';explain='The money adds up to '+answer+'.'}
   if(style===1){answer=String(coinCount);prompt='How many coins and banknotes are shown?';kind='Count the pieces';hint='Count each coin and each banknote once.';explain='There are '+coinCount+' pieces of money altogether.'}
   if(style===2){const most=[...displayCoins,...displayNotes].sort((a,b)=>b.value-a.value)[0];answer=most.name;prompt='Which piece of money has the greatest value?';kind='Find the greatest value';hint='Compare the value of each coin and banknote.';explain=most.name+' has the greatest value in this collection.'}
   if(style===3){answer=formatMoney(100-total%100);if(total%100===0)answer='0¢';prompt='How much more is needed to reach the next whole dollar?';kind='Reach the next dollar';hint='A whole dollar is 100 cents. Find the difference between the cents and 100.';explain='The collection has '+formatMoney(total)+'. It needs '+answer+' to reach the next whole dollar.'}
-  if(style===4){const removed=displayCoins[0];answer=formatMoney(total-removed.value);prompt='If you remove one '+removed.name.toLowerCase()+', how much money remains?';kind='Take away a coin';hint='Find the total, then subtract the value of the coin being removed.';explain=formatMoney(total)+' − '+removed.display+' = '+answer+'.'}
+  if(style===4){answer=formatMoney(total-removed.value);prompt='If you remove one '+removed.name.toLowerCase()+', how much money remains?';kind='Take away a coin';hint='Find the total, then subtract the value of the coin being removed.';explain=formatMoney(total)+' − '+removed.display+' = '+answer+'.'}
   if(style===5){answer=formatMoney(total);prompt='Which amount is the same as the value of all these coins and notes together?';kind='Check the total';hint='Add the values carefully. You can group the cents and dollars.';explain='The full collection is worth '+answer+'.'}
   wrong=[formatMoney(total+5),formatMoney(Math.max(0,total-5)),formatMoney(total+10)]
   if(style===1)wrong=[String(coinCount+1),String(Math.max(0,coinCount-1)),String(coinCount+2)]
