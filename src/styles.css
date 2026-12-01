@@ -959,3 +959,24 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .next-adventure-copy p{margin:0;color:#718398;font-size:11px;line-height:1.5}
 .next-adventure-card>.primary-button{white-space:nowrap}
 @media(max-width:620px){.next-adventure-card{grid-template-columns:44px minmax(0,1fr);gap:11px;padding:14px}.next-adventure-number{width:40px;height:40px}.next-adventure-card>.primary-button{grid-column:1/-1;width:100%}}
+
+
+/* Three-digit place-value models for Grade 2 operations */
+.place-value-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px}
+.place-value-mini span{padding:4px 6px;border-radius:6px;background:#eef4f8;color:#486983;font-size:9px;font-weight:850}
+.place-value-builder{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;padding:13px;margin:10px 0;border:1px solid #dfe8ef;border-radius:11px;background:#f7fafc}
+.place-value-builder>div{display:flex;flex-direction:column;gap:5px;min-width:120px;padding:9px;border-radius:8px;background:#fff}
+.place-value-builder small,.place-value-columns small,.subtraction-place-model small{color:#8494a4;font-size:9px;font-weight:900;letter-spacing:.4px}
+.place-value-builder strong{color:#365f81;font-size:11px;line-height:1.5}
+.place-value-builder>b{color:#7e93a5;font-size:17px}
+.place-value-columns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;padding:13px;margin:10px 0;border:1px solid #dfe8ef;border-radius:11px;background:#f7fafc}
+.place-value-columns>div{display:flex;flex-direction:column;gap:5px;min-width:105px;padding:9px;border-radius:8px;background:#fff;text-align:center}
+.place-value-columns strong{color:#365f81;font-size:11px;line-height:1.5}
+.place-value-columns>b{color:#7e93a5;font-size:16px}
+.addition-place-model.place-model-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subtraction-place-model{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px;margin:12px 0;border:1px solid #dfe8ef;border-radius:11px;background:#f7fafc}
+.subtraction-place-model>div{display:flex;flex-direction:column;gap:5px;padding:9px;border-radius:8px;background:#fff}
+.subtraction-place-model strong{color:#365f81;font-size:11px;line-height:1.5}
+.subtraction-place-model p{grid-column:1/-1;margin:0;color:#718398;font-size:10px;line-height:1.5}
+.builder-actions{flex-wrap:wrap}
+@media(max-width:520px){.addition-place-model.place-model-three,.subtraction-place-model{grid-template-columns:1fr}.place-value-builder>div,.place-value-columns>div{min-width:90px}}
