@@ -22,7 +22,8 @@ function makeNumberChallenges(grade:Grade,unit:Unit,seed:number):NumberChallenge
   if(unit==='compare'){const other=Math.max(0,Math.min(max-1,value+(i%2===0?Math.max(1,Math.floor(i/20)*10+1):-Math.max(1,Math.floor(i/20)*10+1))));correct=Math.max(value,other);kind='Compare the numbers';prompt='Which number is greater: '+value+' or '+other+'?';hint='Compare the highest place first. If it matches, move to the next place.';feedback=correct+' is the greater number.';visual=correct}
   if(unit==='compose'){kind='Build the number';prompt='Which parts make '+value+'?';hint='Add the parts. Their total must stay the same.';feedback='The parts must add up to '+value+'.'}
   const delta=grade==='Kindergarten'?1:i<20?1:i<40?10:100
-  const options=unit==='compose'?[String(Math.floor(value/100)*100)+' + '+String(Math.floor(value%100/10)*10)+' + '+String(value%10),String(value+1),String(Math.max(0,value-1))]:[String(correct),String(Math.max(0,correct-delta)),String(Math.min(max,correct+delta)),String(Math.min(max,correct+delta*2))]
+  const parts=grade==='Kindergarten'?Math.floor(value/2)+' + '+(value-Math.floor(value/2)):String(Math.floor(value/100)*100)+' + '+String(Math.floor(value%100/10)*10)+' + '+String(value%10)
+  const options=unit==='compose'?[parts,String(value+1),String(Math.max(0,value-1))]:[String(correct),String(Math.max(0,correct-delta)),String(Math.min(max,correct+delta)),String(Math.min(max,correct+delta*2))]
   rounds.push({kind,prompt,options:Array.from(new Set(options)),correct:unit==='compose'?options[0]:String(correct),hint,feedback,visual})
  }
  return rounds
@@ -60,7 +61,7 @@ export function NumberSense({grade,initialUnit='count',finishedUnits,onSkillAtte
  <div className="practice-round-track">{session.map((_,i)=><i key={i} className={i<questionIndex?'passed':i===questionIndex?'current':''}/>)}</div>
  <div className="number-session-picker"><span>Choose a practice session</span>{([10,30,60] as const).map(size=><button type="button" key={size} className={sessionSize===size?'active':''} aria-pressed={sessionSize===size} onClick={()=>{setSessionSize(size);setQuestionIndex(0);setAnswer(null);setHint(false);setDone(false)}}>{size} challenges</button>)}</div>
  <h2>{current.prompt}</h2>
- {current.kind==='Count the collection'&&<div className="practice-objects">{Array.from({length:Math.min(current.visual,30)},(_,i)=><span key={i}/>)}</div>}
+ {current.kind==='Count the collection'&&(grade==='Kindergarten'?<div className="practice-objects">{Array.from({length:current.visual},(_,i)=><span key={i}/>)}</div>:<div className="number-practice-model"><div><strong>{Math.floor(current.visual/100)}</strong><span>hundreds</span></div><div><strong>{Math.floor(current.visual%100/10)}</strong><span>tens</span></div><div><strong>{current.visual%10}</strong><span>ones</span></div></div>)}
  {current.kind==='Match the number'&&<div className="number-practice-model"><div><strong>{Math.floor(current.visual/100)}</strong><span>hundreds</span></div><div><strong>{Math.floor(current.visual%100/10)}</strong><span>tens</span></div><div><strong>{current.visual%10}</strong><span>ones</span></div></div>}
  <div className={unit==='compose'?'answer-options vertical-options':'answer-options'}>{current.options.map(option=><button type="button" key={option} className={answer===option?'answer-choice selected-answer':'answer-choice'} aria-pressed={answer===option} onClick={()=>setAnswer(option)}>{option}</button>)}</div>
  {answer!==null&&<div className={answer===current.correct?'feedback success':'feedback'}>{answer===current.correct?current.feedback:'Not quite. Look at the model and try another way.'}</div>}
