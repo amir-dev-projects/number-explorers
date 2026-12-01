@@ -58,8 +58,9 @@ function makeQuestion(grade:Grade,unit:MoneyUnit,index:number):MoneyQuestion{
   if(style===2){answer=formatMoney(high.value-low.value);prompt='How much more is the '+high.name.toLowerCase()+' worth than the '+low.name.toLowerCase()+'?';kind='Find the difference';hint='Subtract the smaller value from the larger value.';explain=high.display+' − '+low.display+' = '+answer+'.'}
   if(style===3){const match=high.name==='Dime'?'2 nickels':high.name==='Quarter'?'5 nickels':high.name==='Loonie'?'4 quarters':'2 loonies';answer=match;prompt='Which coin combination has the same value as one '+high.name.toLowerCase()+'?';kind='Find an equal value';hint='Add the smaller coin values to make the larger coin value.';explain=match+' has the same value as one '+high.name.toLowerCase()+'.'}
   if(style===4){answer='Four quarters';prompt='What is another way to make one dollar?';kind='Make one dollar';hint='A quarter is worth 25 cents. Count four quarters.';explain='Four quarters make 100 cents, which is one dollar.';displayCoins=[coins[2],coins[2],coins[2],coins[2]]}
-  if(style===5){answer='Two loonies';prompt='What is another way to make two dollars?';kind='Make two dollars';hint='A loonie is worth one dollar.';explain='Two loonies make $2, the same value as one toonie.';displayCoins=[coins[3],coins[3]]}
-  wrong=style===0||style===1?coinPool.filter(x=>x.name!==answer).slice(0,3).map(x=>x.name):style===2?[formatMoney(high.value),formatMoney(low.value),formatMoney(high.value+low.value)]:style===3?high.name==='Dime'?['1 nickel','1 quarter','2 quarters']:high.name==='Quarter'?['2 dimes','1 dime','2 quarters']:high.name==='Loonie'?['1 nickel','1 dime','1 quarter']:['1 loonie','4 dimes','1 quarter']:style===4?['2 quarters','2 dimes','1 toonie']:['1 loonie','4 dimes','1 quarter']
+  if(style===5&&level>0){const note=notePool[0];answer=note.name;prompt='Which is worth more: a '+note.display+' banknote or a toonie?';kind='Compare a coin and a banknote';model='compare';displayNotes=[note];displayCoins=[coins[4]];hint='Compare the dollar values printed on the note and the coin.';explain=note.display+' is worth more than a toonie worth $2.'}
+  else if(style===5){answer='Two loonies';prompt='What is another way to make two dollars?';kind='Make two dollars';hint='A loonie is worth one dollar.';explain='Two loonies make $2, the same value as one toonie.';displayCoins=[coins[3],coins[3]]}
+  wrong=style===0||style===1?coinPool.filter(x=>x.name!==answer).slice(0,3).map(x=>x.name):style===2?[formatMoney(high.value),formatMoney(low.value),formatMoney(high.value+low.value)]:style===3?high.name==='Dime'?['1 nickel','1 quarter','2 quarters']:high.name==='Quarter'?['2 dimes','1 dime','2 quarters']:high.name==='Loonie'?['1 nickel','1 dime','1 quarter']:['1 loonie','4 dimes','1 quarter']:style===4?['2 quarters','2 dimes','1 toonie']:level>0?['Toonie','Loonie','Ten-dollar note']:['1 loonie','4 dimes','1 quarter']
   return {kind,prompt,answer,options:options(answer,wrong),hint,explain,model,coins:displayCoins,notes:[]}
  }
  if(unit==='count'){
@@ -157,7 +158,7 @@ export function CanadianMoneyWorld({grade,initialUnit='meet',onSkillAttempt,onCo
  const lesson=copy[grade][unit]
  const bank=useMemo(()=>Array.from({length:60},(_,i)=>makeQuestion(grade,unit,i)),[grade,unit])
  const current=bank[index],correct=answer===current.answer,skillKey='money-'+grade+'-'+unit
- const pool=grade==='Kindergarten'?coins.slice(0,3):coins
+ const pool=coins
  function reset(next:MoneyUnit){setUnit(next);setIndex(0);setAnswer(null);setHint(false);setCompleted(false)}
  function choose(option:string){if(answer!==null)return;setAnswer(option);onSkillAttempt(skillKey,option===current.answer)}
  function next(){if(index+1>=sessionSize){setCompleted(true);onComplete();return}setIndex(x=>x+1);setAnswer(null);setHint(false)}
