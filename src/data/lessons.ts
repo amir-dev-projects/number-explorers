@@ -36,7 +36,7 @@ export const courseList=[
 ['Patterns & Relationships','Find rules, continue patterns and predict what comes next.','Thinking',false,5],
 ['Shapes & Space','Explore 2D and 3D shapes and find them in everyday objects.','Geometry',false,6],
 ['Odd & Even Numbers','Make pairs and discover when one object is left over.','Number sense',false,4],
-['Canadian Money','Recognize Canadian coins and banknotes and compare their values.','Everyday maths',false,4],
+['Canadian Money','Recognize Canadian coins and banknotes and compare their values.','Everyday maths',false,5],
 ['Measurement','Compare, estimate and measure the world around you.','Everyday maths',false,5],
 ['Data Detectives','Sort information, build picture graphs and ask questions.','Everyday maths',false,5],
 ['Everyday Math World','Use maths in shops, kitchens, playgrounds and adventures.','Missions',false,6]
