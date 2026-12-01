@@ -31,10 +31,11 @@ export function createAdditionPractice(grade: Grade, task: AdditionTask, mission
     { kind: 'Real-life mission', prompt: mission.story, equation: mission.a + ' + ' + mission.b + ' = ?', options: choices(total, [total + 2, Math.max(0, total - 2)]), correct: String(total), hint: 'Find the two amounts in the story. Addition joins them into one total.', feedback: 'The two groups join to make ' + total + '. You solved the ' + mission.place.toLowerCase() + ' mission.' }
   ]
   const extraRounds: PracticeRound[] = Array.from({ length: 56 }, (_, i) => {
-    const maxBase = grade === 'Kindergarten' ? [18, 26, 35][difficulty] : [35, 55, 75][difficulty]
-    const maxExtra = grade === 'Kindergarten' ? [6, 9, 12][difficulty] : [12, 18, 24][difficulty]
+    const maxBase = grade === 'Kindergarten' ? 9 : [35, 55, 75][difficulty]
+    const maxExtra = grade === 'Kindergarten' ? 5 : [12, 18, 24][difficulty]
     const x = 1 + ((task.a + i * 11) % maxBase)
-    const y = 1 + ((task.b + i * 5) % maxExtra)
+    const yLimit = grade === 'Kindergarten' ? Math.min(maxExtra, 10 - x) : maxExtra
+    const y = 1 + ((task.b + i * 5) % yLimit)
     const sum = x + y
     const wrong = sum + (sum % 2 === 0 ? 1 : -1)
     const mode = i % 8
@@ -43,11 +44,12 @@ export function createAdditionPractice(grade: Grade, task: AdditionTask, mission
     if (mode === 2) return { kind: 'Ten-frame challenge', prompt: 'The counters show ' + sum + '. How many counters are there altogether?', equation: x + ' + ' + y + ' = ?', options: choices(sum, [sum + 2, Math.max(0, sum - 2)]), correct: String(sum), hint: 'Count the full ten-frame and any extra counters.', feedback: 'There are ' + sum + ' counters altogether.', visual: { start: x, jumps: y, total: sum, removed: 0 } }
     if (mode === 3) return { kind: 'Spot the mistake', prompt: 'A friend writes ' + x + ' + ' + y + ' = ' + wrong + '. Is this correct?', equation: x + ' + ' + y + ' = ' + wrong, options: ['Yes', 'No'], correct: 'No', hint: 'Estimate or calculate the total to check the statement.', feedback: 'The total is ' + sum + ', so ' + wrong + ' is not correct.' }
     if (mode === 4) {
+      if (x % 10 === 0) return { kind: 'Count on from a ten', prompt: 'Start at ' + x + ' and add ' + y + ' more. What is the total?', equation: x + ' + ' + y + ' = ?', options: choices(sum, [sum - 1, sum + 1]), correct: String(sum), hint: 'You are already at a ten. Count forward ' + y + ' more.', feedback: x + ' + ' + y + ' = ' + sum + '.' }
       const makeTen = Math.min(10 - (x % 10), y)
       return { kind: 'Make a ten', prompt: 'Start with ' + x + '. Move ' + makeTen + ' from the second group to make ten. How many are still left to add?', equation: y + ' − ' + makeTen + ' = ?', options: choices(y - makeTen, [Math.max(0, y - makeTen - 1), y - makeTen + 2]), correct: String(y - makeTen), hint: 'First fill the gap from ' + x + ' to the next ten. Then look at the counters that remain.', feedback: 'You used ' + makeTen + ' to make ten, with ' + (y - makeTen) + ' left.' }
     }
     if (mode === 5) {
-      const other = Math.max(0, sum - 2)
+      const other = x + Math.max(0, y - 2)
       return { kind: 'Compare two totals', prompt: 'Which addition has the greater total?', equation: 'A: ' + x + ' + ' + y + '     B: ' + x + ' + ' + Math.max(0, y - 2), options: ['A', 'B', 'They are equal'], correct: 'A', hint: 'Work out both totals. The first amount is the same, but the second amount changes.', feedback: 'A is greater: ' + sum + ' is more than ' + other + '.' }
     }
     if (mode === 6) return { kind: 'Choose the matching story', prompt: 'Which story matches ' + x + ' + ' + y + '?', equation: x + ' + ' + y + ' = ?', options: ['There are ' + x + ' and ' + y + ' more.', 'There are ' + x + '. Then ' + y + ' go away.', 'There are ' + x + ' shared into ' + y + ' groups.'], correct: 'There are ' + x + ' and ' + y + ' more.', hint: 'Addition joins amounts. Look for a story where a group gets more objects.', feedback: 'The matching story joins ' + x + ' and ' + y + ' to make ' + sum + '.' }
@@ -66,10 +68,10 @@ export function createSubtractionPractice(grade: Grade, task: SubtractionTask, s
     { kind: 'Explorer mission', prompt: story + ' ' + (compare ? 'How many more does the first team have?' : missing ? 'The whole is ' + task.a + ' and the known part is ' + task.b + '. How many are missing?' : 'How many are left?'), equation: task.a + ' − ' + task.b + ' = ?', correct: String(difference), options: choices(difference, [difference + 2, Math.max(0, difference - 2)]), hint: 'Find the whole amount and the part being taken away or matched.', feedback: 'You solved the mission. The answer is ' + difference + '.' }
   ]
   const extraRounds: PracticeRound[] = Array.from({ length: 56 }, (_, i) => {
-    const minBase = grade === 'Kindergarten' ? 6 : [15, 20, 25][difficulty]
-    const span = grade === 'Kindergarten' ? [18, 26, 35][difficulty] : [35, 55, 75][difficulty]
+    const minBase = grade === 'Kindergarten' ? 2 : [15, 20, 25][difficulty]
+    const span = grade === 'Kindergarten' ? 9 : [35, 55, 75][difficulty]
     const x = minBase + ((task.a + i * 7) % span)
-    const y = 1 + ((task.b + i * 3) % Math.min(15, x - 1))
+    const y = 1 + ((task.b + i * 3) % Math.min(grade === 'Kindergarten' ? 9 : 15, x - 1))
     const result = x - y
     const wrongAnswer = result + (result % 2 === 0 ? 1 : -1)
     const mode = i % 8
@@ -79,7 +81,7 @@ export function createSubtractionPractice(grade: Grade, task: SubtractionTask, s
     if (mode === 3) return { kind: 'Spot the mistake', prompt: 'A friend writes ' + x + ' − ' + y + ' = ' + wrongAnswer + '. Is this correct?', equation: x + ' − ' + y + ' = ' + wrongAnswer, correct: 'No', options: ['Yes', 'No'], hint: 'Check by adding the difference and the amount taken away.', feedback: 'The correct difference is ' + result + ', not ' + wrongAnswer + '.' }
     if (mode === 4) return { kind: 'Find the starting number', prompt: 'A number has ' + y + ' taken away and ' + result + ' remains. What was the starting number?', equation: '? − ' + y + ' = ' + result, options: choices(x, [x - 1, x + 1]), correct: String(x), hint: 'Add the amount taken away to the amount left.', feedback: result + ' + ' + y + ' = ' + x + ', so the starting number was ' + x + '.' }
     if (mode === 5) return { kind: 'Compare two differences', prompt: 'Which subtraction has the greater difference?', equation: 'A: ' + x + ' − ' + y + '     B: ' + x + ' − ' + Math.max(0, y - 2), options: ['A', 'B', 'They are equal'], correct: 'B', hint: 'Both start at ' + x + '. Which one takes away fewer?', feedback: 'B is greater because it takes away fewer objects.' }
-    if (mode === 6) return { kind: 'Choose the matching story', prompt: 'Which story matches ' + x + ' − ' + y + '?', equation: x + ' − ' + y + ' = ?', options: ['There are ' + x + ' and ' + y + ' leave.', 'There are ' + x + ' and ' + y + ' more.', 'There are ' + x + ' shared into ' + y + ' groups.'], correct: 'There are ' + x + '. Then ' + y + ' go away.', hint: 'Subtraction can show an amount being taken away. Find the story where some leave.', feedback: 'The story starts with ' + x + '. Then ' + y + ' go away, leaving ' + result + '.' }
+    if (mode === 6) return { kind: 'Choose the matching story', prompt: 'Which story matches ' + x + ' − ' + y + '?', equation: x + ' − ' + y + ' = ?', options: ['There are ' + x + ' objects. Then ' + y + ' objects go away.', 'There are ' + x + ' objects and ' + y + ' more arrive.', 'There are ' + x + ' objects shared into ' + y + ' groups.'], correct: 'There are ' + x + ' objects. Then ' + y + ' objects go away.', hint: 'Subtraction can show an amount being taken away. Find the story where some leave.', feedback: 'The story starts with ' + x + '. Then ' + y + ' go away, leaving ' + result + '.' }
     return { kind: 'Build the equation', prompt: 'Choose the equation that makes ' + result + '.', equation: '? = ' + result, options: [x + ' − ' + y, x + ' − ' + Math.max(0, y - 1), (x + 1) + ' − ' + y].map(value => value + ' = ' + result), correct: x + ' − ' + y + ' = ' + result, hint: 'Check which starting amount and take-away amount make the difference.', feedback: x + ' − ' + y + ' = ' + result + '.' }
   })
   return [...rounds, ...extraRounds]
