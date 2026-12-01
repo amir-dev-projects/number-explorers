@@ -30,9 +30,9 @@ function makeQuestions(grade:Grade,unit:MultiplicationUnit,baseGroups:number,bas
  const objects=['acorns','apples','stars','pinecones','shells','marbles','flowers','buttons','seeds','toy cars']
  for(let round=0;round<10;round++){
   const groups=grade==='Kindergarten'?2+((round+baseGroups)%4):grade==='Grade 1'?2+((round+baseGroups)%6):2+((round+baseGroups)%8)
-  const each=grade==='Kindergarten'?1+((round+baseEach)%5):grade==='Grade 1'?2+((round+baseEach)%5):2+((round+baseEach)%9)
+  const each=grade==='Kindergarten'?1+((round+baseEach)%4):grade==='Grade 1'?2+((round+baseEach)%5):2+((round+baseEach)%9)
   const g=Math.max(2,Math.min(grade==='Kindergarten'?5:grade==='Grade 1'?8:10,groups+(unit==='arrays'&&round%2===0?1:0)))
-  const e=Math.max(1,each+(unit==='skipCounting'&&round%3===0?1:0))
+  const e=Math.max(1,Math.min(grade==='Kindergarten'?4:grade==='Grade 1'?7:10,each+(unit==='skipCounting'&&round%3===0?1:0)))
   const total=g*e
   const noun=objects[(round+unitOrder.indexOf(unit)*2)%objects.length]
   const repeated=Array(g).fill(e).join(' + ')
@@ -58,7 +58,7 @@ function makeQuestions(grade:Grade,unit:MultiplicationUnit,baseGroups:number,bas
   }
   if(grade==='Grade 1'){
    items[3].equation='? groups of '+e+' = '+total
-   items[4].equation=total+' ÷ '+g+' groups'
+   items[4].equation=total+' objects shared equally into '+g+' groups'
   }
   if(grade==='Grade 2'){
    items[3].equation='? × '+e+' = '+total
