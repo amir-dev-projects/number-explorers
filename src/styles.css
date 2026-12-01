@@ -491,3 +491,7 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .number-challenge-visual .practice-objects{margin:0;background:transparent}
 .number-challenge-visual .number-practice-model{margin:0}
 @media(max-width:560px){.number-session-picker{align-items:stretch}.number-session-picker button{flex:1}.number-challenge-visual{padding:9px}}
+
+
+.ten-frame-stack{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px;margin:4px auto}
+.ten-frame-stack .ten-frame{margin:0}
