@@ -113,7 +113,7 @@ function makeQuestion(grade:Grade,unit:MoneyUnit,index:number):MoneyQuestion{
  if(unit==='shop'){
   const prices=level===0?5+round*5:level===1?50+round*25:200+round*150
   const pay=level===0?50:level===1?500:Math.ceil(prices/500)*500
-  const available=style===5&&round%2===1?Math.max(0,pay-100):pay
+  const available=style===5&&round%2===1?Math.max(0,pay-(level===1?300:100)):pay
   const items=['Apple','Cupcake','Storybook','Toy car','Puzzle','Juice','Pencil','Kite','Ball','Sticker pack']
   item=items[round%items.length];amount=prices;secondaryAmount=available
   model='shop'
@@ -123,7 +123,7 @@ function makeQuestion(grade:Grade,unit:MoneyUnit,index:number):MoneyQuestion{
   if(style===3){answer=formatMoney(pay-prices);prompt='How much money is left after buying the '+item.toLowerCase()+' with '+formatMoney(pay)+'?';kind='Find the money left';hint='The money left is the change. Subtract the price from the amount paid.';explain='You have '+answer+' left after paying for the item.'}
   if(style===4){answer=formatMoney(prices*2);prompt='You buy two '+item.toLowerCase()+' items at '+formatMoney(prices)+' each. What is the total cost?';kind='Buy two items';hint='Add the same price twice, or double the price.';explain=formatMoney(prices)+' + '+formatMoney(prices)+' = '+answer+'.'}
   if(style===5){answer=available>=prices?'Yes':'No';prompt='You have '+formatMoney(available)+'. Is that enough to buy the '+item.toLowerCase()+' for '+formatMoney(prices)+'?';kind='Check your money';hint='Compare the amount you have with the price.';explain=answer==='Yes'?'Yes. You have enough to pay for the item.':'No. You do not have enough money to pay for the item.'}
-  wrong=style===5?['Yes','No','Not sure'].filter(x=>x!==answer):[formatMoney(Math.max(0,prices-5)),formatMoney(prices+5),formatMoney(prices+10)]
+  wrong=style===5?['Yes','No','Not sure','Only if the price changes'].filter(x=>x!==answer):[formatMoney(Math.max(0,prices-5)),formatMoney(prices+5),formatMoney(prices+10)]
   return {kind,prompt,answer,options:options(answer,wrong),hint,explain,model,coins:[],notes:[],item,amount,secondaryAmount}
  }
  return {kind,prompt,answer,options:options(answer,[]),hint,explain,model,coins:[],notes:[]}
