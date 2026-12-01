@@ -9,10 +9,28 @@ type Props={grade:Grade;initialUnit?:Unit;finishedUnits:Record<string,boolean>;o
 
 function makeNumberChallenges(grade:Grade,unit:Unit,seed:number):NumberChallenge[]{
  const rounds:NumberChallenge[]=[]
- const max=grade==='Kindergarten'?20:1000
+ const max=grade==='Kindergarten'?20:999
+ const clamp=(value:number)=>Math.max(0,Math.min(max,value))
+ const numberChoices=(correct:number,delta:number,include:number[]=[]):string[]=>{
+  const values:number[]=[]
+  for(const candidate of [correct,...include,correct-delta,correct+delta,correct+2*delta,correct-2*delta]){
+   const value=clamp(candidate)
+   if(!values.includes(value))values.push(value)
+   if(values.length===4)break
+  }
+  for(let offset=1;values.length<4&&offset<=max;offset++){
+   for(const candidate of [correct-offset,correct+offset]){
+    const value=clamp(candidate)
+    if(!values.includes(value))values.push(value)
+    if(values.length===4)break
+   }
+  }
+  return values.map(String)
+ }
  for(let i=0;i<60;i++){
   const value=grade==='Kindergarten'?1+((seed+i*7)%20):Math.abs(seed+i*(i<20?7:i<40?17:31))%1000
   let correct=value
+  let compareWith:number|undefined
   let prompt='How many are there?'
   let kind='Count the collection'
   let hint='Count each object once. The last number tells how many.'
@@ -23,8 +41,8 @@ function makeNumberChallenges(grade:Grade,unit:Unit,seed:number):NumberChallenge
   if(unit==='compose'){kind='Build the number';prompt='Which parts make '+value+'?';hint='Add the parts. Their total must stay the same.';feedback='The parts must add up to '+value+'.'}
   const delta=grade==='Kindergarten'?1:i<20?1:i<40?10:100
   const parts=grade==='Kindergarten'?Math.floor(value/2)+' + '+(value-Math.floor(value/2)):String(Math.floor(value/100)*100)+' + '+String(Math.floor(value%100/10)*10)+' + '+String(value%10)
-  const options=unit==='compose'?[parts,String(value+1),String(Math.max(0,value-1))]:[String(correct),String(Math.max(0,correct-delta)),String(Math.min(max,correct+delta)),String(Math.min(max,correct+delta*2))]
-  rounds.push({kind,prompt,options:Array.from(new Set(options)),correct:unit==='compose'?options[0]:String(correct),hint,feedback,visual})
+  const options=unit==='compose'?[parts,String(clamp(value+1)),String(clamp(value-1))]:numberChoices(correct,delta,compareWith===undefined?[]:[value,compareWith])
+  rounds.push({kind,prompt,options:Array.from(new Set(options)),correct:unit==='compose'?parts:String(correct),hint,feedback,visual})
  }
  return rounds
 }
