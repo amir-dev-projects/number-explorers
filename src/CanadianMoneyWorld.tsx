@@ -31,7 +31,14 @@ const image='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/
 const formatMoney=(value:number)=>value<100?value+'¢':value%100===0?'$'+(value/100).toFixed(0):'$'+(value/100).toFixed(2)
 function options(answer:string,wrong:string[]):string[]{
  const result=[answer,...wrong.filter(x=>x!==answer)]
- const moneyValue=answer.endsWith('¢')?Number(answer.slice(0,-1)):answer.startsWith('
+ const dollar=String.fromCharCode(36)
+ const moneyValue=answer.endsWith('¢')?Number(answer.slice(0,-1)):answer.charAt(0)===dollar?Number(answer.slice(1))*100:NaN
+ if(result.length<4&&Number.isFinite(moneyValue)){for(const delta of [5,-5,10,-10,25]){const value=Math.max(0,moneyValue+delta),candidate=formatMoney(value);if(!result.includes(candidate))result.push(candidate);if(result.length===4)break}}
+ if(result.length<4&&!Number.isNaN(Number(answer))){const value=Number(answer);for(const delta of [1,-1,2,-2]){const candidate=String(Math.max(0,value+delta));if(!result.includes(candidate))result.push(candidate);if(result.length===4)break}}
+ const fallback=[...coins.map(x=>x.name),...notes.map(x=>x.name),'Another possible answer','Not enough information']
+ for(const candidate of fallback){if(result.length===4)break;if(!result.includes(candidate))result.push(candidate)}
+ return result.slice(0,4)
+}
 function makeQuestion(grade:Grade,unit:MoneyUnit,index:number):MoneyQuestion{
  const round=Math.floor(index/6),style=index%6,level=grade==='Kindergarten'?0:grade==='Grade 1'?1:2
  const coinPool=level===0?coins.slice(0,3):coins
