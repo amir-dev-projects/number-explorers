@@ -24,7 +24,7 @@ function makeQuestion(grade:Grade,unit:PatternUnit,index:number):PatternQuestion
  if(unit==='repeating'){
   const pattern=shapeSets[level]
   const visible=Array.from({length:pattern.length*2+1},(_,i)=>pattern[i%pattern.length])
-  const answer=pattern[(visible.length)%pattern.length]
+  const answer=pattern[(visible.length-1)%pattern.length]
   const sequence=[...visible.slice(0,-1),'?']
   const options=makeChoices(answer,[...pattern.filter(x=>x!==answer),'Star','Heart'])
   const prompts=[
