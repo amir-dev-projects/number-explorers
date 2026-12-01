@@ -465,3 +465,19 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .forest-worked>strong{display:block;font-size:19px;color:#315f8b}
 .forest-worked>small{display:block;margin-top:6px;color:#78899c;font-size:11px}
 @media(max-width:560px){.forest-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px}.forest-total{align-items:flex-start;flex-direction:column}}
+
+/* Multiplication Forest extended exercise bank */
+.multiplication-session-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;border:1px solid #e1ebdf;border-radius:13px;background:#f5faf4}
+.multiplication-session-picker>span{font-size:11px;font-weight:900;color:#58745c}
+.multiplication-session-picker>div{display:flex;gap:6px;flex-wrap:wrap}
+.multiplication-session-picker button{padding:7px 10px;border:1px solid #d6e5d5;border-radius:9px;background:#fff;color:#59745c;font-size:10px;font-weight:900}
+.multiplication-session-picker button.active{background:#397b4b;border-color:#397b4b;color:#fff}
+.multiplication-question-story{padding:10px 13px;margin:12px 0;border-radius:10px;background:#f5f8fc;color:#748399;font-size:11px;line-height:1.5}
+.practice-round-track{height:7px;overflow:hidden;border-radius:9px;background:#edf1f5;margin:10px 0 16px}
+.practice-round-track>i{display:block;height:100%;background:linear-gradient(90deg,#7eae78,#d9b35d);border-radius:9px;transition:width .2s ease}
+.challenge-groups{min-height:105px;align-items:center;justify-content:center}
+.challenge-groups .forest-group>div{grid-template-columns:repeat(5,14px);gap:4px}
+.challenge-groups .forest-counter{width:13px;height:13px}
+.forest-unassigned-objects{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;grid-column:1/-1;max-width:100%}
+.empty-group-space{display:grid;place-items:center;width:44px;height:35px;border:2px dashed #d3dfd3;border-radius:8px;color:#8aa18b;font-size:18px;font-weight:900}
+@media(max-width:560px){.multiplication-session-picker{align-items:flex-start;flex-direction:column}.multiplication-session-picker>div{width:100%}.multiplication-session-picker button{flex:1}.challenge-groups .forest-group>div{grid-template-columns:repeat(4,13px)}}
