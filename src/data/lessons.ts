@@ -29,8 +29,8 @@ export const build:Record<Grade,{n:number;parts:number[]}>={Kindergarten:{n:5,pa
 export const counts:Record<Grade,number>={Kindergarten:8,'Grade 1':14,'Grade 2':17}
 export const courseList=[
 ['Number Sense & Counting','Understand quantities, read and build numbers, compare groups and discover place value.','Numbers',true,4],
-['Addition Island','Put groups together, count on and discover number bonds.','Operations',true,1],
-['Subtraction Valley','Take away, compare groups and find missing parts.','Operations',false,7],
+['Addition Island','Put groups together, count on and discover number bonds.','Operations',true,4],
+['Subtraction Valley','Take away, compare groups and find missing parts.','Operations',false,4],
 ['Multiplication Forest','Explore equal groups, rows and repeated addition.','Operations',false,4],
 ['Division Kingdom','Share fairly and make groups that belong together.','Operations',false,4],
 ['Patterns & Relationships','Find rules, continue patterns and predict what comes next.','Thinking',false,5],
