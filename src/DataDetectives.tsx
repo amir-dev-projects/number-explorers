@@ -58,9 +58,9 @@ function makeQuestion(grade:Grade,unit:DataUnit,index:number):DataQuestion{
  }
  if(unit==='survey'){
   model='survey'
-  const questions=['Which fruit do you like best?','Which playground activity do you enjoy most?','How do you usually travel to school?','Which book topic would you choose?','Which season do you enjoy most?']
+  const questions=['Which fruit do you like best?','Which pet would you choose?','Which colour do you like best?','Which activity do you enjoy most?','How do you usually travel to school?','Which season do you like best?','Which after-school activity do you enjoy?','Which vegetable do you like best?','Which space object interests you most?','Which classroom tool do you use most?']
   const q=questions[round%questions.length]
-  const relevant=['Fruit choices','Playground activities','Ways to travel','Book topics','Favourite seasons'][round%questions.length]
+  const relevant=set.names.join(', ')
   if(style===0){answer=q;prompt='We want to learn about '+set.topic+'. Which question should we ask?';kind='Ask a clear question';hint='The question should be about the topic we want to learn about.';explain='“'+q+'” is clear because each person can choose an answer about '+set.topic+'.'}
   if(style===1){answer='Ask several people in the group';prompt='How can we collect enough answers for a class survey?';kind='Collect information';hint='One answer only tells us about one person. Ask more than one person.';explain='Ask the same question to several people, then record each answer carefully.'}
   if(style===2){answer=set.names.join(', ');prompt='Which answer choices fit this survey about '+set.topic+'?';kind='Choose useful categories';hint='The choices should match the question and be easy to sort.';explain='These categories fit the topic, and each answer can be recorded in one group.'}
