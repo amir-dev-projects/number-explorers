@@ -110,7 +110,7 @@ export function CanadianMoney({onBack}:{onBack:()=>void}){
    <p className="money-explain">A $10 note is worth more than a $5 note. A $20 note is worth more than a $10 note. The same idea continues up to $100.</p>
   </>}
   {tab==='shop'&&<>
-   <h2 className="module-section-title">A little explorer shop</h2><p className="small-note">SHOP CHALLENGE {shopIndex+1} OF {shop.length}</p>
+   <h2 className="module-section-title">A little explorer shop</h2><p className="small-note">SHOP CHALLENGE {shopIndex%shop.length+1} OF {shop.length}</p>
    <div className="shop-challenge">
     <div className="shop-item"><span className="shop-item-icon">{current.item.startsWith('Apple')?'A':current.item.startsWith('Cupcake')?'C':current.item.startsWith('Ball')?'B':'
     <p>Choose coins to make the exact price. You can use more than one coin!</p>
