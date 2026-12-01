@@ -666,3 +666,42 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .data-complete p{max-width:560px;margin:0 auto 16px;color:#6d8272;font-size:12px;line-height:1.6}
 @media(max-width:700px){.data-unit-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.data-unit-tabs button:last-child{grid-column:span 2}.data-teaching{grid-template-columns:1fr}}
 @media(max-width:430px){.data-unit-tabs button{font-size:10px}.data-options{grid-template-columns:1fr}.data-chart-row{grid-template-columns:75px minmax(0,1fr) 24px;gap:6px}.data-tallies{gap:3px;font-size:14px}}
+
+
+/* Everyday Math World */
+.everyday-module{max-width:1040px;margin:0 auto;padding-bottom:54px}
+.everyday-hero{align-items:center}
+.everyday-hero img{object-fit:cover}
+.everyday-mission-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0}
+.everyday-mission-tabs button{display:flex;align-items:center;gap:9px;min-height:54px;padding:10px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#5f7187;font-size:11px;font-weight:850;text-align:left}
+.everyday-mission-tabs button>span{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:#edf3f8;color:#42698d;font-size:11px}
+.everyday-mission-tabs button.active{border-color:#7da4c7;background:#eff6fc;color:#285b91;box-shadow:0 2px 8px #315f8b12}
+.everyday-mission-tabs button.active>span{background:#315f8b;color:#fff}
+.everyday-teaching{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:16px 0}
+.everyday-teaching>div{padding:18px;border:1px solid #e4ebf2;border-radius:15px;background:#fff}
+.everyday-teaching h2{margin:8px 0;color:#2b4564;font-size:22px}
+.everyday-teaching p{margin:8px 0;color:#718197;font-size:12px;line-height:1.65}
+.everyday-example{background:#f5f8fc!important}
+.everyday-example>strong{display:block;color:#315f8b;font-size:11px}
+.everyday-session{border-color:#e4ebf2;background:#f8fbff}
+.everyday-model{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;padding:15px;margin:14px 0 18px;border:1px solid #e5edf4;border-radius:14px;background:#f6f9fc}
+.everyday-model-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:120px;max-width:100%;padding:12px 10px;border:1px solid #e1e9f0;border-radius:11px;background:#fff}
+.everyday-model-item>strong{color:#49627d;font-size:11px;text-align:center}
+.everyday-model-item>span{color:#315f8b;font-size:11px;font-weight:900;text-align:center}
+.everyday-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:150px;min-height:25px;align-items:center}
+.everyday-dots i{display:block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff 0 8%,#8bb3cf 20%,#4f83a8 85%)}
+.everyday-bundles{color:#456b8d;font-size:11px;font-weight:900;text-align:center;line-height:1.4}
+.everyday-value-track{width:115px;height:12px;overflow:hidden;border-radius:8px;background:#e9eef3}
+.everyday-value-track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#83adca,#4e84ad)}
+.everyday-model.tool .everyday-model-item,.everyday-model.timeline .everyday-model-item{min-width:145px}
+.everyday-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:700px;margin:0 auto}
+.everyday-options button{min-height:50px;padding:11px;border:1px solid #dce6ef;border-radius:11px;background:#fff;color:#45617d;font-size:12px;font-weight:850}
+.everyday-options button:hover:not(:disabled){border-color:#7fa4c6;background:#f4f8fc}
+.everyday-options button:disabled{cursor:default;opacity:1}
+.everyday-options button.correct{border-color:#70a780;background:#eff8f0;color:#367348}
+.everyday-options button.incorrect{border-color:#d9a18f;background:#fff3ef;color:#9a5745}
+.everyday-complete{padding:25px;margin:20px 0;border:1px solid #dfeadf;border-radius:16px;background:#f5faf5;text-align:center}
+.everyday-complete h2{margin:8px 0;color:#315f43}
+.everyday-complete p{max-width:560px;margin:0 auto 16px;color:#6d8272;font-size:12px;line-height:1.6}
+@media(max-width:700px){.everyday-mission-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.everyday-teaching{grid-template-columns:1fr}}
+@media(max-width:430px){.everyday-mission-tabs button{font-size:10px}.everyday-options{grid-template-columns:1fr}.everyday-model-item{min-width:105px}}
