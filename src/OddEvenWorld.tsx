@@ -33,7 +33,7 @@ function makeQuestion(grade:Grade,unit:OddEvenUnit,index:number):OddEvenQuestion
  }
  if(unit==='patterns'){
   model='sequence'
-  const base=level===0?round*2:level===1?round*8:round*80
+  const base=level===0?(round%5)*2:level===1?round*8:round*80
   const start=base+(round%2===0?0:1),values=Array.from({length:5},(_,i)=>start+i*2),next=start+10
   sequence=[...values]
   if(style===0){answer=String(next);prompt='What number comes next? '+values.join(', ')+', ...';kind='Continue the pattern';hint='The number gets 2 bigger each time. Count forward by twos.';explain='Add 2 each time. '+values[4]+' + 2 = '+next+'.'}
@@ -49,8 +49,8 @@ function makeQuestion(grade:Grade,unit:OddEvenUnit,index:number):OddEvenQuestion
   model='equation'
   const parityPairs:[[number,number],[number,number],[number,number],[number,number],[number,number],[number,number]]=[[0,0],[1,1],[0,1],[0,0],[1,1],[0,1]]
   const [pa,pb]=parityPairs[style]
-  const rawA=level===0?8+round*2:level===1?30+round*20:300+round*40
-  const rawB=level===0?2+round%4:level===1?10+round*4:100+round*15
+  const rawA=level===0?8+round*2:level===1?30+round*5:300+round*30
+  const rawB=level===0?2+round%4:level===1?10+round%7:100+round*15
   const a=rawA+(rawA%2===pa?0:1),b=rawB+(rawB%2===pb?0:1)
   const subtract=style>=3,result=subtract?a-b:a+b
   answer=result%2===0?'Even':'Odd'
@@ -107,7 +107,7 @@ export function OddEvenWorld({grade,initialUnit='pairs',onSkillAttempt,onComplet
  function reset(next:OddEvenUnit){setUnit(next);setIndex(0);setAnswer(null);setHint(false);setCompleted(false)}
  function choose(option:string){if(answer!==null)return;setAnswer(option);onSkillAttempt(skillKey,option===current.answer)}
  function next(){if(index+1>=sessionSize){setCompleted(true);onComplete();return}setIndex(x=>x+1);setAnswer(null);setHint(false)}
- const placeValues=level===2?{hundreds:Math.floor(current.number/100),tens:Math.floor(current.number%100/10),ones:current.number%10}:null
+ const placeValues=level>=1?{hundreds:Math.floor(current.number/100),tens:Math.floor(current.number%100/10),ones:current.number%10}:null
  return <section className="lesson-page odd-even-module">
   <button type="button" className="back-link" onClick={onBack}>← Back to learning worlds</button>
   <div className="lesson-heading"><span className="eyebrow">ODD & EVEN NUMBERS · {grade.toUpperCase()}</span><h1>Can every number make pairs?</h1><p>Pair objects, follow number patterns and discover the odd-and-even rules.</p></div>
@@ -119,7 +119,7 @@ export function OddEvenWorld({grade,initialUnit='pairs',onSkillAttempt,onComplet
   {completed?<section className="odd-even-complete"><span className="visual-label">LEARNING STEP COMPLETE</span><h2>You found the pattern.</h2><p>You completed {sessionSize} challenges in {units[unit].name.toLowerCase()}. Choose another learning step or come back later to practise again.</p><button type="button" className="primary-button" onClick={()=>reset(unit)}>Practise this step again</button></section>:<section className="practice-card odd-even-practice">
    <div className="practice-card-top"><span>{current.kind}</span><strong>Challenge {index+1} of {sessionSize}</strong></div>
    <h2>{current.prompt}</h2>
-   {current.model==='pairs'&&<div className="odd-even-visual"><div className="odd-even-number">{current.number}</div>{level===2&&placeValues?<div className="odd-even-place-values"><span><strong>{placeValues.hundreds}</strong> hundreds</span><span><strong>{placeValues.tens}</strong> tens</span><span className={placeValues.ones%2?'odd':'even'}><strong>{placeValues.ones}</strong> ones</span></div>:null}<div className="odd-even-pair-board">{Array.from({length:Math.min(pairCount,10)},(_,i)=><div className="odd-even-pair" key={i}><i/><i/></div>)}{leftover===1&&<div className="odd-even-leftover"><i/><small>left over</small></div>}{current.number===0&&<span className="odd-even-empty">No objects to pair</span>}</div><div className="odd-even-visual-caption">{pairCount} complete pairs · {leftover===1?'1 leftover':'no leftover'}</div></div>}
+   {current.model==='pairs'&&<div className="odd-even-visual"><div className="odd-even-number">{current.number}</div>{level>=1&&placeValues?<div className="odd-even-place-values"><span><strong>{placeValues.hundreds}</strong> hundreds</span><span><strong>{placeValues.tens}</strong> tens</span><span className={placeValues.ones%2?'odd':'even'}><strong>{placeValues.ones}</strong> ones</span></div>:null}<div className="odd-even-pair-board">{current.number<=20?Array.from({length:pairCount},(_,i)=><div className="odd-even-pair" key={i}><i/><i/></div>):<div className="odd-even-large-pairs"><strong>{pairCount} complete pairs</strong><span>Ones digit: {current.number%10}</span></div>}{current.number<=20&&leftover===1&&<div className="odd-even-leftover"><i/><small>left over</small></div>}{current.number===0&&<span className="odd-even-empty">No objects to pair</span>}</div><div className="odd-even-visual-caption">{pairCount} complete pairs · {leftover===1?'1 leftover':'no leftover'}</div></div>}
    {current.model==='sequence'&&<div className="odd-even-sequence">{current.sequence.map((value,i)=><span key={i} className={value===-1?'missing':value%2===0?'even':'odd'}>{value===-1?'?':value}</span>)}</div>}
    {current.model==='equation'&&<div className="odd-even-equation">{current.items.map((item,i)=><span key={i} className={item==='+'||item==='−'||item==='='?'operator':''}>{item}</span>)}</div>}
    {current.model==='story'&&<div className="odd-even-story-model"><strong>{current.number}</strong><span>items in the group</span><div><b>{pairCount}</b> pairs</div><small>{leftover===1?'One item needs a partner':'Every item has a partner'}</small></div>}
