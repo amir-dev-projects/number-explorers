@@ -32,7 +32,7 @@ export const courseList=[
 ['Addition Island','Put groups together, count on and discover number bonds.','Operations',true,1],
 ['Subtraction Valley','Take away, compare groups and find missing parts.','Operations',false,7],
 ['Multiplication Forest','Explore equal groups, rows and repeated addition.','Operations',false,4],
-['Division Kingdom','Share fairly and make groups that belong together.','Operations',false,5],
+['Division Kingdom','Share fairly and make groups that belong together.','Operations',false,4],
 ['Patterns & Relationships','Find rules, continue patterns and predict what comes next.','Thinking',false,5],
 ['Shapes & Space','Explore 2D and 3D shapes and find them in everyday objects.','Geometry',false,3],
 ['Odd & Even Numbers','Make pairs and discover when one object is left over.','Number sense',false,1],
