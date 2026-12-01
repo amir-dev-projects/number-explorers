@@ -23,7 +23,7 @@ export function ParentDashboard({grade,totalDone,skillProgress,finishedNumberUni
  const accuracy=records.reduce((sum,[,item])=>sum+item.correct,0)
  const attempts=records.reduce((sum,[,item])=>sum+item.attempts,0)
  const pct=attempts?Math.round(accuracy/attempts*100):0
- const label=(key:string)=>key.replace(/^(addition|subtraction)-/,'').replace(/^(Kindergarten|Grade 1|Grade 2)-/,'').replace(/-/g,' ')
+ const label=(key:string)=>key.replace(/^(addition|subtraction|multiplication|division)-/,'').replace(/^(Kindergarten|Grade 1|Grade 2)-/,'').replace(/-/g,' ')
  const fileInput=useRef<HTMLInputElement>(null)
  const [backupText,setBackupText]=useState('')
  const [backupName,setBackupName]=useState('')
