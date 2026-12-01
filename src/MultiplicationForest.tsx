@@ -72,10 +72,16 @@ function makeQuestions(grade:Grade,unit:MultiplicationUnit,baseGroups:number,bas
  }
  return questions
 }
-function answerChoices(answer:number):number[]{
- const candidates=[answer,Math.max(0,answer-2),answer+2,answer+1,Math.max(0,answer-1),answer+3]
- const unique=[...new Set(candidates)].filter(v=>v!==answer)
- return [answer,...unique.slice(0,3)].sort((a,b)=>a-b)
+function answerChoices(answer:number,limit:number):number[]{
+ const candidates=[answer,answer-2,answer+2,answer+1,answer-1,answer+3].map(v=>Math.max(0,Math.min(limit,v)))
+ const unique=[...new Set(candidates)]
+ for(let offset=1;unique.length<4&&offset<=limit;offset++){
+  for(const value of [answer-offset,answer+offset].map(v=>Math.max(0,Math.min(limit,v)))){
+   if(!unique.includes(value))unique.push(value)
+   if(unique.length===4)break
+  }
+ }
+ return unique.slice(0,4).sort((a,b)=>a-b)
 }
 export function MultiplicationForest({grade,onBack,onComplete,onSkillAttempt,initialUnit='equalGroups'}:{grade:Grade;onBack:()=>void;onComplete:()=>void;onSkillAttempt:(key:string,correct:boolean)=>void;initialUnit?:MultiplicationUnit}){
  const [unit,setUnit]=useState<MultiplicationUnit>(initialUnit),[step,setStep]=useState(0),[questionIndex,setQuestionIndex]=useState(0),[answer,setAnswer]=useState<number|null>(null),[hint,setHint]=useState(false),[finished,setFinished]=useState<Record<string,boolean>>(()=>{try{return JSON.parse(localStorage.getItem('ne-multiplication-units')||'{}')}catch{return {}}}),[done,setDone]=useState(false),[sessionSize,setSessionSize]=useState(60)
@@ -84,7 +90,8 @@ export function MultiplicationForest({grade,onBack,onComplete,onSkillAttempt,ini
  function choose(next:MultiplicationUnit){setUnit(next);setStep(0);setQuestionIndex(0);setAnswer(null);setHint(false);setDone(false);setSessionSize(60)}
  function beginPractice(){setStep(2);setQuestionIndex(0);setAnswer(null);setHint(false);setDone(false)}
  function check(){if(answer===null||done)return;const correct=answer===current.answer;onSkillAttempt('multiplication-'+grade+'-'+unit,correct);if(correct){if(questionIndex===session.length-1){if(sessionSize===60&&!finished[key]){const next={...finished,[key]:true};setFinished(next);try{localStorage.setItem('ne-multiplication-units',JSON.stringify(next))}catch{}onComplete()}setDone(true)}else{setQuestionIndex(i=>i+1);setAnswer(null);setHint(false)}}else setHint(true)}
- const choices=answerChoices(current.answer)
+ const answerLimit=current.kind==='How many groups?'?(grade==='Kindergarten'?5:grade==='Grade 1'?8:10):current.kind==='Fair sharing'?(grade==='Kindergarten'?4:grade==='Grade 1'?7:10):(grade==='Kindergarten'?20:grade==='Grade 1'?56:100)
+ const choices=answerChoices(current.answer,answerLimit)
  return <section className="lesson-page multiplication-forest">
   <button type="button" className="back-link" onClick={onBack}>← Back to learning worlds</button>
   <div className="lesson-heading"><span className="eyebrow">MULTIPLICATION FOREST · {grade.toUpperCase()}</span><h1>Discover the power of equal groups.</h1><p>Build groups, arrange rows, and find totals by counting equal amounts.</p></div>
