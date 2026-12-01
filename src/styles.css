@@ -705,3 +705,59 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .everyday-complete p{max-width:560px;margin:0 auto 16px;color:#6d8272;font-size:12px;line-height:1.6}
 @media(max-width:700px){.everyday-mission-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.everyday-teaching{grid-template-columns:1fr}}
 @media(max-width:430px){.everyday-mission-tabs button{font-size:10px}.everyday-options{grid-template-columns:1fr}.everyday-model-item{min-width:105px}}
+
+
+/* Grade-specific Shapes & Space world */
+.geometry-module{max-width:1040px;margin:0 auto;padding-bottom:54px}
+.geometry-hero{align-items:center}
+.geometry-hero img{object-fit:cover}
+.geometry-unit-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0}
+.geometry-unit-tabs button{display:flex;align-items:center;gap:9px;min-height:54px;padding:10px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#5f7187;font-size:11px;font-weight:850;text-align:left}
+.geometry-unit-tabs button>span{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:#edf3f8;color:#42698d;font-size:11px}
+.geometry-unit-tabs button.active{border-color:#7da4c7;background:#eff6fc;color:#285b91;box-shadow:0 2px 8px #315f8b12}
+.geometry-unit-tabs button.active>span{background:#315f8b;color:#fff}
+.geometry-teaching{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:16px 0}
+.geometry-teaching>div{padding:18px;border:1px solid #e4ebf2;border-radius:15px;background:#fff}
+.geometry-teaching h2{margin:8px 0;color:#2b4564;font-size:22px}
+.geometry-teaching p{margin:8px 0;color:#718197;font-size:12px;line-height:1.65}
+.geometry-example{background:#f5f8fc!important}
+.geometry-example>strong{display:block;color:#315f8b;font-size:11px}
+.geometry-gallery-panel{padding:16px;margin:15px 0;border:1px solid #e4ebf2;border-radius:15px;background:#fff}
+.geometry-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.geometry-gallery button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:98px;padding:9px 5px;border:1px solid #e3eaf1;border-radius:11px;background:#fff;color:#526a84}
+.geometry-gallery button.selected{border:2px solid #e2b25c;background:#fff9ed}
+.geometry-gallery button strong{font-size:10px;text-align:center}
+.geometry-gallery .shape-art{transform:scale(.78)}
+.geometry-detail{display:grid;grid-template-columns:75px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px;border-radius:12px;background:#f5f8fc}
+.geometry-detail>.shape-art{justify-self:center;transform:scale(.95)}
+.geometry-detail h3{margin:0 0 4px;color:#315477;font-size:16px}
+.geometry-detail p{margin:0 0 4px;color:#647b91;font-size:11px;line-height:1.45}
+.geometry-detail small{color:#8794a3;font-size:10px}
+.geometry-facts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:210px}
+.geometry-facts span{padding:6px 8px;border-radius:7px;background:#e9f1f8;color:#3d6789;font-size:10px;font-weight:900}
+.geometry-session{border-color:#e4ebf2;background:#f8fbff}
+.geometry-question-shape{display:grid;place-items:center;min-height:90px;margin:12px auto;padding:12px;border:1px solid #e5edf4;border-radius:13px;background:#f6f9fc}
+.geometry-question-shape .shape-art{transform:scale(1.15)}
+.geometry-sort-items,.geometry-build-model{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:16px;margin:13px 0;border:1px solid #e5edf4;border-radius:13px;background:#f6f9fc}
+.geometry-sort-items span,.geometry-build-model span{padding:9px 12px;border:1px solid #dce6ef;border-radius:9px;background:#fff;color:#49627d;font-size:11px;font-weight:850}
+.geometry-symmetry-model{position:relative;display:grid;place-items:center;min-height:100px;margin:13px 0;padding:14px;border:1px solid #e5edf4;border-radius:13px;background:#f6f9fc}
+.geometry-symmetry-model .shape-art{transform:scale(1.1)}
+.geometry-symmetry-model>i{position:absolute;top:16px;bottom:16px;left:50%;width:2px;border-left:2px dashed #d69c43;transform:translateX(-50%)}
+.geometry-map-model{display:grid;place-items:center;padding:13px;margin:13px 0;border:1px solid #e5edf4;border-radius:13px;background:#f6f9fc}
+.geometry-grid{display:grid;gap:4px;width:min(100%,260px);aspect-ratio:1}
+.geometry-grid>span{display:grid;place-items:center;min-width:0;border:1px solid #dbe5ee;border-radius:5px;background:#fff;color:#8492a2;font-size:9px;font-weight:800}
+.geometry-grid>span.start{background:#e5f1fb;border:2px solid #6e9fc5;color:#315f8b}
+.geometry-grid>span.finish{background:#eaf6ec;border:2px solid #7fb18a;color:#3d7952}
+.geometry-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:700px;margin:0 auto}
+.geometry-options button{min-height:50px;padding:11px;border:1px solid #dce6ef;border-radius:11px;background:#fff;color:#45617d;font-size:12px;font-weight:850}
+.geometry-options button:hover:not(:disabled){border-color:#7fa4c6;background:#f4f8fc}
+.geometry-options button:disabled{cursor:default;opacity:1}
+.geometry-options button.correct{border-color:#70a780;background:#eff8f0;color:#367348}
+.geometry-options button.incorrect{border-color:#d9a18f;background:#fff3ef;color:#9a5745}
+.geometry-complete{padding:25px;margin:20px 0;border:1px solid #dfeadf;border-radius:16px;background:#f5faf5;text-align:center}
+.geometry-complete h2{margin:8px 0;color:#315f43}
+.geometry-complete p{max-width:560px;margin:0 auto 16px;color:#6d8272;font-size:12px;line-height:1.6}
+.solid-tri-pyramid{width:56px;height:54px;background:linear-gradient(135deg,#8fc7a0 0 50%,#4d9c6b 51%);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.solid-hemisphere{border-radius:50% 50% 5px 5px;background:radial-gradient(circle at 32% 25%,#fff 0 3%,#f2a26e 12%,#cf7146 72%);box-shadow:inset -5px -6px 8px #8b343455}
+@media(max-width:700px){.geometry-unit-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.geometry-teaching{grid-template-columns:1fr}.geometry-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.geometry-detail{grid-template-columns:65px minmax(0,1fr)}.geometry-facts{grid-column:1/-1;justify-content:center;max-width:none}}
+@media(max-width:430px){.geometry-unit-tabs button{font-size:10px}.geometry-options{grid-template-columns:1fr}.geometry-gallery button{min-height:88px}.geometry-detail{gap:8px;padding:10px}}
