@@ -3,6 +3,10 @@ import {names,data,pairs,build,counts} from './data/lessons'
 import type {Grade,Unit} from './data/lessons'
 
 type NumberChallenge={kind:string;prompt:string;options:string[];correct:string;hint:string;feedback:string;visual:number}
+function rotateOptions(options:string[],index:number):string[]{
+ const shift=(index+1)%options.length
+ return [...options.slice(shift),...options.slice(0,shift)]
+}
 
 type Props={grade:Grade;initialUnit?:Unit;finishedUnits:Record<string,boolean>;onSkillAttempt:(key:string,correct:boolean)=>void;onComplete:(key:string)=>void;onBack:()=>void}
 
@@ -42,7 +46,7 @@ function makeNumberChallenges(grade:Grade,unit:Unit,seed:number):NumberChallenge
   const delta=grade==='Kindergarten'?1:i<20?1:i<40?10:100
   const parts=grade==='Kindergarten'?Math.floor(value/2)+' + '+(value-Math.floor(value/2)):String(Math.floor(value/100)*100)+' + '+String(Math.floor(value%100/10)*10)+' + '+String(value%10)
   const options=unit==='compose'?[parts,String(clamp(value+1)),String(clamp(value-1))]:numberChoices(correct,delta,compareWith===undefined?[]:[value,compareWith])
-  rounds.push({kind,prompt,options:Array.from(new Set(options)),correct:unit==='compose'?parts:String(correct),hint,feedback,visual})
+  rounds.push({kind,prompt,options:rotateOptions(Array.from(new Set(options)),i),correct:unit==='compose'?parts:String(correct),hint,feedback,visual})
  }
  return rounds
 }
