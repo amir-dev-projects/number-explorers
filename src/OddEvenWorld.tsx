@@ -17,9 +17,9 @@ function choices(answer:string,wrong:string[]):string[]{
  return result.slice(0,4)
 }
 function makeQuestion(grade:Grade,unit:OddEvenUnit,index:number):OddEvenQuestion{
- const round=Math.floor(index/6),style=index%6,level=grade==='Kindergarten'?0:grade==='Grade 1'?1:2,limit=level===0?20:level===1?100:1000
+ const round=Math.floor(index/6),style=index%6,level=grade==='Kindergarten'?0:grade==='Grade 1'?1:2
  const n=level===0?(round*3+style*2)%21:level===1?(round*13+style*7)%101:(round*97+style*41)%1001
- let answer='',prompt='',kind='',hint='',explain='',model:OddEvenQuestion['model']='pairs',sequence:number[]=[],items:string[]=[]
+ let answer='',prompt='',kind='',hint='',explain='',model:OddEvenQuestion['model']='pairs',sequence:number[]=[]
  if(unit==='pairs'){
   model='pairs'
   if(style===0){answer=n%2===0?'Even':'Odd';prompt='Is '+n+' an odd number or an even number?';kind='Name the number';hint='Try making pairs. If every object has a partner, the number is even. If one is left, it is odd.';explain=n===0?'Zero is even. It makes zero pairs and has no leftover.':n%2===0?n+' makes '+(n/2)+' pairs with no leftover, so it is even.':n+' makes '+Math.floor(n/2)+' pairs with one leftover, so it is odd.'}
