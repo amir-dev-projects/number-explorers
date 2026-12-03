@@ -53,7 +53,7 @@ Choose sensible metric units for the object: centimetres/metres, grams/kilograms
 
 ## Practice and progress
 
-The question generator creates ten six-question patterns per learning step (60 challenges). The learner can complete a shorter session and return to the bank later. Hints and explanations are available, answer feedback is immediate, and each checked response is recorded against measurement-{grade}-{unit} in the existing local skill-progress system.
+The question generator creates ten six-question patterns per learning step (60 challenges). The learner can complete a shorter session and return to the bank later. Hints and explanations are available, browser-native read-aloud narration can speak lessons and question choices, answer feedback is immediate, and each checked response is recorded against measurement-{grade}-{unit} in the existing local skill-progress system.
 
 ## Verification
 
