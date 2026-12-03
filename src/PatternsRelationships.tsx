@@ -11,7 +11,7 @@ const units:Record<PatternUnit,{name:string;focus:string}>={
  rules:{name:'Pattern rules',focus:'Describe a rule and use it to work out a new value.'},
  missing:{name:'Missing numbers',focus:'Find a missing value by looking at the numbers around it.'}
 }
-const companionImage='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/adventure-map.webp'
+const companionImage=import.meta.env.BASE_URL+'images/adventure-map.webp'
 const shapeSets=[['Circle','Square'],['Triangle','Circle','Square'],['Circle','Square','Triangle','Rectangle']]
 function makeChoices(answer:string,wrong:string[]):string[]{
  const result=[answer,...wrong.filter(x=>x!==answer)]
