@@ -980,3 +980,29 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .subtraction-place-model p{grid-column:1/-1;margin:0;color:#718398;font-size:10px;line-height:1.5}
 .builder-actions{flex-wrap:wrap}
 @media(max-width:520px){.addition-place-model.place-model-three,.subtraction-place-model{grid-template-columns:1fr}.place-value-builder>div,.place-value-columns>div{min-width:90px}}
+
+
+/* Measurement & Units: hands-on visual models */
+.measurement-module{max-width:1040px;margin:0 auto;padding-bottom:54px}
+.measurement-unit-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.measurement-unit-tabs button{min-width:0}
+.measurement-special-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px;margin:14px 0 18px;border:1px solid #e5edf4;border-radius:15px;background:#f6f9fc}
+.thermometer-card,.area-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;border:1px solid #e1e9f0;border-radius:12px;background:#fff}
+.thermometer-card>strong,.area-card>strong,.speed-lane>strong{color:#49627d;font-size:12px}
+.thermometer-card>b,.area-card>b,.speed-lane>b{color:#315f8b;font-size:12px;font-weight:900}
+.thermometer-scale{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:150px;height:150px;padding:4px 0 4px 52px;color:#8292a3;font-size:9px}
+.thermometer-scale>span{position:relative;z-index:1}
+.thermometer-tube{position:absolute;left:18px;top:4px;bottom:4px;width:20px;overflow:hidden;border:2px solid #8ea7bb;border-radius:14px;background:linear-gradient(to top,#f2f5f8,#fff)}
+.thermometer-tube:after{content:"";position:absolute;left:50%;bottom:-6px;width:28px;height:28px;transform:translateX(-50%);border:2px solid #8ea7bb;border-radius:50%;background:#fff}
+.thermometer-tube>i{position:absolute;bottom:8px;left:0;right:0;z-index:1;border-radius:8px 8px 0 0;background:linear-gradient(to top,#e18b73,#e9b27b)}
+.speed-visual{grid-template-columns:1fr}
+.speed-lane{display:grid;grid-template-columns:90px minmax(0,1fr) 100px;align-items:center;gap:10px}
+.speed-track{position:relative;height:30px;overflow:hidden;border-radius:9px;background:repeating-linear-gradient(90deg,#edf2f6 0 24px,#fff 24px 28px);border:1px solid #e0e8ef}
+.speed-track>i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#9cbcd2,#5d8eae)}
+.speed-track>span{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#294b68;font-size:9px;font-weight:950;letter-spacing:.4px}
+.area-grid{display:grid;gap:3px;width:min(100%,210px);padding:5px;border:1px solid #d7e2eb;border-radius:8px;background:#f3f7fa}
+.area-grid>i{aspect-ratio:1;border:1px solid #91b4cb;border-radius:3px;background:linear-gradient(145deg,#d7e8f2,#a8c7da)}
+.area-card{min-width:0}
+.measurement-practice>h2{line-height:1.4}
+@media(max-width:700px){.measurement-unit-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.measurement-unit-tabs button:last-child{grid-column:auto}.measurement-teaching{grid-template-columns:1fr}}
+@media(max-width:480px){.measurement-special-visual{grid-template-columns:1fr}.speed-lane{grid-template-columns:75px minmax(0,1fr);gap:7px}.speed-lane>b{grid-column:2}.thermometer-scale{height:135px}}
