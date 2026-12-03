@@ -29,6 +29,7 @@ export function SubtractionValley({grade,onBack,onComplete,onSkillAttempt,skillP
  const workedExamples=createSubtractionWorkedExamples(task)
  const current:PracticeRound=practiceRounds[practiceIndex]
  const visual=current.visual
+ const jumpParts=visual?splitJumps(visual.jumps):[]
  function choose(u:SubUnit){setUnit(u);setStep(0);setAnswer(null);setHint(false);setComplete(false);setPracticeIndex(0);setRemovedCount(0);setCorrectStreak(0);setMisses(0);setDifficulty(1)}
  function finish(){if(!finished[key]){const next={...finished,[key]:true};setFinished(next);localStorage.setItem('ne-subtraction-units',JSON.stringify(next));onComplete()}setComplete(true)}
  function check(){const isCorrect=answer===current.correct;onSkillAttempt(current.skillKey||'subtraction-'+grade+'-'+unit,isCorrect);if(isCorrect){const nextStreak=correctStreak+1;setCorrectStreak(nextStreak);setMisses(0);if(nextStreak>=3){setDifficulty(level=>Math.min(2,level+1));setCorrectStreak(0)}if(practiceIndex===practiceRounds.length-1)finish();else{setPracticeIndex(x=>x+1);setAnswer(null);setHint(false)}}else{const nextMisses=misses+1;setMisses(nextMisses);setCorrectStreak(0);setHint(true);if(nextMisses>=2){setDifficulty(level=>Math.max(0,level-1));setMisses(0)}}}
