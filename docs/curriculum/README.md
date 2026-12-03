@@ -68,12 +68,29 @@ Multiplication and division are included at all grade levels as concepts, with f
 - Describing objects and structures in the surrounding environment.
 
 ### E. Measurement
-- Comparing length, height, mass/weight, capacity, and time using appropriate language.
-- Direct comparison and non-standard units before or alongside standard units.
-- Repeating units consistently and understanding why units matter.
-- Reading and interpreting simple calendars and clocks at an age-appropriate level.
-- Estimating, measuring, and explaining comparisons.
-- Connecting measurement to cooking, building, sports, and daily routines.
+- Comparing length, height, mass/weight, capacity, time, temperature, speed, and area using appropriate language.
+- Direct comparison and non-standard units before or alongside standard metric units.
+- Repeating equal units consistently, avoiding gaps and overlaps, and understanding why units matter.
+- Reading clocks and calendars; describing seconds, minutes, hours, days, and simple durations.
+- Reading Celsius temperatures and relating them to weather, clothing, hot/cold, and the freezing point of water.
+- Comparing speed through distance travelled in the same amount of time; introducing kilometres per hour through familiar journeys.
+- Covering surfaces with equal square units, counting rows and columns, and distinguishing area from length.
+- Choosing useful units and tools, estimating, measuring, recording, and explaining comparisons.
+- Connecting measurement to cooking, building, sports, weather, travel, and daily routines.
+
+#### Measurement progression by grade
+
+| Learning area | Kindergarten | Grade 1 | Grade 2 |
+|---|---|---|---|
+| Length & distance | Compare longer/shorter and taller/shorter; use equal informal units | Measure with repeated units and read simple centimetre marks | Choose centimetres or metres for the object; estimate and compare |
+| Mass & weight | Compare heavier/lighter with objects and balance models | Compare using equal blocks or simple scales | Choose grams or kilograms for familiar objects; compare like units |
+| Capacity & volume | Compare how much containers hold using the same cup | Fill, pour, compare and count equal cups | Recognize millilitres and litres; understand 1 L = 1,000 mL |
+| Time | Sequence daily events; recognize days and parts of the day | Use weekly calendars, clocks and simple hour durations | Read schedules and compare durations in hours and minutes; recognize seconds for short events |
+| Temperature | Describe hot, warm, cool and cold; explore a thermometer | Read simple Celsius temperatures and compare warmer/cooler | Compare Celsius readings, including temperatures below 0°C; recognize 0°C as water's freezing point |
+| Speed | Compare slow/fast movement in familiar situations | Compare who travels farther in the same amount of time | Read and compare simple km/h examples; understand distance travelled in one hour without formal formula work |
+| Area | Cover a flat shape with equal square tiles | Count square units arranged in rows and columns | Find rectangular area by counting or multiplying rows and columns; recognize cm² |
+
+**Teaching sequence:** begin with concrete comparison and hands-on exploration, move to pictures and measuring tools, then introduce standard units and simple numerical reasoning. Keep the distinction between mass and everyday weight language clear, between a container's capacity and the volume of liquid it contains, and between area (surface covered) and length (distance along an edge). Speed is introduced conceptually; do not make formula manipulation or unit conversion a prerequisite for young learners.
 
 ### F. Data and probability foundations
 - Asking a simple question and collecting or sorting data.
