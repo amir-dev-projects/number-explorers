@@ -6,6 +6,11 @@ import type {PracticeRound} from './data/practice'
 import {createAdditionMission,createAdditionWorkedExamples} from './data/teaching'
 import type {SkillRecord} from './types/progress'
 
+function placeValueText(value:number):string{
+ const hundreds=Math.floor(value/100),tens=Math.floor(value%100/10),ones=value%10
+ return [hundreds?hundreds+' hundreds':'',tens?tens+' tens':'',ones?ones+' ones':''].filter(Boolean).join(' + ')||'0 ones'
+}
+
 export function AdditionIsland({grade,onBack,onComplete,onSkillAttempt,skillProgress,initialUnit='join'}:{grade:Grade;onBack:()=>void;onComplete:()=>void;onSkillAttempt:(key:string,correct:boolean)=>void;skillProgress:Record<string,SkillRecord>;initialUnit?:AdditionUnit}){
  const [unit,setUnit]=useState<AdditionUnit>(initialUnit)
  const [step,setStep]=useState(0)
