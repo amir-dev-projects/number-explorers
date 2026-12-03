@@ -1032,3 +1032,10 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .read-aloud-button:hover{border-color:#83a8c4;background:#edf5fa}
 .read-aloud-button:focus-visible{outline:3px solid #8bb6d3;outline-offset:2px}
 .measurement-practice>.read-aloud-button{margin:0 0 12px}
+
+
+/* Keyboard focus and reduced-motion accessibility */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #78a8c9;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+}
