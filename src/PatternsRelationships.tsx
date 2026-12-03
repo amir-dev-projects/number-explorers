@@ -1,4 +1,5 @@
 import {useMemo,useState} from 'react'
+import {ReadAloudButton} from './components/ReadAloudButton'
 import type {Grade} from './data/lessons'
 
 type PatternUnit='repeating'|'growing'|'number'|'rules'|'missing'
@@ -104,13 +105,13 @@ export function PatternsRelationships({grade,initialUnit='repeating',onSkillAtte
   <div className="lesson-heading"><span className="eyebrow">PATTERNS & RELATIONSHIPS · {grade.toUpperCase()}</span><h1>Discover the rule. Predict what comes next.</h1><p>Look for what repeats, what changes and how numbers are connected.</p></div>
   <div className="module-hero patterns-hero"><img src={companionImage} alt="The Number Explorers companions study a pattern map"/><div><strong>Let's look for clues together.</strong><span>{lesson.story}</span></div></div>
   <div className="patterns-unit-tabs">{unitOrder.map((key,i)=><button type="button" key={key} className={unit===key?'active':''} aria-pressed={unit===key} onClick={()=>reset(key)}><span>{i+1}</span>{units[key].name}</button>)}</div>
-  <section className="patterns-teaching"><div><span className="visual-label">WHAT YOU WILL DISCOVER</span><h2>{lesson.title}</h2><p>{units[unit].focus}</p><p>{lesson.explain}</p></div><div className="patterns-example"><span className="visual-label">LET'S TRY ONE TOGETHER</span><div>{lesson.example}</div><strong>{unit==='repeating'?'Find the part that repeats':unit==='growing'?'Compare two steps':unit==='rules'?'Apply the same rule':'Look for the change'}</strong></div></section>
+  <section className="patterns-teaching"><div><span className="visual-label">WHAT YOU WILL DISCOVER</span><h2>{lesson.title}</h2><p>{units[unit].focus}</p><p>{lesson.explain}</p><ReadAloudButton text={[lesson.title,units[unit].focus,lesson.explain,lesson.example].join('. ')} label="Read lesson aloud"/></div><div className="patterns-example"><span className="visual-label">LET'S TRY ONE TOGETHER</span><div>{lesson.example}</div><strong>{unit==='repeating'?'Find the part that repeats':unit==='growing'?'Compare two steps':unit==='rules'?'Apply the same rule':'Look for the change'}</strong></div></section>
   <div className="patterns-worked"><span className="visual-label">PATTERN MODEL</span><div className="pattern-sequence" aria-label="Example pattern">{current.sequence.map((value,i)=><span key={i} className={value==='?'?'missing':''}>{value}</span>)}</div><p><strong>{current.rule}</strong> · {current.kind}</p></div>
   <div className="number-session-picker patterns-session"><span>Choose a practice length</span><div>{[10,30,60].map(size=><button type="button" key={size} className={sessionSize===size?'active':''} onClick={()=>{setSessionSize(size);setIndex(0);setAnswer(null);setCompleted(false)}}>{size} challenges</button>)}</div></div>
   <div className="practice-round-track"><i style={{width:((index+(completed?1:0))/sessionSize*100)+'%'}}/></div>
   {completed?<section className="patterns-complete"><span className="visual-label">SESSION COMPLETE</span><h2>You found the pattern rule.</h2><p>You worked through {sessionSize} challenges in {units[unit].name.toLowerCase()}. Try another learning step or come back later to practise again.</p><button type="button" className="primary-button" onClick={()=>reset(unit)}>Practise this step again</button></section>:<section className="practice-card patterns-practice">
    <div className="practice-card-top"><span>{current.kind}</span><strong>Challenge {index+1} of {sessionSize}</strong></div>
-   <h2>{current.prompt}</h2>
+   <h2>{current.prompt}</h2><ReadAloudButton text={[current.prompt,...current.options].join('. ')} label="Read question and choices"/>
    <div className="pattern-sequence question-sequence">{current.sequence.map((value,i)=><span key={i} className={value==='?'?'missing':''}>{value}</span>)}</div>
    <div className="patterns-options">{current.options.map(option=><button type="button" key={option} disabled={answer!==null} className={answer===option?(correct?'correct':'incorrect'):''} onClick={()=>choose(option)}>{option}</button>)}</div>
    <div className="practice-actions"><button type="button" className="hint-button" onClick={()=>setHint(x=>!x)}>{hint?'Hide hint':'Show a hint'}</button></div>
