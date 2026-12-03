@@ -25,7 +25,7 @@ export function useLearningNavigation():LearningNavigation{
  const [initialMultiplicationUnit,setInitialMultiplicationUnit]=useState<'equalGroups'|'repeatedAddition'|'arrays'|'skipCounting'>('equalGroups')
  const [initialDivisionUnit,setInitialDivisionUnit]=useState<'sharing'|'grouping'|'arrays'|'connections'>('sharing')
  const [initialPatternUnit,setInitialPatternUnit]=useState<'repeating'|'growing'|'number'|'rules'|'missing'>('repeating')
- const [initialMeasurementUnit,setInitialMeasurementUnit]=useState<'length'|'mass'|'capacity'|'time'|'estimate'>('length')
+ const [initialMeasurementUnit,setInitialMeasurementUnit]=useState<'length'|'mass'|'capacity'|'time'|'temperature'|'speed'|'area'|'estimate'>('length')
  const [initialDataUnit,setInitialDataUnit]=useState<'sort'|'survey'|'tally'|'graphs'|'interpret'>('sort')
  const [initialEverydayMission,setInitialEverydayMission]=useState<'market'|'kitchen'|'playground'|'builder'|'nature'|'planner'>('market')
  const [initialGeometryUnit,setInitialGeometryUnit]=useState<'twoD'|'threeD'|'sort'|'compose'|'symmetry'|'maps'>('twoD')
@@ -81,9 +81,9 @@ export function useLearningNavigation():LearningNavigation{
    setGrade(parts[1] as Grade)
    setInitialDataUnit(parts[2] as 'sort'|'survey'|'tally'|'graphs'|'interpret')
    setPage('data')
-  }else if(parts[0]==='measurement'&&grades.includes(parts[1] as Grade)&&['length','mass','capacity','time','estimate'].includes(parts[2])){
+  }else if(parts[0]==='measurement'&&grades.includes(parts[1] as Grade)&&['length','mass','capacity','time','temperature','speed','area','estimate'].includes(parts[2])){
    setGrade(parts[1] as Grade)
-   setInitialMeasurementUnit(parts[2] as 'length'|'mass'|'capacity'|'time'|'estimate')
+   setInitialMeasurementUnit(parts[2] as 'length'|'mass'|'capacity'|'time'|'temperature'|'speed'|'area'|'estimate')
    setPage('measurement')
   }else if(parts[0]==='patterns'&&grades.includes(parts[1] as Grade)&&['repeating','growing','number','rules','missing'].includes(parts[2])){
    setGrade(parts[1] as Grade)
