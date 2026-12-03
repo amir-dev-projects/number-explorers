@@ -1006,3 +1006,22 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .measurement-practice>h2{line-height:1.4}
 @media(max-width:700px){.measurement-unit-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.measurement-unit-tabs button:last-child{grid-column:auto}.measurement-teaching{grid-template-columns:1fr}}
 @media(max-width:480px){.measurement-special-visual{grid-template-columns:1fr}.speed-lane{grid-template-columns:75px minmax(0,1fr);gap:7px}.speed-lane>b{grid-column:2}.thermometer-scale{height:135px}}
+
+
+/* Reusable base-ten blocks for place-value learning */
+.place-value-blocks{display:flex;align-items:flex-end;justify-content:center;gap:12px;min-width:0;padding:9px 4px}
+.place-value-part{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.place-value-part>span{color:#7d8fa1;font-size:8px;font-weight:950;letter-spacing:.45px}
+.place-value-part>div{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:3px;min-height:43px;max-width:112px}
+.place-value-part>strong{color:#315f82;font-size:11px;font-weight:950}
+.pv-hundred-block{display:block;width:38px;height:38px;border:1px solid #5f8baa;border-radius:4px;background-color:#b8d2e2;background-image:linear-gradient(#ffffffb8 1px,transparent 1px),linear-gradient(90deg,#ffffffb8 1px,transparent 1px);background-size:10% 10%}
+.pv-ten-rod{display:block;width:11px;height:40px;border:1px solid #8b9d62;border-radius:3px;background:repeating-linear-gradient(to bottom,#d8e4b9 0 3px,#fff 3px 4px)}
+.pv-one-cube{display:block;width:9px;height:9px;border:1px solid #b68a53;border-radius:2px;background:#edcf9e}
+.place-value-blocks.compact{gap:8px;padding:5px 0}
+.place-value-blocks.compact .place-value-part>div{min-height:34px;max-width:78px;gap:2px}
+.place-value-blocks.compact .pv-hundred-block{width:30px;height:30px;background-size:10% 10%}
+.place-value-blocks.compact .pv-ten-rod{width:9px;height:32px}
+.place-value-blocks.compact .pv-one-cube{width:7px;height:7px}
+.place-value-builder>div{min-width:145px}
+.place-value-builder .place-value-blocks{width:100%}
+@media(max-width:430px){.place-value-blocks{gap:7px}.place-value-part>div{max-width:88px}.place-value-builder>div{min-width:120px}}
