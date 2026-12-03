@@ -1,4 +1,5 @@
 import {useMemo,useState} from 'react'
+import {ReadAloudButton} from './components/ReadAloudButton'
 import type {Grade} from './data/lessons'
 
 type DivisionUnit='sharing'|'grouping'|'arrays'|'connections'
