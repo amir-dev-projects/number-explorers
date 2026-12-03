@@ -13,7 +13,7 @@ const missions:Record<Mission,{name:string;focus:string;tool:string;toolWrong:st
  nature:{name:'Nature Trail',focus:'Count animals and plants, group collections and record what you find.',tool:'Tally chart',toolWrong:['Measuring cup','Clock','Ruler'],setting:'nature trail',objects:['birds','flowers'],story:'The explorers visit a nature trail. They count what they see, group similar things and record their discoveries.'},
  planner:{name:'Adventure Planner',focus:'Organize events, count supplies and solve simple planning problems.',tool:'Calendar and clock',toolWrong:['Balance scale','Measuring cup','Shape sorter'],setting:'adventure camp',objects:['supplies','activity cards'],story:'The explorers plan a day trip. They organize the schedule, count supplies and make sure everything is ready.'}
 }
-const image='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/adventure-map.webp'
+const image=import.meta.env.BASE_URL+'images/adventure-map.webp'
 function choices(answer:string,wrong:string[]):string[]{
  const result=[answer,...wrong.filter(x=>x!==answer)]
  for(let i=1;result.length<4;i++){const candidate=Number.isFinite(Number(answer))?String(Number(answer)+i):'Another possible answer '+i;if(!result.includes(candidate))result.push(candidate)}
