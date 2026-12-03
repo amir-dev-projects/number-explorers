@@ -26,7 +26,7 @@ export function ParentDashboard({grade,totalDone,skillProgress,finishedNumberUni
  const accuracy=records.reduce((sum,[,item])=>sum+item.correct,0)
  const attempts=records.reduce((sum,[,item])=>sum+item.attempts,0)
  const pct=attempts?Math.round(accuracy/attempts*100):0
- const prefixByCourse:Record<string,string>={'Number Sense & Counting':'number','Addition Island':'addition','Subtraction Valley':'subtraction','Multiplication Forest':'multiplication','Division Kingdom':'division','Patterns & Relationships':'patterns','Shapes & Space':'shapes','Odd & Even Numbers':'oddEven','Canadian Money':'money','Measurement':'measurement','Data Detectives':'data','Everyday Math World':'everyday'}
+ const prefixByCourse:Record<string,string>={'Number Sense & Counting':'number','Addition Island':'addition','Subtraction Valley':'subtraction','Multiplication Forest':'multiplication','Division Kingdom':'division','Patterns & Relationships':'patterns','Shapes & Space':'shapes','Odd & Even Numbers':'oddEven','Canadian Money':'money','Measurement & Units':'measurement','Data Detectives':'data','Everyday Math World':'everyday'}
  const courseProgress=courseList.map(course=>{
   const prefix=prefixByCourse[course[0]]
   const related=records.filter(([key])=>course[0]==='Number Sense & Counting'?key.startsWith(grade+'-number-'):key.startsWith(prefix+'-'+grade+'-'))
