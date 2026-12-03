@@ -1,15 +1,18 @@
 import {useMemo,useState} from 'react'
 import type {Grade} from './data/lessons'
 
-type MeasureUnit='length'|'mass'|'capacity'|'time'|'estimate'
-type VisualItem={label:string;value:number;unit:string;display?:string}
-type MeasureQuestion={kind:string;prompt:string;answer:string;options:string[];hint:string;explain:string;items:VisualItem[];model:'bars'|'balance'|'containers'|'timeline'|'tools'}
-const unitOrder:MeasureUnit[]=['length','mass','capacity','time','estimate']
+type MeasureUnit='length'|'mass'|'capacity'|'time'|'temperature'|'speed'|'area'|'estimate'
+type VisualItem={label:string;value:number;unit:string;display?:string;rows?:number;columns?:number}
+type MeasureQuestion={kind:string;prompt:string;answer:string;options:string[];hint:string;explain:string;items:VisualItem[];model:'bars'|'balance'|'containers'|'timeline'|'tools'|'thermometer'|'speed'|'area'}
+const unitOrder:MeasureUnit[]=['length','mass','capacity','time','temperature','speed','area','estimate']
 const units:Record<MeasureUnit,{name:string;focus:string}>={
  length:{name:'Length & height',focus:'Compare how long or tall objects are and measure them with equal units.'},
  mass:{name:'Mass & weight',focus:'Compare how heavy objects are and use a balance or scale to measure.'},
  capacity:{name:'Capacity & volume',focus:'Compare how much containers can hold and measure the amount of liquid.'},
- time:{name:'Time & calendars',focus:'Sequence events, read simple schedules and understand days and durations.'},
+ time:{name:'Time',focus:'Read clocks, understand seconds, minutes and hours, and explore days and durations.'},
+ temperature:{name:'Temperature',focus:'Read a thermometer and compare how warm or cold something is using degrees Celsius.'},
+ speed:{name:'Speed',focus:'Compare slow and fast movement, and discover how far something travels in a certain time.'},
+ area:{name:'Area',focus:'Cover surfaces with equal squares and discover how much flat space a shape takes up.'},
  estimate:{name:'Estimate & measure',focus:'Choose a useful tool and unit, make a sensible estimate and check it.'}
 }
 const image='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/adventure-map.webp'
