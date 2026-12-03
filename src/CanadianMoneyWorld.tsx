@@ -27,7 +27,7 @@ const notes:Note[]=[
  {name:'Fifty-dollar note',value:5000,display:'$50',feature:'Red · Arctic icebreaker',image:'https://live.staticflickr.com/65535/53480843708_162117e9b0.jpg'},
  {name:'One-hundred-dollar note',value:10000,display:'$100',feature:'Brown · medical innovation',image:'https://live.staticflickr.com/65535/53480921173_d041a0a09d.jpg'}
 ]
-const image='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/clock-tower/16-clock-master.webp'
+const image=import.meta.env.BASE_URL+'images/clock-tower/16-clock-master.webp'
 const formatMoney=(value:number)=>value<100?value+'¢':value%100===0?'$'+(value/100).toFixed(0):'$'+(value/100).toFixed(2)
 function options(answer:string,wrong:string[]):string[]{
  const result=[answer,...wrong.filter(x=>x!==answer)]
