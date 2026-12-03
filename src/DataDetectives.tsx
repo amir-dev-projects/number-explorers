@@ -12,7 +12,7 @@ const units:Record<DataUnit,{name:string;focus:string}>={
  graphs:{name:'Picture graphs',focus:'Build and read picture graphs to compare categories.'},
  interpret:{name:'Read & reason',focus:'Use evidence to describe what data shows and explore everyday chance.'}
 }
-const image='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/adventure-map.webp'
+const image=import.meta.env.BASE_URL+'images/adventure-map.webp'
 const sets=[
  {names:['Apples','Bananas','Grapes'],topic:'fruit choices'},
  {names:['Cats','Dogs','Rabbits'],topic:'favourite pets'},
