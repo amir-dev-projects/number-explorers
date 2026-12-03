@@ -14,7 +14,7 @@ Number Explorers is a comprehensive, play-based mathematics learning application
 
 Help children build a deep, usable understanding of mathematics. They should learn what a concept means, see why a method works, practise it in different ways, explain their thinking, and apply it to familiar situations.
 
-The application combines:
+Approved learning companion artwork is stored locally in the repository and served through the GitHub Pages project path, avoiding runtime dependencies on the Clock Learning repository.\n\nThe application combines:
 1. **Structured courses** that teach concepts thoroughly and progressively.
 2. **Interactive learning tools** that let children manipulate mathematical objects and see relationships.
 3. **Practice and games** that develop fluency without making speed or guessing the goal.
