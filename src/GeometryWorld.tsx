@@ -35,7 +35,7 @@ const shapes:ShapeInfo[]=[
  {name:'Triangular pyramid',kind:'3D',className:'solid-tri-pyramid',description:'A solid shape made from 4 triangular faces.',example:'four-sided pyramid block',sides:0,corners:0,faces:4,edges:6,vertices:4,symmetry:3,rolls:false,stacks:false,level:2},
  {name:'Hemisphere',kind:'3D',className:'solid-hemisphere',description:'Half of a sphere, with one flat circular face and one curved surface.',example:'bowl or half-ball model',sides:0,corners:0,faces:1,edges:1,vertices:0,symmetry:1,rolls:true,stacks:true,level:2}
 ]
-const image='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/clock-tower/16-clock-master.webp'
+const image=import.meta.env.BASE_URL+'images/clock-tower/16-clock-master.webp'
 function choices(answer:string,wrong:string[]):string[]{
  const result=[answer,...wrong.filter(x=>x!==answer)]
  for(let i=1;result.length<4;i++){const candidate=Number.isFinite(Number(answer))?String(Number(answer)+i):'Another possible answer '+i;if(!result.includes(candidate))result.push(candidate)}
