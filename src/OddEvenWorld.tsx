@@ -10,7 +10,7 @@ const units:Record<OddEvenUnit,{name:string;focus:string}>={
  operations:{name:'Add & subtract',focus:'Explore what happens to odd and even numbers when we add or subtract.'},
  everyday:{name:'Everyday groups',focus:'Use pairs and groups to solve real-life problems.'}
 }
-const image='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/adventure-map.webp'
+const image=import.meta.env.BASE_URL+'images/adventure-map.webp'
 function choices(answer:string,wrong:string[]):string[]{
  const result=[answer,...wrong.filter(x=>x!==answer)]
  for(let i=1;result.length<4;i++){const candidate=Number.isFinite(Number(answer))?String(Number(answer)+i):'Another possible answer '+i;if(!result.includes(candidate))result.push(candidate)}
