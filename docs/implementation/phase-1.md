@@ -24,7 +24,7 @@ The initial lesson is intentionally an addition vertical slice. Other course car
 - Replaced application references to external Clock Learning image URLs with local assets that respect Vite's project-site base path.
 - Added a reusable browser-native Canadian English read-aloud control for lesson explanations and practice questions across all 12 learning worlds.
 - Added a parent-facing progress summary by learning world, including grade-specific mastery, practice, and accuracy.
-- Extracted reusable base-ten place-value blocks and ten-frame visuals for addition and subtraction practice.
+- Extracted reusable base-ten place-value blocks, ten-frame visuals, and number-line jumps for addition and subtraction practice.
 - Added browser-native read-aloud narration across all 12 learning worlds, including lesson explanations and practice questions.
 - Added visible keyboard focus styles and reduced-motion support.
 - Verified the GitHub Pages project-site path /number-explorers/ and successful production deployments.
@@ -32,7 +32,7 @@ The initial lesson is intentionally an addition vertical slice. Other course car
 ## Remaining follow-up work
 
 1. Continue separating structured lesson content and question banks from React presentation components.
-2. Continue extracting reusable manipulatives for number paths, hundreds charts, equal-group building, and fair-sharing activities.
+2. Continue extracting reusable hundreds charts, equal-group builders, and fair-sharing activities.
 3. Complete and review full lesson sequences for all three grades and all curriculum strands.
 4. Complete manual keyboard and screen-reader checks, then test across supported browsers and mobile devices.
 
