@@ -15,7 +15,7 @@ const units:Record<MeasureUnit,{name:string;focus:string}>={
  area:{name:'Area',focus:'Cover surfaces with equal squares and discover how much flat space a shape takes up.'},
  estimate:{name:'Estimate & measure',focus:'Choose a useful tool and unit, make a sensible estimate and check it.'}
 }
-const image='https://raw.githubusercontent.com/amir-dev-projects/clock-learning/main/public/images/adventure-map.webp'
+const image=import.meta.env.BASE_URL+'images/adventure-map.webp'
 const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
 function makeChoices(answer:string,wrong:string[]):string[]{
  const result=[answer,...wrong.filter(x=>x!==answer)]
