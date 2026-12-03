@@ -1025,3 +1025,10 @@ button.neighbour-card:hover:not(:disabled){transform:translateY(-3px);border-col
 .place-value-builder>div{min-width:145px}
 .place-value-builder .place-value-blocks{width:100%}
 @media(max-width:430px){.place-value-blocks{gap:7px}.place-value-part>div{max-width:88px}.place-value-builder>div{min-width:120px}}
+
+
+/* Child-friendly browser-native narration controls */
+.read-aloud-button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 12px;margin-top:8px;border:1px solid #cbdce8;border-radius:9px;background:#f4f8fb;color:#315f82;font-size:11px;font-weight:850;cursor:pointer}
+.read-aloud-button:hover{border-color:#83a8c4;background:#edf5fa}
+.read-aloud-button:focus-visible{outline:3px solid #8bb6d3;outline-offset:2px}
+.measurement-practice>.read-aloud-button{margin:0 0 12px}
