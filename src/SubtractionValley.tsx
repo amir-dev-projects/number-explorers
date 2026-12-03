@@ -6,6 +6,12 @@ import type {PracticeRound} from './data/practice'
 import {createSubtractionStory,createSubtractionWorkedExamples} from './data/teaching'
 import type {SkillRecord} from './types/progress'
 
+function placeValueText(value:number):string{
+ const hundreds=Math.floor(value/100),tens=Math.floor(value%100/10),ones=value%10
+ return [hundreds?hundreds+' hundreds':'',tens?tens+' tens':'',ones?ones+' ones':''].filter(Boolean).join(' + ')||'0 ones'
+}
+function splitJumps(total:number):number[]{const parts:number[]=[];let remaining=total;while(remaining>0){const part=remaining>=100?100:remaining>=10?10:1;parts.push(part);remaining-=part}return parts}
+
 export function SubtractionValley({grade,onBack,onComplete,onSkillAttempt,skillProgress,initialUnit='takeAway'}:{grade:Grade;onBack:()=>void;onComplete:()=>void;onSkillAttempt:(key:string,correct:boolean)=>void;skillProgress:Record<string,SkillRecord>;initialUnit?:SubUnit}){
  const [unit,setUnit]=useState<SubUnit>(initialUnit),[step,setStep]=useState(0),[answer,setAnswer]=useState<string|null>(null),[hint,setHint]=useState(false),[practiceIndex,setPracticeIndex]=useState(0),[complete,setComplete]=useState(false)
  const [finished,setFinished]=useState<Record<string,boolean>>(()=>JSON.parse(localStorage.getItem('ne-subtraction-units')||'{}'))
