@@ -18,16 +18,19 @@ Deliver the first usable application slice: a responsive learning home for Kinde
 
 The initial lesson is intentionally an addition vertical slice. Other course cards are shown as planned/in-development, not as finished content. The lesson uses a concrete-to-visual-to-symbolic progression. Correct answers are not treated as sufficient evidence of mastery; later phases should add varied assessment, independent practice, misconception diagnosis, and spaced review.
 
-## Known follow-up work
+## Completed follow-up work
 
-1. Bring the exact approved boy, girl, and dog image assets into this repository from Clock Learning, preserving the original files and usage rights. The current build temporarily references existing Clock Learning artwork by its public raw URL.
-2. Replace temporary character-image references with local assets once copied and tested.
-3. Add structured lesson content separated from React presentation components.
-4. Build reusable manipulatives: counters, ten frames, number paths, hundreds charts, place-value blocks, equal-group builder, and sharing board.
-5. Author full, reviewed lesson sequences for all three grades and all curriculum strands.
-6. Add a parent-facing progress summary without requiring an account.
-7. Add audio narration, keyboard accessibility checks, reduced-motion support, and browser/device testing.
-8. Test GitHub Pages deployment and verify the project-site path /number-explorers/.
+- Copied the approved adventure-map and clock-master companion artwork into this repository under public/images, preserving the original WebP files.
+- Replaced application references to external Clock Learning image URLs with local assets that respect Vite's project-site base path.
+- Added a parent-facing progress summary by learning world, including grade-specific mastery, practice, and accuracy.
+- Verified the GitHub Pages project-site path /number-explorers/ and successful production deployments.
+
+## Remaining follow-up work
+
+1. Continue separating structured lesson content and question banks from React presentation components.
+2. Build reusable manipulatives: counters, ten frames, number paths, hundreds charts, place-value blocks, equal-group builder, and sharing board.
+3. Complete and review full lesson sequences for all three grades and all curriculum strands.
+4. Add audio narration, keyboard accessibility checks, reduced-motion support, and browser/device testing.
 
 ## Release gate
 
