@@ -10,7 +10,7 @@ export type LearningNavigation={
  initialMultiplicationUnit:'equalGroups'|'repeatedAddition'|'arrays'|'skipCounting'
  initialDivisionUnit:'sharing'|'grouping'|'arrays'|'connections'
  initialPatternUnit:'repeating'|'growing'|'number'|'rules'|'missing'
- initialMeasurementUnit:'length'|'mass'|'capacity'|'time'|'estimate'
+ initialMeasurementUnit:'length'|'mass'|'capacity'|'time'|'temperature'|'speed'|'area'|'estimate'
  initialDataUnit:'sort'|'survey'|'tally'|'graphs'|'interpret'
  initialEverydayMission:'market'|'kitchen'|'playground'|'builder'|'nature'|'planner'
  initialGeometryUnit:'twoD'|'threeD'|'sort'|'compose'|'symmetry'|'maps'
