@@ -2,10 +2,14 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', '');
+  const fileEnv = loadEnv(mode, '.', '');
+  const runtimeEnv = (globalThis as {
+    process?: { env?: Record<string, string | undefined> };
+  }).process?.env;
+
   return {
     plugins: [react()],
-    // Keep the GitHub Pages path by default; Cloudflare can override BASE_PATH.
-    base: env.BASE_PATH || '/number-explorers/',
+    // Cloudflare build variables take priority; retain the GitHub Pages default.
+    base: runtimeEnv?.BASE_PATH || fileEnv.BASE_PATH || '/number-explorers/',
   };
 });
